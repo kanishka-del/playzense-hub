@@ -1,0 +1,22 @@
+rules_version = '2';
+// PlayZense Global Hub — file uploads (receipts, CVs, signed copies).
+// Only hub members can upload, each into their own folder, up to 10 MB.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function roles() { return firestore.get(/databases/(default)/documents/org/roles).data; }
+    function member() {
+      return signedIn() && firestore.exists(/databases/(default)/documents/org/roles) && (
+        request.auth.uid in roles().get('admins', []) ||
+        roles().get('ids', {}).get(email(), '') in roles().get('admins', []) ||
+        email() in roles().get('emails', []) ||
+        email().split('@')[1] in roles().get('domains', []));
+    }
+    match /uploads/{uid}/{file} {
+      allow read: if member();
+      allow create: if member() && request.auth.uid == uid && request.resource.size < 10 * 1024 * 1024;
+      allow update, delete: if false;
+    }
+  }
+}

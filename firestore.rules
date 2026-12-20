@@ -1,0 +1,56 @@
+rules_version = '2';
+// PlayZense Global Hub — Firestore security rules.
+// Mirrors the access the hub had on claude.ai:
+//   members (company domain or invited email) read shared data and write their own records;
+//   admins read and write everything.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function rolesPath() { return /databases/$(database)/documents/org/roles; }
+    function hasRoles() { return exists(rolesPath()); }
+    function roles() { return get(rolesPath()).data; }
+    // Staff brought over from the claude.ai hub keep their old id; everyone else uses their sign-in id.
+    function me() { return roles().get('ids', {}).get(email(), request.auth.uid); }
+    function admin() { return signedIn() && hasRoles() && me() in roles().get('admins', []); }
+    function member() {
+      return signedIn() && hasRoles() && (
+        me() in roles().get('admins', []) ||
+        email() in roles().get('emails', []) ||
+        email().split('@')[1] in roles().get('domains', []));
+    }
+    function self(id) { return member() && me() == id; }
+    function owner() { return signedIn() && email() == 'kanishka@playzense.com'; }
+
+    // Who can sign in, and who is an admin.
+    match /org/roles {
+      allow read: if member() || owner();
+      allow create: if owner() && !hasRoles() && request.resource.data.admins == [request.auth.uid];
+      allow update, delete: if admin();
+    }
+
+    // Default: members read, admins write. Private areas are excluded here and handled below.
+    match /{col}/{rest=**} {
+      allow read: if member() && !(col in ['hrp', 'claims', 'claimst', 'slips', 'letters', 'rec', 'fin']);
+      allow write: if admin();
+    }
+
+    // Each person writes their own profile, leave, declarations and onboarding checklist.
+    match /staff/{id} { allow write: if self(id); }
+    match /leave/{id} { allow write: if self(id); }
+    match /dec/{id}   { allow write: if self(id); }
+    match /onb/{id}   { allow write: if self(id); }
+
+    // Private records: the person and admins only.
+    match /hrp/{id}     { allow read, write: if self(id) || admin(); }
+    match /claims/{id}  { allow read, write: if self(id) || admin(); }
+    match /claimst/{id} { allow read: if self(id) || admin(); }
+    match /slips/{id}   { allow read: if self(id) || admin(); }
+    match /letters/{id} { allow read: if self(id) || admin(); }
+
+    // Finance, recruitment and appraisals: admins only.
+    match /fin/{rest=**} { allow read: if admin(); }
+    match /rec/{rest=**} { allow read: if admin(); }
+  }
+}

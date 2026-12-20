@@ -1,0 +1,7 @@
+{
+  "app": "PlayZense Global Hub",
+  "note": "Company and leave settings carried over from the claude.ai hub",
+  "raw": {
+    "org/settings": {"company":{"addr":"Nugegoda, Sri Lanka","bank":"","email":"","name":"PlayZense Global","phone":"","tin":""},"epfEr":"","holidays":[],"openCash":0,"openDate":"2026-12-20","policy":{"annual":14,"casual":7,"maternity":84,"npDiv":30,"paternity":3,"satWork":false,"sick":7},"prefix":"PZ-INV-","terms":30,"vat":18,"vatNo":""}
+  }
+}
