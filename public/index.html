@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e1626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PlayZense Hub">
+<meta name="application-name" content="PlayZense Hub">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <script src="/firebase-config.js"></script>
 <script>/* standalone bridge: the hub asks window.claude for its services; pz-runtime.js answers once you're signed in */
 (function(){var q=[],f=null;window.claude={use:function(n){return f?f(n):new Promise(function(r){q.push([n,r])})}};
