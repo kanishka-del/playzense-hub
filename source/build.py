@@ -13,6 +13,19 @@ window.__pzResolve=function(fn){f=fn;q.splice(0).forEach(function(x){x[1](fn(x[0
 assert html.find('<head>') < 200
 html = html.replace('<head>', '<head>\n' + HEAD, 1)
 html = html.replace('<meta name="claude:search"', '<meta name="description"', 1)
+import re, hashlib, base64
+hashes = ["'sha256-%s'" % base64.b64encode(hashlib.sha256(m.encode()).digest()).decode()
+          for m in re.findall(r'<script>(.*?)</script>', html, re.S)]
+CSP = "; ".join([
+  "default-src 'self'",
+  "script-src 'self' " + " ".join(hashes) + " https://www.gstatic.com https://apis.google.com https://accounts.google.com https://cdnjs.cloudflare.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://firebasestorage.googleapis.com https://www.gstatic.com https://accounts.google.com https://cdnjs.cloudflare.com",
+  "frame-src https://*.firebaseapp.com https://accounts.google.com https://firebasestorage.googleapis.com blob:",
+  "worker-src 'self' blob:",
+  "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'", "upgrade-insecure-requests"])
 (OUT / 'index.html').write_text(html)
 shutil.copy(ROOT / 'src' / 'pz-runtime.js', OUT / 'pz-runtime.js')
 cfg = ROOT / 'firebase-config.js'
@@ -25,7 +38,10 @@ shutil.copy(cfg, OUT / 'firebase-config.js')
       {"key": "X-Content-Type-Options", "value": "nosniff"},
       {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
       {"key": "X-Frame-Options", "value": "DENY"},
-      {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()"}]},
+      {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"},
+      {"key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains"},
+      {"key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups"},
+      {"key": "Content-Security-Policy", "value": CSP}]},
     {"source": "/(index.html|firebase-config.js|pz-runtime.js)?", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
   ]}, indent=2))
 print('built', OUT / 'index.html', len(html))
