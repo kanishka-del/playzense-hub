@@ -27,13 +27,15 @@ service cloud.firestore {
     match /org/roles {
       allow read: if member() || owner();
       allow create: if owner() && !hasRoles() && request.resource.data.admins == [request.auth.uid];
-      allow update, delete: if admin();
+      // Admins manage access, but nobody can take the hub away from its owner.
+      allow update: if admin() && request.resource.data.get('owner', null) == resource.data.get('owner', null);
+      allow delete: if false;
     }
 
     // Default: members read, admins write. Private areas are excluded here and handled below.
     match /{col}/{rest=**} {
-      allow read: if member() && !(col in ['hrp', 'claims', 'claimst', 'slips', 'letters', 'rec', 'fin']);
-      allow write: if admin();
+      allow read: if member() && !(col in ['hrp', 'claims', 'claimst', 'slips', 'letters', 'rec', 'fin', 'audit']);
+      allow write: if admin() && col != 'audit' && request.path != rolesPath();
     }
 
     // Each person writes their own profile, leave, declarations and onboarding checklist.
@@ -52,5 +54,11 @@ service cloud.firestore {
     // Finance, recruitment and appraisals: admins only.
     match /fin/{rest=**} { allow read: if admin(); }
     match /rec/{rest=**} { allow read: if admin(); }
+
+    // Audit log: admins add entries in their own name; nobody can change or delete one.
+    match /audit/{id} {
+      allow read: if admin();
+      allow create: if admin() && request.resource.data.by == me();
+    }
   }
 }
