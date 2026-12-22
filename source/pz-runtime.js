@@ -91,7 +91,7 @@ async function resolveAccess(u) {
   let snap;
   try { snap = await F.getDoc(rolesRef) }
   catch (e) {
-    const b = ui.show(`<h1 id="pzt">You don’t have access yet</h1><p>You’re signed in as <b>${esc(email)}</b>, but this address hasn’t been invited to ${NAME}. Ask an admin to add it under <b>Run › Invite staff</b>, then sign in again.</p><button class="alt" id="pzo">Sign out</button>`);
+    const b = ui.show(`<h1 id="pzt">You don’t have access yet</h1><p>You’re signed in as <b>${esc(email)}</b>, but this address hasn’t been invited to ${NAME}. Ask an admin to add it under <b>Admin › Invite &amp; access</b>, then sign in again.</p><button class="alt" id="pzo">Sign out</button>`);
     b.querySelector('#pzo').onclick = () => A.signOut(auth); return null;
   }
   if (!snap.exists()) {
@@ -126,15 +126,24 @@ const db = {
       onSnapshot(next, err) { return F.onSnapshot(ref, { includeMetadataChanges: false }, s => next(wrapDoc(s)), e => err && err(errMap(e))) }
     };
   },
-  collection(path) {
-    const ref = F.collection(fs, path);
-    return {
-      path,
-      onSnapshot(next, err) { return F.onSnapshot(ref, s => next({ docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })), size: s.size, metadata: { fromCache: s.metadata.fromCache, hasPendingWrites: s.metadata.hasPendingWrites } }), e => err && err(errMap(e))) },
-      async get() { const s = await F.getDocs(ref); return { docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) } }
-    };
-  }
+  collection(path) { return query(F.collection(fs, path), path, []) }
 };
+// Chainable query, same shape as the claude.ai runtime: where / orderBy / limit, then get or onSnapshot.
+const genId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const qsnap = s => ({ docs: s.docs.map(d => ({ id: d.id, exists: true, data: () => d.data() })), size: s.size, empty: s.empty, metadata: { fromCache: s.metadata.fromCache, hasPendingWrites: s.metadata.hasPendingWrites } });
+function query(ref, path, cons) {
+  const q = () => cons.length ? F.query(ref, ...cons) : ref;
+  return {
+    path,
+    where: (f, op, v) => query(ref, path, [...cons, F.where(f, op, v)]),
+    orderBy: (f, dir) => query(ref, path, [...cons, F.orderBy(f, dir || 'asc')]),
+    limit: n => query(ref, path, [...cons, F.limit(n)]),
+    doc: id => db.doc(path + '/' + (id || genId())),
+    async add(d) { const r = db.doc(path + '/' + genId()); await r.set(d); return r },
+    onSnapshot(next, err) { return F.onSnapshot(q(), s => next(qsnap(s)), e => err && err(errMap(e))) },
+    async get() { try { return qsnap(await F.getDocs(q())) } catch (e) { throw errMap(e) } }
+  };
+}
 
 /* ---------- uploads ---------- */
 const assetsFor = acc => ({
@@ -185,6 +194,44 @@ async function gfetch(url, opt = {}, retry = true) {
   if (!r.ok) { const e = new Error(j?.error?.message || `Google returned an error (${r.status}).`); e.code = r.status === 403 ? 'forbidden' : r.status === 404 ? 'not_found' : 'google_error'; throw e }
   return j;
 }
+/* Gmail: sends invitations from the signed-in admin's own mailbox. Asked for separately, only when an admin sends one. */
+let mtok = null;
+async function mailToken(force) {
+  if (!force && mtok && mtok.exp > Date.now() + 60000) return mtok.t;
+  if (!cfg.googleClientId) { const e = new Error('Sending email isn’t set up for this hub yet.'); e.code = 'not_configured'; throw e }
+  await loadGis();
+  return new Promise((res, rej) => {
+    const c = google.accounts.oauth2.initTokenClient({
+      client_id: cfg.googleClientId, scope: 'https://www.googleapis.com/auth/gmail.send', include_granted_scopes: true, login_hint: auth.currentUser?.email || '',
+      callback: r => { if (r.error || !google.accounts.oauth2.hasGrantedAllScopes(r, 'https://www.googleapis.com/auth/gmail.send')) { const e = new Error('Permission to send email wasn’t given.'); e.code = 'needs_reauth'; return rej(e) } mtok = { t: r.access_token, exp: Date.now() + (r.expires_in || 3600) * 1000 }; res(mtok.t) },
+      error_callback: () => { const e = new Error('The Google window was closed or blocked. Allow pop-ups for this site and try again.'); e.code = 'needs_reauth'; rej(e) }
+    });
+    c.requestAccessToken({ prompt: mtok ? '' : 'consent' });
+  });
+}
+const b64u = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') };
+const hdr = v => /^[\x20-\x7e]*$/.test(v) ? v : '=?UTF-8?B?' + btoa(String.fromCharCode(...new TextEncoder().encode(v))) + '?=';
+async function sendMail({ to, subject, text, html, replyTo }) {
+  const addr = String(to || '').trim();
+  if (!/^[^@\s<>,]+@[^@\s<>,]+\.[a-z]{2,}$/i.test(addr)) throw new Error('That email address doesn’t look right: ' + addr);
+  const bnd = 'pz' + Math.random().toString(36).slice(2);
+  const raw = [`To: ${addr}`, `Subject: ${hdr(subject)}`, replyTo ? `Reply-To: ${replyTo}` : '', 'MIME-Version: 1.0', `Content-Type: multipart/alternative; boundary="${bnd}"`, '',
+    `--${bnd}`, 'Content-Type: text/plain; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', btoa(String.fromCharCode(...new TextEncoder().encode(text))).replace(/.{76}/g, '$&\r\n'),
+    `--${bnd}`, 'Content-Type: text/html; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', btoa(String.fromCharCode(...new TextEncoder().encode(html || text))).replace(/.{76}/g, '$&\r\n'), `--${bnd}--`, ''].filter((l, i) => l !== '' || i > 2).join('\r\n');
+  for (let i = 0; i < 2; i++) {
+    const t = await mailToken(i > 0);
+    const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw: b64u(raw) }) });
+    if (r.status === 401 && i === 0) { mtok = null; continue }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const m = j?.error?.message || '';
+      const e = new Error(/has not been used|is disabled|SERVICE_DISABLED/i.test(m) ? 'Gmail sending isn’t switched on for this hub yet. Ask the owner to enable the Gmail API in Google Cloud.' : (m || `Gmail returned an error (${r.status}).`));
+      e.code = /has not been used|is disabled|SERVICE_DISABLED/i.test(m) ? 'not_configured' : 'google_error'; throw e;
+    }
+    return { id: j.id };
+  }
+}
+
 const enc = encodeURIComponent, SH = 'https://sheets.googleapis.com/v4/spreadsheets/';
 const CONVERT = { 'text/csv': 'application/vnd.google-apps.spreadsheet', 'text/html': 'application/vnd.google-apps.document' };
 const TOOLS = {
@@ -222,6 +269,8 @@ window.PZ = {
   signOut: async () => { try { sessionStorage.removeItem('pz-gtok') } catch { } await A.signOut(auth); location.reload() },
   roles: null, email: '', config: { ownerEmail: OWNER, domain: cfg.domain || '' },
   googleReady: () => !!cfg.googleClientId,
+  sendMail: o => sendMail(o),
+  canMail: () => !!cfg.googleClientId,
   async importRaw(json) {
     const entries = Object.entries(json || {}).filter(([p]) => p.split('/').length % 2 === 0 && p !== 'org/roles');
     let n = 0; for (const [p, d] of entries) { await F.setDoc(F.doc(fs, p), clean(d), { merge: true }); n++ }

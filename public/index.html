@@ -455,6 +455,84 @@ header.bar::before{inset:0 calc(50% - 50vw)}
 .lockbox{border-radius:28px;padding:34px;text-align:center;width:min(380px,92vw)}.lockbox .mark{width:48px;height:48px;border-radius:14px;margin:0 auto 16px;display:grid;place-items:center;background:var(--ink2);color:var(--lime);font-weight:700}.lockbox p{color:var(--mute);margin:6px 0 18px}
 .secl{list-style:none;margin:0;padding:0}.secl li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--sep)}.secl li:first-child{border-top:0}.secl li>span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}.secl li.ok>span{background:var(--lime);color:var(--onlime)}.secl li.todo>span{background:light-dark(#fff1c9,#3a2d0c);color:#9a6400}.secl p{margin:3px 0 0;font-size:13.5px;color:var(--mute)}
 .ibtodo{padding:0 4px 4px}.ibtodo .card,.ibtodo>div{background:transparent;border:0;box-shadow:none}
+
+/* ---- PlayZense Connect ---- */
+.cn{display:grid;grid-template-columns:288px minmax(0,1fr);height:calc(100dvh - 128px);min-height:520px;border-radius:28px;overflow:hidden;padding:0!important}
+.cn.wp{grid-template-columns:288px minmax(0,1fr) 340px}
+.cnside{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--sep);background:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.03))}
+.cnme{display:flex;align-items:center;gap:6px;padding:14px 12px 8px}
+.cnst{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:6px;border-radius:14px;cursor:pointer}
+.cnst:hover{background:var(--gl2)}.cnst>span{min-width:0;display:flex;flex-direction:column}.cnst b{font-size:14px}.cnst span span{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnme .ib,.cnhd .ib,.cnph .ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--gl2);border:1px solid var(--glb);color:inherit;cursor:pointer;flex:none;font-size:16px}
+.cnme .ib svg,.cnhd .ib svg{width:17px;height:17px}.cnhd .ib.on{background:var(--ink2);color:var(--onink)}
+.cnsr{padding:4px 12px 8px}.cnsr .search{width:100%}
+.cnacts{display:flex;gap:6px;padding:0 12px 10px}.cnacts .btn{flex:1}
+.cnlist{overflow:auto;flex:1;padding:0 6px 14px}
+.cnlist h3,.cnh3 h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 12px 4px;letter-spacing:.01em}
+.cnr{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:7px 10px;border-radius:12px;cursor:pointer;min-height:40px}
+.cnr:hover{background:var(--gl2)}.cnr.on{background:var(--ink2);color:var(--onink)}.cnr.on .cnn span{color:inherit;opacity:.72}
+.cnr .av{width:28px;height:28px;font-size:11px;margin:0}.cnn{flex:1;min-width:0;display:flex;flex-direction:column}.cnn b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnn span{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cnr.cnun .cnn b{font-weight:700}.cnr.cnmu{opacity:.6}
+.cnr i{font-style:normal;background:var(--lime);color:var(--onlime);font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 6px}
+.cnh{width:28px;text-align:center;font-weight:600;color:var(--mute);flex:none}.cnh.lg{font-size:22px;width:36px}.lk{font-size:11px}
+.cnav{position:relative;display:inline-flex;flex:none}.cnav .av{margin:0}.cnav.grp{width:28px;height:28px;border-radius:50%;background:var(--gl2);border:1px solid var(--glb);display:grid;place-items:center;font-size:11px;font-weight:700}
+.pdot2{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid light-dark(#f4f6fa,#101827);background:#9aa3b2}
+.pdot2.ok{background:#2fb36b}.pdot2.busy{background:#e8a317}.pdot2.dnd{background:#e5484d}.pdot2.away{background:transparent;box-shadow:inset 0 0 0 2px #e8a317}.pdot2.leave{background:#7c6cf2}.pdot2.off{background:#b7bfcc}
+.cnmain{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cnhd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--sep)}
+.cnhd .av{width:36px;height:36px;margin:0}.cnti{flex:1;min-width:0}.cnti h2{font-size:17px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cnti p{margin:2px 0 0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnback{display:none!important}
+.cnjoin{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:var(--gl2);font-size:14px}
+.cns{flex:1;overflow:auto;padding:12px 8px 6px;overscroll-behavior:contain}
+.cnday{display:flex;align-items:center;gap:12px;margin:14px 12px 6px;font-size:12.5px;font-weight:600;color:var(--mute)}.cnday::before,.cnday::after{content:"";flex:1;height:1px;background:var(--sep)}
+.cnm{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:6px 12px;border-radius:14px}
+.cnm.cng{padding-top:1px}.cnm:hover,.cnm:focus-within{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.04))}
+.cnm.cnat{background:light-dark(rgba(201,243,106,.22),rgba(201,243,106,.08))}.cnm.cnpinned{box-shadow:inset 3px 0 0 #e8a317}.cnm.flash{animation:cnfl 1.6s ease}
+@keyframes cnfl{0%,40%{background:light-dark(rgba(201,243,106,.55),rgba(201,243,106,.2))}}
+.cnmav .av{width:36px;height:36px;margin:0}
+.cnw{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}.cnw b{font-size:14.5px}.cnw time{font-size:12px;color:var(--mute)}.cnpin{font-size:11.5px;color:#b57a00;font-weight:600}
+.cnt b,.cnt i,.cnt code,.cnt a,.cnt .mn{display:inline}
+.cnt{font-size:15px;line-height:1.5;overflow-wrap:anywhere}.cnt code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--gl2);border-radius:6px;padding:1px 5px}
+.cnt ul{margin:4px 0;padding-left:20px}.cnt blockquote,.cnq{margin:4px 0;padding:4px 10px;border-left:3px solid var(--sep);color:var(--mute);font-size:14px}
+.cnq b{color:var(--ink2,inherit)}.cnt a{color:light-dark(#0a62b0,#8fd3ff)}.mn{background:light-dark(rgba(10,98,176,.1),rgba(143,211,255,.14));border-radius:6px;padding:0 3px;font-weight:600}.mn.me{background:var(--lime);color:var(--onlime)}
+.cnedd{font-size:12px;color:var(--mute)}.cnseen{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+.cnfiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.cnimg img{max-width:280px;max-height:220px;border-radius:12px;display:block;object-fit:cover}
+.cnfile{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--gl2);border:1px solid var(--glb);color:inherit;text-decoration:none;max-width:320px}.cnfile svg{width:20px;height:20px;flex:none}.cnfile>span{display:flex;flex-direction:column;min-width:0}.cnfile b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cnfile span span{font-size:12px;color:var(--mute)}
+.cnrx{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}.cnrx button{border:1px solid var(--glb);background:var(--gl2);border-radius:999px;padding:2px 9px;font:inherit;font-size:13px;cursor:pointer;color:inherit}.cnrx button.on{background:light-dark(#e9f8c9,#2b3a12);border-color:light-dark(#9fd136,#6b8f22)}
+.cnack{border-radius:999px;padding:3px 12px!important;font-weight:600}.cnack.ok{font-size:13px;color:#1d8a4f;font-weight:600}
+.cnrep{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:none;border:1px solid transparent;border-radius:10px;padding:3px 8px 3px 4px;font:inherit;font-size:13px;color:light-dark(#0a62b0,#8fd3ff);cursor:pointer}.cnrep:hover{background:var(--gl2);border-color:var(--glb)}.cnrep .av{width:22px;height:22px;font-size:9.5px;margin:0 -4px 0 0}.cnrep b{margin-left:6px}.cnrep span{color:var(--mute)}
+.cnx{position:absolute;top:-14px;right:12px;display:none;gap:2px;padding:3px;border-radius:12px;background:light-dark(#fff,#1a2333);border:1px solid var(--glb);box-shadow:0 6px 18px rgba(15,23,42,.14)}
+.cnm:hover .cnx,.cnm:focus-within .cnx{display:flex}.cnx button{width:32px;height:30px;border:0;background:none;border-radius:8px;cursor:pointer;font-size:15px;color:inherit}.cnx button:hover{background:var(--gl2)}
+.cned textarea,.cnc textarea{width:100%;border:0;background:transparent;font:inherit;font-size:15px;line-height:1.45;resize:none;color:inherit;padding:10px 12px;outline:none;max-height:200px}
+.cned{background:var(--gl2);border:1px solid var(--glb);border-radius:12px;padding:4px}.cned .row{padding:0 6px 6px;gap:6px}
+.cnc{margin:6px 14px 0;border:1px solid var(--glb);border-radius:18px;background:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.05));box-shadow:var(--gls)}
+.cnc:focus-within{border-color:light-dark(#9fd136,#6b8f22)}
+.cntb{display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px}.cntb .row{gap:2px}
+.cntb .ib.s{width:32px;height:30px;border-radius:8px;border:0;background:none;cursor:pointer;color:var(--mute);font-size:14px;display:grid;place-items:center}.cntb .ib.s:hover{background:var(--gl2);color:inherit}
+.cnatt{position:relative;overflow:hidden}.cnatt input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.cnfq{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px}.cnfq:empty{display:none}.cnfq{padding-top:8px}
+.cnchip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;background:var(--gl2);border:1px solid var(--glb);border-radius:999px;padding:3px 6px 3px 10px}.cnchip button{border:0;background:none;cursor:pointer;color:inherit}.cnchip.up{padding-right:10px;color:var(--mute)}
+.cnrp{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 0;font-size:13px;color:var(--mute)}.cnrp .ib.s{border:0;background:none;cursor:pointer;color:inherit}
+.cnhint{font-size:11.5px;color:var(--mute);margin:6px 18px 12px}.cnro{margin:8px 14px 16px;padding:12px 14px;border-radius:14px;background:var(--gl2);font-size:14px;color:var(--mute)}
+.cnempty{margin:auto;text-align:center;padding:40px 24px;color:var(--mute);max-width:420px}.cnempty h3{color:inherit;margin:8px 0 6px;font-size:18px}.cnempty .cnh{display:block;margin:0 auto}
+.cnavrow{display:flex;justify-content:center;gap:4px}.cnavrow .av{margin:0}
+.cnpanel{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--sep);background:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.03))}
+.cnph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--sep)}.cnph h3{margin:0;font-size:16px}
+.cnps{flex:1;overflow:auto;padding:12px}.cnps h4{font-size:13px;margin:18px 0 8px;color:var(--mute)}.cnps .cnm{grid-template-columns:32px minmax(0,1fr);padding:6px 4px}.cnps .cnmav .av{width:30px;height:30px;font-size:11px}
+.cnpanel .cnc{margin:6px 10px 12px}
+.cnsf{padding:12px 12px 0}.cnsf .search{width:100%;margin-bottom:10px}.cnsf .fg{grid-template-columns:1fr 1fr;gap:8px}
+.cnhit{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;color:inherit;cursor:pointer}.cnhit:hover{background:var(--gl2)}
+.cnmem{list-style:none;margin:0;padding:0}.cnmem li{display:flex;align-items:center;gap:10px;padding:6px 0}.cnmem li>span{flex:1;min-width:0;display:flex;flex-direction:column}.cnmem b{font-size:14px;font-weight:500}.cnmem span span{font-size:12.5px;color:var(--mute)}.cnmem .av{width:30px;height:30px;font-size:11px}.cnmem .ib.s{border:0;background:none;cursor:pointer;color:var(--mute)}
+.cnpick{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:2px;border:1px solid var(--glb);border-radius:14px;padding:6px}
+.cnpick .ck{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px}.cnpick .ck:hover{background:var(--gl2)}.cnpick .av{width:28px;height:28px;font-size:11px;margin:0}.cnpick .small{margin-left:auto}
+.cndir h4{margin:16px 0 6px;font-size:13px;color:var(--mute)}.cndr{display:flex;align-items:center;gap:10px;padding:8px 4px;border-top:1px solid var(--sep)}.cndr>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}.cndr span span{font-size:13px;color:var(--mute)}
+.cnrxp{display:flex;gap:8px;flex-wrap:wrap}.cnrxp .btn{font-size:20px;padding:8px 14px}
+.cnbtn{position:relative}
+@media(max-width:1180px){.cn.wp{grid-template-columns:260px minmax(0,1fr)}.cn.wp .cnpanel{position:fixed;inset:0 0 0 auto;width:min(380px,100vw);z-index:60;background:light-dark(#f4f6fa,#0e1626);box-shadow:-10px 0 40px rgba(15,23,42,.2)}}
+@media(max-width:760px){.cn,.cn.wp{grid-template-columns:1fr;height:calc(100dvh - 150px);border-radius:22px}.cnmain{display:none}.cn.open .cnside{display:none}.cn.open .cnmain{display:flex}.cnback{display:grid!important}.cnx{right:6px}.cnimg img{max-width:100%}}
+@media (prefers-reduced-motion:reduce){.cnm.flash{animation:none}}
+.invact{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.inv textarea{min-height:76px}
+@media(max-width:760px){.cnhint{display:none}.cnc{margin-bottom:12px}.cnhd .row .btn{display:none}.cnhd{gap:8px;padding:12px}.cnti h2{font-size:16px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -610,20 +688,21 @@ const apprCount=()=>apprItems().length;
 const NAV=()=>{const F=FAM(),fam=Object.entries(F).filter(([,f])=>!f.hidden).map(([k,f])=>[f.ov,f.sn,famBadge(k)]);
  const ac=apprCount();
  return S.admin?[['dashboard','Home'],['mywork','My work'],['approvals','Approvals',ac],...fam]:[['dashboard','Home'],...fam,...(ac?[['approvals','Approvals',ac]]:[])]};
-const ROUTES=()=>{const F=FAM();return[['dashboard','Home'],['inbox','Inbox'],['approvals','Approvals'],['mywork','My work'],['mytasks','My tasks'],['profile','My profile'],['careers','Open roles'],...Object.values(F).flatMap(f=>f.apps)]};
+const ROUTES=()=>{const F=FAM();return[['dashboard','Home'],['inbox','Inbox'],['approvals','Approvals'],['mywork','My work'],['mytasks','My tasks'],['profile','My profile'],['careers','Open roles'],['chat','Connect'],...Object.values(F).flatMap(f=>f.apps)]};
 const route=()=>{const h=location.hash.slice(1)||'dashboard';return ROUTES().some(x=>x[0]===h)?h:'dashboard'};
 const navOn=(id,r)=>{if(id===r)return true;if(id==='mywork'&&r==='mytasks')return true;const f=famOf(r);return!!f&&FAM()[f].ov===id};
 function subnav(r){const f=famOf(r);if(!f)return'';const F=FAM()[f];if(F.apps.length<2)return'';return`<nav class="subnav" aria-label="${esc(F.n)} sections"><span class="snt">${esc(F.n)}</span>${F.apps.map(([id,l,n])=>`<a href="#${id}" class="${id===r?'on':''}" ${id===r?'aria-current="page"':''}>${l}${n?`<span class="n">${n}</span>`:''}</a>`).join('')}</nav>`}
 function drawNav(){$('#nav').innerHTML='';drawBar()}
+const IC_CHAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
 const IC_SRCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 const IC_BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9a6 6 0 1112 0c0 5 2 6.5 2 6.5H4S6 14 6 9M10 19a2 2 0 004 0"/></svg>';
-function drawBar(){const r=route(),meN=S.staff[S.me]?nm(S.me):(S.meName||''),un=inboxUnread(),co=esc(S.settings?.company?.name||'PlayZense Global');
+function drawBar(){const cu=typeof cnUnreadAll==='function'?cnUnreadAll():0;const r=route(),meN=S.staff[S.me]?nm(S.me):(S.meName||''),un=inboxUnread(),co=esc(S.settings?.company?.name||'PlayZense Global');
  const pills=NAV().map(([id,l,n])=>`<a href="#${id}" class="${navOn(id,r)?'on':''}" ${navOn(id,r)?'aria-current="page"':''}>${esc(l)}${n?`<span class="n">${n}</span>`:''}</a>`).join('');
  const A=FAMS().admin;
  const menu=S.meMenu?`<div class="mem" role="menu"><div class="memh">${S.staff[S.me]?av(S.me):`<span class="av a2">${esc((meN||'?')[0])}</span>`}<div><b>${esc(meN||'You')}</b><span>${esc(window.PZ?.email||S.staff[S.me]?.email||'')}</span><span>${S.realAdmin?(S.admin?'Admin view':'Employee preview'):'Employee'}</span></div></div>
  ${S.realAdmin?`<div class="sw memsw" role="group" aria-label="Switch view"><button data-act="mode" data-v="a" class="${S.admin?'on':''}" aria-pressed="${S.admin}">Admin</button><button data-act="mode" data-v="s" class="${!S.admin?'on':''}" aria-pressed="${!S.admin}">Employee</button></div>`:''}
  <a role="menuitem" href="#profile">${ico('profile')}My profile</a><a role="menuitem" href="#inbox">${ico('activities')}Inbox${un?`<span class="n">${un}</span>`:''}</a>${S.admin?A.apps.map(([id,l])=>`<a role="menuitem" href="#${id}">${ico(id)}${esc(l)}</a>`).join(''):''}<button role="menuitem" data-act="tour">${ico('onboarding')}Take the tour</button>${window.PZ?.signOut?`<button role="menuitem" data-act="signOut">${ico('backup')}Sign out</button>`:''}</div>`:'';
- $('#bar').innerHTML=`<div class="tb"><a class="logo" href="#dashboard" aria-label="${co} home"><span class="mark">PZ</span><b>PlayZense<span>Hub</span></b></a><nav class="pills" aria-label="Main">${pills}</nav><div class="tbr"><button class="srch" data-act="palette" aria-label="Search or create (Ctrl+K)">${IC_SRCH}<span>Search or create…</span><kbd>${/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><a class="ib bell${r==='inbox'?' on':''}" href="#inbox" aria-label="Inbox${un?', '+un+' unread':''}">${IC_BELL}${un?`<i>${un>9?'9+':un}</i>`:''}</a><div class="avm"><button class="avb" data-act="meMenu" aria-haspopup="true" aria-expanded="${!!S.meMenu}" aria-label="Your account menu">${S.staff[S.me]?av(S.me):`<span class="av a2">${esc((meN||'?')[0])}</span>`}</button>${menu}</div></div></div>`}
+ $('#bar').innerHTML=`<div class="tb"><a class="logo" href="#dashboard" aria-label="${co} home"><span class="mark">PZ</span><b>PlayZense<span>Hub</span></b></a><nav class="pills" aria-label="Main">${pills}</nav><div class="tbr"><button class="srch" data-act="palette" aria-label="Search or create (Ctrl+K)">${IC_SRCH}<span>Search or create…</span><kbd>${/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><a class="ib bell cnbtn${r==='chat'?' on':''}" href="#chat" aria-label="Connect${cu?', '+cu+' unread messages':''}" title="Connect">${IC_CHAT}${cu?`<i>${cu>9?'9+':cu}</i>`:''}</a><a class="ib bell${r==='inbox'?' on':''}" href="#inbox" aria-label="Inbox${un?', '+un+' unread':''}">${IC_BELL}${un?`<i>${un>9?'9+':un}</i>`:''}</a><div class="avm"><button class="avb" data-act="meMenu" aria-haspopup="true" aria-expanded="${!!S.meMenu}" aria-label="Your account menu">${S.staff[S.me]?av(S.me):`<span class="av a2">${esc((meN||'?')[0])}</span>`}</button>${menu}</div></div></div>`}
 function launcher(){const F=FAMS(),I=invs().filter(i=>!['draft','void'].includes(i.c.st)),t=today(),P=people();
  const stat={contacts:contacts().length+' contacts',clients:clientRecs().length+' companies',deals:deals().filter(d=>!['won','lost'].includes(d.stage)).length+' open deals',activities:acts().filter(a=>a.type==='task'&&!a.done).length+' open tasks',quotes:quotes().filter(q=>q.qs==='sent').length+' awaiting reply',retainers:big(mrr())+' a month',
   invoices:big(sum(I,i=>i.c.balL))+' outstanding',receivables:big(sum(I.filter(i=>i.c.st==='overdue'),i=>i.c.balL))+' overdue',payables:billsToApprove().length+' to approve',purchase:prAll().filter(x=>x.s==='pending').length+' waiting',portal:gs().portalSheet?'Connected':'Not set up',claims:claimsAll().filter(c=>c.s==='pending').length+' to review',payroll:S.runs[S.month]?(S.runs[S.month].status==='draft'?'Draft':'Finalised'):'Not started',compliance:complDue().filter(x=>x.state!=='done').length+' coming up',reports:'P&L, cash, tax',
@@ -1044,14 +1123,12 @@ VIEWS.deals=()=>{const g=guard();if(g)return g;const D=deals(),open=D.filter(d=>
  (D.length?`<div class="board hs">${DST.map(([k,l])=>{const C=D.filter(d=>(d.stage||'lead')===k).sort((a,b)=>(a.close||'9').localeCompare(b.close||'9')),tv=sum(C,d=>num(d.value));return`<section class="col2"><h3><span>${l}</span><em>${C.length}</em></h3>${C.map(d=>{const la=acts().find(a=>a.deal===d.id||(!a.deal&&nk(a.company)===nk(d.client)&&a.type!=='task'));return`<div class="cand"><button class="cb" data-act="editDeal" data-id="${d.id}"><b>${esc(d.title)}</b><span>${esc(d.client||'')}</span></button><div class="cm"><span>Amount</span><b>${fmt(num(d.value))}</b><span>Close date</span><b class="${d.close&&d.close<t&&!['won','lost'].includes(k)?'late':''}">${d.close?fd(d.close):'—'}</b><span>Last activity</span><b>${la?shortD((la.date||la.at).slice(0,10)):'None'}</b></div><div class="cf">${d.owner?`<span class="pn" title="Owner">${av(d.owner)}</span>`:'<span></span>'}<select class="dsel" data-id="${d.id}" aria-label="Move ${esc(d.title)} to stage">${DST.map(([s,sl])=>`<option value="${s}" ${s===k?'selected':''}>${sl}</option>`).join('')}</select></div></div>`}).join('')||'<p class="small mute" style="margin:4px 2px">No deals</p>'}<footer><span>Total</span><b>${big(tv)}</b><span>Weighted</span><b>${big(tv*(W[k]||0))}</b></footer></section>`}).join('')}</div>`:`<div class="empty"><p style="margin:0 0 12px">No deals yet. Track every opportunity from first contact to won.</p><button class="btn p" data-act="newDeal">Create deal</button></div>`)};
 
 function accessCard(joined,off,msg){const r=window.PZ.roles||{},D=r.domains||[],E=r.emails||[],AD=r.admins||[];
- return`<div class="grid g2"><div class="card"><h2>1 · Who can sign in</h2><p class="mute" style="margin:0 0 14px">People sign in with Google or an emailed link. Only these addresses can open the hub.</p>
- <h3 style="font-size:14px;margin:0 0 8px">Company domains</h3>${D.length?`<table><tbody>${D.map(d=>`<tr><td>Anyone <b>@${esc(d)}</b></td><td class="r"><button class="btn s" data-act="accRm" data-id="${esc('d|'+d)}">Remove</button></td></tr>`).join('')}</tbody></table>`:'<p class="small mute">No domain — only invited emails can sign in.</p>'}
+ return`<div class="grid g2">${inviteCardSA()}<div class="card"><h2>Company domains</h2><p class="mute" style="margin:0 0 14px">Anyone with an address at these domains can sign in. Everyone else needs an invitation.</p>
+${D.length?`<table><tbody>${D.map(d=>`<tr><td>Anyone <b>@${esc(d)}</b></td><td class="r"><button class="btn s" data-act="accRm" data-id="${esc('d|'+d)}">Remove</button></td></tr>`).join('')}</tbody></table>`:'<p class="small mute">No domain — only invited emails can sign in.</p>'}
  <div class="row" style="margin:10px 0 18px"><input class="search" id="acc-d" placeholder="company.com" aria-label="Add a company domain"><button class="btn s" data-act="accAddD">Add domain</button></div>
- <h3 style="font-size:14px;margin:0 0 8px">Invited emails (${E.length})</h3>${E.length?`<table><tbody>${E.map(x=>`<tr><td>${esc(x)}</td><td class="r"><button class="btn s" data-act="accRm" data-id="${esc('e|'+x)}">Remove</button></td></tr>`).join('')}</tbody></table>`:'<p class="small mute">None yet. Add freelancers or anyone without a company address.</p>'}
- ${TA('acc-e','Add emails (one per line, or separated by commas)','')}<div class="row" style="margin-top:8px"><button class="btn p" data-act="accAddE">Invite these emails</button></div></div>
- <div class="card"><h2>2 · Send this message <button class="btn s" data-act="copyInvite">Copy</button></h2><pre style="white-space:pre-wrap;font:inherit;background:var(--soft);padding:14px;border-radius:10px">${esc(msg)}</pre></div>
- <div class="card"><h2>3 · Admins</h2><p class="mute" style="margin:0 0 12px">Admins see all finance, salaries and private details, and can change who has access. Keep this list short — line managers approve leave without being admins.</p>${joined.length?`<table><tbody>${joined.map(id=>`<tr><td><b>${esc(full(id))}</b><br><span class="small mute">${esc(S.staff[id].email||S.staff[id].title||'')}</span></td><td class="r">${AD.includes(id)?(id===S.me?chip('paid','Admin (you)'):`<button class="btn s" data-act="accAdm" data-id="${id}|0">Remove admin</button>`):`<button class="btn s" data-act="accAdm" data-id="${id}|1">Make admin</button>`}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nobody has created a profile yet.</div>'}<p class="small mute" style="margin:12px 0 0">Owner: ${esc(r.owner||'')}</p></div>
- <div class="card"><h2>4 · Who's joined</h2>${joined.length?`<table><tbody>${joined.map(id=>`<tr><td>${esc(full(id))}</td><td>${esc(S.staff[id].title||'')}</td><td>${onbPct(id)}% onboarded</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nobody yet.</div>'}${off.length?`<p class="small mute">Added without an account: ${off.map(x=>esc(full(x))).join(', ')}</p>`:''}</div></div>`}
+</div>
+ <div class="card"><h2>Admins</h2><p class="mute" style="margin:0 0 12px">Admins see all finance, salaries and private details, and can change who has access. Keep this list short — line managers approve leave without being admins.</p>${joined.length?`<table><tbody>${joined.map(id=>`<tr><td><b>${esc(full(id))}</b><br><span class="small mute">${esc(S.staff[id].email||S.staff[id].title||'')}</span></td><td class="r">${AD.includes(id)?(id===S.me?chip('paid','Admin (you)'):`<button class="btn s" data-act="accAdm" data-id="${id}|0">Remove admin</button>`):`<button class="btn s" data-act="accAdm" data-id="${id}|1">Make admin</button>`}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nobody has created a profile yet.</div>'}<p class="small mute" style="margin:12px 0 0">Owner: ${esc(r.owner||'')}</p></div>
+ <div class="card"><h2>Who's joined</h2>${joined.length?`<table><tbody>${joined.map(id=>`<tr><td>${esc(full(id))}</td><td>${esc(S.staff[id].title||'')}</td><td>${onbPct(id)}% onboarded</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nobody yet.</div>'}${off.length?`<p class="small mute">Added without an account: ${off.map(x=>esc(full(x))).join(', ')}</p>`:''}</div></div>`}
 async function setRoles(upd){await S.db.doc('org/roles').update(upd);audit('Updated','org/roles',upd)}
 /* ================= BLUEPRINT v2 FEATURES ================= */
 const dayN=s=>Math.round((pd(s)-pd(today()))/864e5);
@@ -1295,6 +1372,346 @@ let pzLastAct=Date.now();
 const lockNow=()=>{if(window.PZ?.signOut){window.PZ.signOut();return}if($('#lock'))return;const el=document.createElement('div');el.id='lock';el.innerHTML=`<div class="lockbox glass" role="dialog" aria-modal="true" aria-labelledby="lk-t"><div class="mark">PZ</div><h2 id="lk-t">Locked for your privacy</h2><p>The hub was locked after a period without activity.</p><button class="btn p" id="lk-go">Continue</button></div>`;document.body.appendChild(el);$('#lk-go').onclick=()=>{el.remove();pzLastAct=Date.now()};$('#lk-go').focus()};
 ['mousemove','keydown','click','touchstart','scroll'].forEach(ev=>addEventListener(ev,()=>{if(!$('#lock'))pzLastAct=Date.now()},{passive:true}));
 setInterval(()=>{const m=num(secS().idle);if(S.me&&m>0&&Date.now()-pzLastAct>m*60000)lockNow()},20000);
+
+/* ================= PLAYZENSE CONNECT (team chat) =================
+   Blueprint pillar 05. Standalone (Firebase) only, because private conversations need server-side rules:
+   chan/<c>            channel: {n,d,cat,priv,ro,ack,own[],mem[],proj,arch,by,at}
+   chan/<c>/m/<id>     message: {by,t,at,re?,q?,ed?,rx{emoji:[ids]},pin?,ack{id:at},f[]}
+   dm/<t>              conversation: {mem[],n?,by,at,last{at,by,t},rd{id:at}}   t = "p~a~b" for one-to-one
+   dm/<t>/m/<id>       message (same shape)
+   chatr/<me>          own read marks, bookmarks, mutes, do-not-disturb, quiet hours (private to the person)
+   pres/<me>           presence: {at,st,msg}
+   Admins can see and moderate public channels, but cannot read private channels or direct messages. */
+const CHAT_OK=()=>!!window.PZ?.standalone;
+const CN={ch:{},m:{},sub:{},dm:{},sel:'',open:false,panel:null,thr:null,q:'',edit:null,reply:null,seen:new Set(),t0:Date.now(),me:null,pres:{},started:false,draft:{},sq:'',sf:{}};
+try{CN.draft=JSON.parse(localStorage.getItem('pz-drafts')||'{}')}catch{}
+const CN_CAT=[['company','Company'],['dept','Departments'],['project','Projects'],['team','Teams']];
+const CN_RX=['👍','❤️','😂','🎉','👀','✅'];
+const CN_ST={auto:['Available','ok'],busy:['Busy','busy'],dnd:['Do not disturb','dnd'],away:['Away','away']};
+const cnId=()=>Date.now().toString(36).padStart(9,'0')+Math.random().toString(36).slice(2,7);
+const cnPeople=()=>Object.keys(S.staff).filter(id=>!isOff(id)&&!S.staff[id]?.left);
+const cnPair=x=>'p~'+[S.me,x].sort().join('~');
+const cnPrefs=()=>CN.me||{};
+const cnK=(kind,id)=>kind+':'+id;
+const cnList=k=>Object.values(CN.m[k]||{}).filter(m=>!m.re).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+const cnReplies=(k,pid)=>Object.values(CN.m[k]||{}).filter(m=>m.re===pid).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+const cnAll=k=>Object.values(CN.m[k]||{});
+const cnBase=()=>{const w=new Date(Date.now()-7*864e5).toISOString(),j=S.staff[S.me]?.at;return j&&j>w?j:w};
+const cnLastRead=k=>(cnPrefs().r||{})[k]||cnBase();
+const cnUnread=k=>{const r=cnLastRead(k);return cnAll(k).filter(m=>m.by!==S.me&&String(m.at)>r).length};
+const cnMuted=k=>!!(cnPrefs().mute||{})[k];
+const cnFirst=id=>(S.staff[id]?.pref||nm(id)||'').split(/\s+/)[0];
+const cnMentions=(t,id=S.me)=>{const f=cnFirst(id);return !!f&&(new RegExp('@'+f.replace(/[^\w]/g,'')+'\\b','i').test(t)||/@(channel|everyone|here)\b/i.test(t))};
+const cnConvs=()=>[...Object.values(CN.ch).filter(c=>c.joined&&!c.arch).map(c=>cnK('c',c.id)),...Object.keys(CN.dm).map(t=>cnK('d',t))];
+const cnUnreadAll=()=>CHAT_OK()&&CN.me?cnConvs().filter(k=>!cnMuted(k)).reduce((n,k)=>n+cnUnread(k),0):0;
+function cnQuiet(){const p=cnPrefs();if(p.dnd&&p.dnd>new Date().toISOString())return true;if(CN.pres[S.me]?.st==='dnd')return true;
+ const q=p.quiet;if(q?.on&&q.from&&q.to){const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');return q.from<=q.to?hm>=q.from&&hm<q.to:hm>=q.from||hm<q.to}return false}
+function cnPresence(id){const L=onLeave(id,today());if(L)return['On leave','leave'];const p=CN.pres[id];if(!p)return['Offline','off'];
+ const live=Date.now()-Date.parse(p.at)<150000;if(!live)return['Offline','off'];return CN_ST[p.st]||CN_ST.auto}
+const cnDot=id=>{const[l,c]=cnPresence(id);return`<span class="pdot2 ${c}" title="${esc(l)}" aria-label="${esc(l)}"></span>`};
+const cnAv=id=>`<span class="cnav">${av(id)}${cnDot(id)}</span>`;
+
+/* ---- live data ---- */
+function cnStart(){if(!CHAT_OK()||!S.db||!S.me)return;const db=S.db;
+ if(!CN.started){CN.started=true;
+  db.doc('chatr/'+S.me).onSnapshot(s=>{CN.me=s.exists?{...s.data()}:{r:{}};cnTick()},()=>{CN.me={r:{}}});
+  db.collection('pres').onSnapshot(s=>{CN.pres=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(route()==='chat')cnPatch()},()=>{});
+  const onCh=(tag)=>s=>{for(const d of s.docs){const c={id:d.id,...d.data()};c.joined=(c.mem||[]).includes(S.me)||(c.cat==='company'&&!c.priv);CN.ch[d.id]=c}
+   if(tag==='all'||tag==='pub')for(const id of Object.keys(CN.ch))if(!s.docs.some(d=>d.id===id)&&(tag==='all'||!CN.ch[id].priv))delete CN.ch[id];
+   cnSubs();cnTick();if(S.realAdmin&&!s.metadata.fromCache)cnSeed()};
+  if(S.realAdmin)db.collection('chan').onSnapshot(onCh('all'),()=>{});
+  else{db.collection('chan').where('priv','==',false).onSnapshot(onCh('pub'),()=>{});db.collection('chan').where('mem','array-contains',S.me).onSnapshot(onCh('mine'),()=>{})}
+  db.collection('dm').where('mem','array-contains',S.me).onSnapshot(s=>{const fresh=Object.fromEntries(Object.entries(CN.dm).filter(([,v])=>v.fresh));CN.dm={...fresh,...Object.fromEntries(s.docs.map(d=>[d.id,{id:d.id,...d.data()}]))};cnSubs();cnTick()},()=>{});
+  cnBeat();setInterval(cnBeat,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){cnBeat();if(route()==='chat'){cnMarkRead();drawBar()}}})}}
+function cnBeat(){if(document.hidden||!S.db||!S.me)return;const st=CN.pres[S.me]?.st||'auto',msg=CN.pres[S.me]?.msg||'';S.db.doc('pres/'+S.me).set({at:new Date().toISOString(),st,msg,em:window.PZ?.email||''}).catch(()=>{})}
+function cnSubs(){const db=S.db;const want=new Set();
+ for(const c of Object.values(CN.ch))if(!c.arch&&(c.joined||cnK('c',c.id)===CN.sel)&&(!c.priv||c.joined))want.add(cnK('c',c.id));
+ for(const t of Object.keys(CN.dm))if(!CN.dm[t].fresh)want.add(cnK('d',t));
+ for(const k of want){if(CN.sub[k])continue;const[kind,id]=[k[0],k.slice(2)];const path=(kind==='c'?'chan/':'dm/')+id+'/m';
+  CN.sub[k]=db.collection(path).orderBy('at','desc').limit(400).onSnapshot(s=>{CN.m[k]=Object.fromEntries(s.docs.map(d=>[d.id,{id:d.id,k,pend:!!s.metadata.hasPendingWrites,...d.data()}]));cnTick()},()=>{delete CN.sub[k]})}
+ for(const k of Object.keys(CN.sub))if(!want.has(k)){try{CN.sub[k]()}catch{}delete CN.sub[k];delete CN.m[k]}}
+async function cnSeed(){if(CN.seeded)return;CN.seeded=true;const all=cnPeople();
+ const base={general:{n:'General',d:'Company-wide conversation for everyone at PlayZense.',cat:'company',ro:false,ack:false},announcements:{n:'Announcements',d:'News from management. Only admins post here; please acknowledge each update.',cat:'company',ro:true,ack:true}};
+ for(const[id,c]of Object.entries(base))if(!CN.ch[id])await S.db.doc('chan/'+id).set({...c,priv:false,own:[S.me],mem:all.includes(S.me)?all:[S.me,...all],by:S.me,at:stamp(),arch:false}).catch(()=>{})}
+function cnTick(){const quiet=cnQuiet();
+ for(const[k,o]of Object.entries(CN.m))for(const m of Object.values(o)){if(CN.seen.has(m.id))continue;CN.seen.add(m.id);
+  if(m.by===S.me||Date.parse(m.at)<CN.t0||cnMuted(k)&&!cnMentions(m.t))continue;
+  const here=route()==='chat'&&CN.sel===k&&!document.hidden;if(here||quiet)continue;
+  const isDm=k[0]==='d',mine=cnMentions(m.t),replyToMe=m.re&&CN.m[k][m.re]?.by===S.me;if(!isDm&&!mine&&!replyToMe)continue;
+  const who=nm(m.by)||'Someone',where=isDm?'':' in #'+(CN.ch[k.slice(2)]?.n||'');
+  if(document.hidden&&window.Notification?.permission==='granted'){try{const n=new Notification(who+where,{body:cnPlain(m.t).slice(0,140),tag:k});n.onclick=()=>{window.focus();CN.sel=k;CN.open=true;location.hash='#chat'}}catch{}}
+  else toast((replyToMe?'Reply from ':mine&&!isDm?'Mention from ':'')+who+where+': '+cnPlain(m.t).slice(0,80))}
+ const n=cnUnreadAll();document.title=(n?`(${n}) `:'')+(S.settings?.company?.name||'PlayZense Global')+' Hub';
+ drawBar();if(route()==='chat'){cnPatch();cnMarkRead()}}
+function cnMarkRead(){if(route()!=='chat'||document.hidden||!CN.me||!CN.sel)return;const k=CN.sel,L=cnAll(k),last=L.reduce((a,m)=>String(m.at)>a?String(m.at):a,'');
+ if(!last||cnLastRead(k)>=last)return;CN.me={...CN.me,r:{...(CN.me.r||{}),[k]:last}};{const sd=$('#cn-side'),q=document.activeElement?.id==='cn-q';if(sd&&!q)sd.innerHTML=cnSide();drawBar();const n=cnUnreadAll();document.title=(n?`(${n}) `:'')+(S.settings?.company?.name||'PlayZense Global')+' Hub'}
+ clearTimeout(CN.rt);CN.rt=setTimeout(()=>{S.db.doc('chatr/'+S.me).update({r:CN.me.r}).catch(()=>S.db.doc('chatr/'+S.me).set({...CN.me}).catch(()=>{}));
+  if(k[0]==='d')S.db.doc('dm/'+k.slice(2)).update({rd:{[S.me]:last}}).catch(()=>{})},1000)}
+const cnSavePrefs=async p=>{CN.me={...CN.me,...p};try{await S.db.doc('chatr/'+S.me).update(p)}catch{await S.db.doc('chatr/'+S.me).set({...CN.me})}};
+
+/* ---- formatting (escape first, then a small, safe subset of Markdown) ---- */
+const cnPlain=t=>String(t||'').replace(/[*_`>]/g,'');
+function cnFmt(t){let h=esc(String(t||''));
+ h=h.replace(/`([^`\n]{1,300})`/g,'<code>$1</code>').replace(/\*([^*\n]{1,300})\*/g,'<b>$1</b>').replace(/(^|[\s(])_([^_\n]{1,300})_(?=[\s).,!?]|$)/g,'$1<i>$2</i>');
+ h=h.replace(/https:\/\/[^\s<]+[^\s<.,;:!?)\]'"]/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u.replace(/^https:\/\//,'').slice(0,60)}${u.length>68?'…':''}</a>`);
+ h=h.replace(/(^|\s)@([A-Za-z][\w.-]{1,30})/g,(m,s,n)=>`${s}<b class="mn${cnFirst(S.me).toLowerCase()===n.toLowerCase()||/^(channel|everyone|here)$/i.test(n)?' me':''}">@${n}</b>`);
+ const L=h.split('\n');let out='',ul=false;for(const l of L){if(/^- /.test(l)){if(!ul){out+='<ul>';ul=true}out+='<li>'+l.slice(2)+'</li>';continue}if(ul){out+='</ul>';ul=false}
+  out+=/^&gt; /.test(l)?`<blockquote>${l.slice(5)}</blockquote>`:l+'<br>'}if(ul)out+='</ul>';return out.replace(/(<br>)+$/,'')}
+const cnDay=d=>{const t=today(),x=String(d).slice(0,10);return x===t?'Today':x===addDays(t,-1)?'Yesterday':pd(x).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};
+const cnTime=a=>new Date(a).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const cnSize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+
+/* ---- conversations ---- */
+function cnConv(k){if(!k)return null;const id=k.slice(2);
+ if(k[0]==='c'){const c=CN.ch[id];if(!c)return null;const owner=(c.own||[]).includes(S.me);return{k,c,name:c.n,sub:c.d||'',priv:c.priv,canPost:!c.arch&&(c.joined||!c.priv)&&(!c.ro||S.realAdmin||owner),owner:owner||S.realAdmin,mod:owner||(S.realAdmin&&!c.priv)}}
+ const t=CN.dm[id]||(id.startsWith('p~')?{id,mem:id.slice(2).split('~'),fresh:true}:null);if(!t)return null;const others=(t.mem||[]).filter(x=>x!==S.me);
+ return{k,t,others,name:t.n||others.map(x=>others.length>1?cnFirst(x):full(x)).join(', ')||'Just you',sub:others.length===1?(S.staff[others[0]]?.title||''):others.length+1+' people',canPost:true,group:others.length>1}}
+function cnDmLast(t){const L=cnAll(cnK('d',t.id));return L.reduce((a,m)=>!a||m.at>a.at?m:a,null)||t.last||null}
+
+function cnSide(){const q=CN.q.toLowerCase(),C=Object.values(CN.ch).filter(c=>c.joined&&!c.arch&&(!q||c.n.toLowerCase().includes(q)));
+ const D=Object.values(CN.dm).filter(t=>!t.fresh||cnK('d',t.id)===CN.sel).map(t=>({t,c:cnConv(cnK('d',t.id)),l:cnDmLast(t)})).filter(x=>x.c&&(!q||x.c.name.toLowerCase().includes(q))).sort((a,b)=>String(b.l?.at||b.t.at).localeCompare(String(a.l?.at||a.t.at)));
+ const me=CN.pres[S.me],[sl,sc]=cnPresence(S.me),dnd=cnPrefs().dnd>new Date().toISOString();
+ const row=(k,lbl,pre,sub,priv)=>{const u=cnUnread(k),on=CN.sel===k,mu=cnMuted(k);return`<button class="cnr${on?' on':''}${u&&!mu?' cnun':''}${mu?' cnmu':''}" data-act="cnOpen" data-id="${esc(k)}" ${on?'aria-current="true"':''}>${pre}<span class="cnn"><b>${lbl}${priv?' <span class="lk" aria-label="private">🔒</span>':''}</b>${sub?`<span>${sub}</span>`:''}</span>${u&&!mu?`<i aria-label="${u} unread">${u>99?'99+':u}</i>`:''}</button>`};
+ const grp=CN_CAT.map(([cat,l])=>{const L=C.filter(c=>(c.cat||'team')===cat).sort((a,b)=>(a.id==='announcements'?-1:0)-(b.id==='announcements'?-1:0)||a.n.localeCompare(b.n));return L.length?`<h3>${l}</h3>`+L.map(c=>row(cnK('c',c.id),esc(c.n),'<span class="cnh" aria-hidden="true">#</span>','',c.priv)).join(''):''}).join('');
+ return`<div class="cnme"><button class="cnst" data-act="cnStatus" aria-label="Your status: ${esc(sl)}">${S.staff[S.me]?cnAv(S.me):''}<span><b>${esc(nm(S.me)||'You')}</b><span>${esc(me?.msg||sl)}${dnd?' · notifications paused':''}</span></span></button><button class="ib" data-act="cnPrefsOpen" aria-label="Notification settings" title="Notification settings">${IC_BELL}</button></div>
+ <div class="cnsr"><input class="search" id="cn-q" placeholder="Jump to a conversation" value="${esc(CN.q)}" aria-label="Jump to a conversation" autocomplete="off"></div>
+ <div class="cnacts"><button class="btn s p" data-act="cnNewDm">New message</button><button class="btn s" data-act="cnDir">Browse channels</button></div>
+ <div class="cnlist">${grp||(q?'':'<p class="small mute" style="padding:0 12px">You haven’t joined any channels yet.</p>')}
+ <div class="cnh3"><h3>Direct messages</h3></div>${D.map(x=>row(x.c.k,esc(x.c.name),x.c.group?`<span class="cnav grp" aria-hidden="true">${x.c.others.length+1}</span>`:cnAv(x.c.others[0]||S.me),x.l?esc((x.l.by===S.me?'You: ':'')+cnPlain(x.l.t).slice(0,48)):'',false)).join('')||`<p class="small mute" style="padding:0 12px">${q?'No conversations match.':'Start a conversation with anyone on the team.'}</p>`}</div>`}
+
+function cnMsg(m,k,c,opts={}){const mine=m.by===S.me,ed=CN.edit===m.id,grp=opts.grp,rep=opts.thread?[]:cnReplies(k,m.id),bm=!!(cnPrefs().bm||{})[m.id];
+ const rx=Object.entries(m.rx||{}).filter(([,v])=>v?.length);const ackN=Object.keys(m.ack||{}).length,needAck=c.c?.ack&&!opts.thread,acked=!!(m.ack||{})[S.me];
+ const files=(m.f||[]).map(f=>/^image\//.test(f.type)&&/^https:\/\//.test(f.id)?`<a class="cnimg" href="${esc(f.id)}" target="_blank" rel="noopener"><img src="${esc(f.id)}" alt="${esc(f.name)}" loading="lazy"></a>`:/^https:\/\//.test(f.id)?`<a class="cnfile" href="${esc(f.id)}" target="_blank" rel="noopener">${ico('documents')}<span><b>${esc(f.name)}</b><span>${cnSize(f.size||0)}</span></span></a>`:'').join('');
+ const seen=opts.seen?`<span class="cnseen">${opts.seen}</span>`:'';
+ return`<div class="cnm${grp?' cng':''}${mine?' cnmine':''}${cnMentions(m.t)&&!mine?' cnat':''}${m.pin?' cnpinned':''}" data-mid="${esc(m.id)}" id="m-${esc(m.id)}">${grp?'<span class="cnmav"></span>':`<span class="cnmav">${av(m.by)}</span>`}<div class="cnb">
+ ${grp?'':`<div class="cnw"><b>${esc(nm(m.by)||'Former member')}</b><time datetime="${esc(m.at)}">${cnTime(m.at)}</time>${m.pin?'<span class="cnpin">Pinned</span>':''}</div>`}
+ ${m.q?`<blockquote class="cnq"><b>${esc(nm(m.q.by)||'')}</b> ${esc(cnPlain(m.q.t).slice(0,200))}</blockquote>`:''}
+ ${ed?`<div class="cned"><textarea id="cn-edit" aria-label="Edit message" rows="2">${esc(m.t)}</textarea><div class="row"><button class="btn s p" data-act="cnSaveEdit" data-id="${esc(m.id)}">Save</button><button class="btn s" data-act="cnCancelEdit">Cancel</button></div></div>`:`<div class="cnt">${cnFmt(m.t)}${m.ed?' <span class="cnedd">(edited)</span>':''}</div>`}
+ ${files?`<div class="cnfiles">${files}</div>`:''}
+ ${rx.length||needAck?`<div class="cnrx">${rx.map(([e,v])=>`<button class="${v.includes(S.me)?'on':''}" data-act="cnReact" data-id="${esc(m.id)}" data-e="${esc(e)}" title="${esc(v.map(x=>nm(x)).join(', '))}" aria-label="${esc(e)} ${v.length}, ${v.includes(S.me)?'remove your reaction':'react'}">${e} ${v.length}</button>`).join('')}${needAck?(acked?`<span class="cnack ok">✓ Acknowledged${c.owner?` · ${ackN} of ${c.c.cat==='company'&&!c.c.priv?cnPeople().length:(c.c.mem||[]).length}`:''}</span>`:`<button class="cnack" data-act="cnAck" data-id="${esc(m.id)}">Acknowledge</button>${c.owner?`<span class="small mute">${ackN} of ${c.c.cat==='company'&&!c.c.priv?cnPeople().length:(c.c.mem||[]).length}</span>`:''}`):''}</div>`:''}
+ ${rep.length?`<button class="cnrep" data-act="cnThread" data-id="${esc(m.id)}">${rep.slice(-3).map(r=>av(r.by)).join('')}<b>${rep.length} repl${rep.length>1?'ies':'y'}</b><span>Last ${cnTime(rep[rep.length-1].at)}</span></button>`:''}
+ ${m.pend&&mine?'<span class="cnseen">Sending…</span>':seen}</div>
+ ${ed?'':`<div class="cnx" role="toolbar" aria-label="Message actions">${CN_RX.slice(0,3).map(e=>`<button data-act="cnReact" data-id="${esc(m.id)}" data-e="${e}" aria-label="React ${e}">${e}</button>`).join('')}${opts.thread?'':`<button data-act="cnThread" data-id="${esc(m.id)}" aria-label="Reply in thread" title="Reply in thread">↩</button>`}<button data-act="cnMore" data-id="${esc(m.id)}" aria-label="More actions" title="More">⋯</button></div>`}</div>`}
+
+function cnMsgs(k){const c=cnConv(k);if(!c)return'';const L=cnList(k);
+ if(!L.length)return`<div class="cnempty">${c.c?`<span class="cnh lg">#</span><h3>Welcome to #${esc(c.name)}</h3><p>${esc(c.sub||'This is the start of the channel.')}</p>`:`<div class="cnavrow">${c.others.map(av).join('')}</div><h3>${esc(c.name)}</h3><p>This conversation is private to ${c.group?'the people in it':'the two of you'}. Admins can’t read it.</p>`}</div>`;
+ let out='',pdx='',pb='',pa=0;const lastMine=[...L].reverse().find(m=>m.by===S.me),rd=c.t?.rd||{};
+ for(const m of L){const d=String(m.at).slice(0,10),t=Date.parse(m.at);if(d!==pdx){out+=`<div class="cnday"><span>${cnDay(m.at)}</span></div>`;pb=''}
+  const grp=m.by===pb&&t-pa<5*60000&&!m.q;pdx=d;pb=m.by;pa=t;
+  let seen='';if(c.t&&lastMine&&m.id===lastMine.id&&!m.pend){const who=c.others.filter(x=>(rd[x]||'')>=m.at);seen=who.length?(c.group?'Seen by '+who.map(cnFirst).join(', '):'Seen'):'Delivered'}
+  out+=cnMsg(m,k,c,{grp,seen})}
+ return out}
+
+function cnHead(c){const notif=window.Notification&&Notification.permission==='default'?'<button class="btn s" data-act="cnNotif">Turn on notifications</button>':'';
+ const pres=c.t&&!c.group?(()=>{const[l]=cnPresence(c.others[0]);return l})():'';
+ return`<button class="ib cnback" data-act="cnBack" aria-label="Back to conversations">‹</button>${c.c?`<span class="cnh lg" aria-hidden="true">${c.priv?'🔒':'#'}</span>`:c.group?`<span class="cnav grp" aria-hidden="true">${c.others.length+1}</span>`:cnAv(c.others[0])}
+ <div class="cnti"><h2>${esc(c.c?c.name:c.name)}</h2><p>${esc([pres,c.sub].filter(Boolean).join(' · '))}${c.c?` · ${c.c.cat==='company'&&!c.c.priv?cnPeople().length:(c.c.mem||[]).length} members`:''}</p></div>
+ <div class="row">${notif}<button class="ib" data-act="cnSearch" aria-label="Search messages" title="Search messages">${IC_SRCH}</button><button class="ib${CN.panel==='info'?' on':''}" data-act="cnInfo" aria-label="Details, members and pinned messages" title="Details">ⓘ</button></div>`}
+
+function cnComposer(c,thread){const k=c.k+(thread?'#'+thread:''),dr=CN.draft[k]||'',id=thread?'cn-tt':'cn-t',rp=!thread&&CN.reply?cnFind(CN.reply):null;
+ if(!c.canPost)return`<p class="cnro">${c.c?.arch?'This channel is archived. You can still read it.':c.c&&!c.c.joined&&c.priv?'This is a private channel.':`Only admins and channel owners post in #${esc(c.name)}.`}</p>`;
+ return`<form class="cnc" data-k="${esc(c.k)}" ${thread?`data-re="${esc(thread)}"`:''}>${rp?`<div class="cnrp"><span>Replying to <b>${esc(nm(rp.by))}</b>: ${esc(cnPlain(rp.t).slice(0,80))}</span><button type="button" class="ib s" data-act="cnNoReply" aria-label="Cancel reply">✕</button></div>`:''}
+ <div class="cnfq" id="${id}-f"></div><textarea id="${id}" rows="1" maxlength="4000" placeholder="${thread?'Reply in thread':'Message '+esc(c.c?'#'+c.name:c.name)}" aria-label="${thread?'Reply in thread':'Message '+esc(c.name)}">${esc(dr)}</textarea>
+ <div class="cntb"><div class="row"><button type="button" class="ib s" data-act="cnFmt" data-v="*" data-t="${id}" aria-label="Bold" title="Bold"><b>B</b></button><button type="button" class="ib s" data-act="cnFmt" data-v="_" data-t="${id}" aria-label="Italic" title="Italic"><i>I</i></button><button type="button" class="ib s" data-act="cnFmt" data-v="\`" data-t="${id}" aria-label="Code" title="Code">&lt;/&gt;</button><button type="button" class="ib s" data-act="cnFmt" data-v="- " data-t="${id}" aria-label="Bulleted list" title="List">•</button><label class="ib s cnatt" title="Attach a file (up to 10 MB)"><input type="file" data-t="${id}" class="cn-file" multiple aria-label="Attach files" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip,.mp4,.mov">📎</label></div><button class="btn p s" type="submit">Send</button></div></form>`}
+
+function cnPanel(c){if(CN.thr){const p=cnFind(CN.thr);if(!p)return'';const R=cnReplies(c.k,p.id);
+  return`<div class="cnph"><h3>Thread</h3><button class="ib s" data-act="cnClosePanel" aria-label="Close thread">✕</button></div><div class="cnps" id="cn-thr">${cnMsg(p,c.k,c,{thread:true})}<div class="cnday"><span>${R.length} repl${R.length===1?'y':'ies'}</span></div>${R.map(m=>cnMsg(m,c.k,c,{thread:true})).join('')}</div>${cnComposer(c,p.id)}`}
+ if(CN.panel==='search'){const q=CN.sq.toLowerCase(),f=CN.sf;const keys=f.all?cnConvs():[c.k];
+  const hits=q.length<2?[]:keys.flatMap(k=>cnAll(k).filter(m=>cnPlain(m.t).toLowerCase().includes(q)&&(!f.from||m.by===f.from)&&(!f.since||String(m.at).slice(0,10)>=f.since)&&(!f.file||(m.f||[]).length)).map(m=>({m,k})).slice(0,200)).sort((a,b)=>String(b.m.at).localeCompare(String(a.m.at))).slice(0,60);
+  return`<div class="cnph"><h3>Search</h3><button class="ib s" data-act="cnClosePanel" aria-label="Close search">✕</button></div><div class="cnsf"><input class="search" id="cn-sq" placeholder="Search messages" value="${esc(CN.sq)}" aria-label="Search messages" autocomplete="off">
+  <div class="fg">${SEL('cn-sfrom','From',[['','Anyone'],...cnPeople().map(x=>[x,full(x)])],f.from||'')}${F('cn-ssince','Since',f.since||'','date')}</div>${CK('cn-sall','All my conversations',!!f.all)}${CK('cn-sfile','Only messages with files',!!f.file)}</div>
+  <div class="cnps" id="cn-sres">${q.length<2?'<p class="small mute">Type at least two letters.</p>':hits.length?hits.map(({m,k})=>{const cc=cnConv(k);return`<button class="cnhit" data-act="cnGoMsg" data-id="${esc(m.id)}" data-k="${esc(k)}"><span class="small mute">${esc(cc?.c?'#'+cc.name:cc?.name||'')} · ${esc(nm(m.by))} · ${fd(String(m.at).slice(0,10))}</span><span>${esc(cnPlain(m.t).slice(0,160))}</span></button>`}).join(''):'<p class="small mute">Nothing found.</p>'}</div>`}
+ if(CN.panel==='info'){const pins=cnAll(c.k).filter(m=>m.pin),files=cnAll(c.k).flatMap(m=>(m.f||[]).map(f=>({...f,m}))),mem=c.c?(c.c.cat==='company'&&!c.c.priv?cnPeople():(c.c.mem||[])):[S.me,...c.others];
+  return`<div class="cnph"><h3>Details</h3><button class="ib s" data-act="cnClosePanel" aria-label="Close details">✕</button></div><div class="cnps">
+  ${c.c?`<p>${esc(c.sub||'No description.')}</p><p class="small mute">${c.priv?'Private channel · only members can see it':'Public channel · anyone at the company can join'}${c.c.proj&&S.proj[c.c.proj]?` · linked to project <a href="#projects">${esc(S.proj[c.c.proj].name)}</a>`:''}</p>
+  <div class="row" style="margin:8px 0 16px">${c.owner?`<button class="btn s" data-act="cnEditCh" data-id="${esc(c.c.id)}">Edit channel</button>`:''}${c.owner&&!c.c.arch?`<button class="btn s" data-act="cnAddMem" data-id="${esc(c.c.id)}">Add people</button>`:''}${c.c.joined&&!['general','announcements'].includes(c.c.id)?`<button class="btn s" data-act="cnLeave" data-id="${esc(c.c.id)}">Leave channel</button>`:''}<button class="btn s" data-act="cnMute" data-id="${esc(c.k)}">${cnMuted(c.k)?'Unmute':'Mute'}</button></div>`
+  :`<div class="row" style="margin:0 0 16px">${c.group&&c.t.by===S.me?`<button class="btn s" data-act="cnRenameDm">Name this conversation</button>`:''}<button class="btn s" data-act="cnMute" data-id="${esc(c.k)}">${cnMuted(c.k)?'Unmute':'Mute'}</button></div>`}
+  <h4>Members (${mem.length})</h4><ul class="cnmem">${mem.filter(x=>S.staff[x]).map(x=>`<li>${cnAv(x)}<span><b>${esc(full(x))}</b><span>${esc(cnPresence(x)[0])}${CN.pres[x]?.msg&&cnPresence(x)[1]!=='off'?' · '+esc(CN.pres[x].msg):''}${(c.c?.own||[]).includes(x)?' · owner':''}</span></span>${c.c&&c.owner&&x!==S.me&&!['general','announcements'].includes(c.c.id)?`<button class="ib s" data-act="cnRmMem" data-id="${esc(c.c.id+'|'+x)}" aria-label="Remove ${esc(full(x))}" title="Remove">✕</button>`:''}</li>`).join('')}</ul>
+  <h4>Pinned (${pins.length})</h4>${pins.map(m=>`<button class="cnhit" data-act="cnGoMsg" data-id="${esc(m.id)}" data-k="${esc(c.k)}"><span class="small mute">${esc(nm(m.by))} · ${fd(String(m.at).slice(0,10))}</span><span>${esc(cnPlain(m.t).slice(0,140))}</span></button>`).join('')||'<p class="small mute">Pin important messages from the ⋯ menu.</p>'}
+  <h4>Files (${files.length})</h4>${files.slice(-20).reverse().map(f=>/^https:\/\//.test(f.id)?`<a class="cnfile" href="${esc(f.id)}" target="_blank" rel="noopener">${ico('documents')}<span><b>${esc(f.name)}</b><span>${esc(nm(f.m.by))} · ${cnSize(f.size||0)}</span></span></a>`:'').join('')||'<p class="small mute">Files shared here appear in this list.</p>'}</div>`}
+ return''}
+
+VIEWS.chat=()=>{const g=guard();if(g)return g;
+ if(!CHAT_OK())return top('Connect','Channels and private messages for the team')+`<div class="notice glass"><b>Connect is in the PlayZense Hub app.</b><p style="margin:6px 0 12px">Private conversations need the hub’s own sign-in, so team chat lives in the app version of the hub. Open it, sign in with your work email and choose the chat icon at the top right.</p><a class="btn p" href="https://playzense-hub.vercel.app/#chat" target="_blank" rel="noopener">Open PlayZense Hub</a></div>`;
+ cnStart();if(!CN.sel||!cnConv(CN.sel)){CN.sel=CN.ch.general?cnK('c','general'):cnConvs()[0]||''}
+ const c=cnConv(CN.sel),pan=c?cnPanel(c):'';
+ return`<section class="cn glass${CN.open?' open':''}${pan?' wp':''}" aria-label="Connect"><aside class="cnside" id="cn-side">${cnSide()}</aside>
+ <div class="cnmain">${c?`<header class="cnhd" id="cn-head">${cnHead(c)}</header>${c.c&&!c.c.joined&&!c.priv&&!c.c.arch?`<div class="cnjoin"><span>You’re previewing #${esc(c.name)}.</span><button class="btn s p" data-act="cnJoin" data-id="${esc(c.c.id)}">Join channel</button></div>`:''}<div class="cns" id="cn-msgs" role="log" aria-label="Messages in ${esc(c.name)}">${cnMsgs(CN.sel)}</div>${cnComposer(c)}<p class="cnhint">Enter to send · Shift+Enter for a new line · *bold* _italic_ \`code\` · @name to mention</p>`:`<div class="cnempty"><h3>${CN.me?'Pick a conversation':'Loading conversations…'}</h3></div>`}</div>
+ ${pan?`<aside class="cnpanel" id="cn-panel">${pan}</aside>`:''}</section>`};
+
+function cnPatch(){if(!$('#cn-side'))return;if(!$('#cn-msgs')&&(cnConv(CN.sel)||CN.ch.general||cnConvs().length)){const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest('#main'))){render();return}}const keep=id=>{const e=document.activeElement;return e&&e.id===id?{id,pos:e.selectionStart}:null};
+ const f=keep('cn-q')||keep('cn-sq');$('#cn-side').innerHTML=cnSide();const c=cnConv(CN.sel);
+ if(c){const h=$('#cn-head');if(h)h.innerHTML=cnHead(c);const box=$('#cn-msgs');if(box&&!CN.edit){const near=box.scrollHeight-box.scrollTop-box.clientHeight<140;box.innerHTML=cnMsgs(CN.sel);if(near||CN.stick){box.scrollTop=box.scrollHeight;CN.stick=false}}
+  const p=$('#cn-panel');if(p&&!CN.edit){if(CN.thr){const tb=$('#cn-thr');if(tb){const near=tb.scrollHeight-tb.scrollTop-tb.clientHeight<140;const P=cnFind(CN.thr),R=cnReplies(c.k,CN.thr);tb.innerHTML=(P?cnMsg(P,c.k,c,{thread:true}):'')+`<div class="cnday"><span>${R.length} repl${R.length===1?'y':'ies'}</span></div>`+R.map(m=>cnMsg(m,c.k,c,{thread:true})).join('');if(near)tb.scrollTop=tb.scrollHeight}}
+   else if(CN.panel==='search'){const r=$('#cn-sres');if(r){const tmp=document.createElement('div');tmp.innerHTML=cnPanel(c);const nr=tmp.querySelector('#cn-sres');if(nr)r.innerHTML=nr.innerHTML}}
+   else if(!p.contains(document.activeElement))p.innerHTML=cnPanel(c)}}
+ if(f){const n=$('#'+f.id);if(n){n.focus();try{n.setSelectionRange(f.pos,f.pos)}catch{}}}}
+function cnAfter(scrollTo){const box=$('#cn-msgs');if(box){if(scrollTo){const el=document.getElementById('m-'+scrollTo);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}else box.scrollTop=box.scrollHeight}
+ const tb=$('#cn-thr');if(tb)tb.scrollTop=tb.scrollHeight;const t=$(CN.thr?'#cn-tt':'#cn-t');if(t){cnGrow(t);if(matchMedia('(min-width:761px)').matches||CN.open)t.focus()}cnMarkRead()}
+const cnGrow=t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,200)+'px'};
+function cnRender(scrollTo){document.activeElement?.blur?.();render();cnAfter(scrollTo)}
+function cnGo(k,scrollTo){CN.sel=k;CN.open=true;CN.edit=null;CN.reply=null;if(CN.panel!=='search')CN.panel=null;CN.thr=null;cnSubs();cnRender(scrollTo)}
+function cnFind(id){for(const o of Object.values(CN.m))if(o[id])return o[id]}
+const cnPath=m=>(m.k[0]==='c'?'chan/':'dm/')+m.k.slice(2)+'/m/'+m.id;
+const cnSaveDrafts=()=>{try{localStorage.setItem('pz-drafts',JSON.stringify(CN.draft))}catch{}};
+
+async function cnEnsureDm(c){if(!c.t?.fresh)return;const t=c.t;await S.db.doc('dm/'+t.id).set({mem:t.mem,by:S.me,at:new Date().toISOString(),rd:{},last:null});CN.dm[t.id]={...t,by:S.me};delete CN.dm[t.id].fresh;cnSubs()}
+async function cnSend(form){const k=form.dataset.k,re=form.dataset.re||null,ta=form.querySelector('textarea');const txt=ta.value.replace(/\s+$/,'').replace(/^\s*\n/,'');const dk=k+(re?'#'+re:'');
+ const files=CN.pend?.[dk]||[];if(!txt.trim()&&!files.length)return;if(txt.length>4000)return toast('That message is too long. Keep it under 4,000 characters.');
+ const c=cnConv(k);if(!c||!c.canPost)return;const id=cnId(),at=new Date().toISOString(),q=!re&&CN.reply?cnFind(CN.reply):null;
+ const body={by:S.me,t:txt,at,rx:{},ack:{},f:files,...(re?{re}:{}),...(q?{q:{id:q.id,by:q.by,t:cnPlain(q.t).slice(0,200)}}:{})};
+ ta.value='';CN.draft[dk]='';cnSaveDrafts();cnGrow(ta);CN.reply=null;if(CN.pend)CN.pend[dk]=[];const fq=form.querySelector('.cnfq');if(fq)fq.innerHTML='';CN.stick=true;
+ try{if(c.t)await cnEnsureDm(c);await S.db.doc((c.c?'chan/':'dm/')+k.slice(2)+'/m/'+id).set(body);
+  if(c.t)S.db.doc('dm/'+k.slice(2)).update({last:{at,by:S.me,t:cnPlain(txt).slice(0,80)||'Sent a file'}}).catch(()=>{});
+  if(c.c&&c.c.joined===false&&!c.priv)ACT.cnJoin({dataset:{id:c.c.id}},true)}
+ catch(e){ta.value=txt;CN.draft[dk]=txt;cnSaveDrafts();toast(/permission/i.test(e?.message||'')?'You can’t post here.':'Your message wasn’t sent. Check your connection and try again.')}
+ if(!$('.cnrp')&&q)cnPatch()}
+async function cnAttach(input){const id=input.dataset.t,form=input.closest('form'),dk=form.dataset.k+(form.dataset.re?'#'+form.dataset.re:'');CN.pend||={};const L=CN.pend[dk]||=[];
+ const fq=$('#'+id+'-f');for(const f of input.files){if(f.size>10*1024*1024){toast(f.name+' is over 10 MB.');continue}
+  if(!S.assets){toast('File sharing isn’t available yet.');break}
+  if(fq)fq.insertAdjacentHTML('beforeend',`<span class="cnchip up">Uploading ${esc(f.name)}…</span>`);
+  try{const r=await S.assets.upload(f,{type:f.type});L.push({id:r.id,name:f.name.slice(0,120),type:r.contentType||f.type,size:r.sizeBytes||f.size})}
+  catch(e){toast(/unauthor|storage|bucket|404|not found/i.test(String(e?.code||e?.message))?'File sharing needs Firebase Storage, which isn’t switched on for this hub yet.':'Couldn’t upload '+f.name+'. Try again.')}}
+ input.value='';if(fq)fq.innerHTML=L.map((f,i)=>`<span class="cnchip">${esc(f.name)} <button type="button" data-act="cnRmFile" data-id="${esc(dk+'|'+i)}" aria-label="Remove ${esc(f.name)}">✕</button></span>`).join('')}
+
+document.addEventListener('submit',e=>{if(e.target.classList?.contains('cnc')){e.preventDefault();cnSend(e.target)}});
+document.addEventListener('change',e=>{if(e.target.classList?.contains('cn-file'))cnAttach(e.target);
+ if(['cn-sfrom','cn-ssince','cn-sall','cn-sfile'].includes(e.target.id)){CN.sf={from:V('cn-sfrom'),since:V('cn-ssince'),all:C('cn-sall'),file:C('cn-sfile')};cnPatch()}});
+document.addEventListener('keydown',e=>{const t=e.target;
+ if((t.id==='cn-t'||t.id==='cn-tt')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();cnSend(t.closest('form'))}
+ if((t.id==='cn-t'||t.id==='cn-tt')&&e.key==='ArrowUp'&&!t.value){const L=cnList(CN.sel).filter(m=>m.by===S.me);const last=L[L.length-1];if(last){e.preventDefault();ACT.cnEdit({dataset:{id:last.id}})}}
+ if(t.id==='cn-edit'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ACT.cnSaveEdit({dataset:{id:CN.edit}})}
+ if(t.id==='cn-edit'&&e.key==='Escape'){e.preventDefault();e.stopPropagation();ACT.cnCancelEdit()}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='cn-t'||t.id==='cn-tt'){const f=t.closest('form');CN.draft[f.dataset.k+(f.dataset.re?'#'+f.dataset.re:'')]=t.value;clearTimeout(CN.dt);CN.dt=setTimeout(cnSaveDrafts,600);cnGrow(t)}
+ if(t.id==='cn-q'){CN.q=t.value;cnPatch()}if(t.id==='cn-sq'){CN.sq=t.value;clearTimeout(CN.st);CN.st=setTimeout(cnPatch,180)}});
+
+/* ---- dialogs ---- */
+const cnPick=(id,sel,excl=[])=>`<div class="cnpick" id="${id}" role="group" aria-label="People">${cnPeople().filter(x=>!excl.includes(x)).sort((a,b)=>full(a).localeCompare(full(b))).map(x=>`<label class="ck">${''}<input type="checkbox" value="${esc(x)}"${sel.includes(x)?' checked':''}>${cnAv(x)} ${esc(full(x))}<span class="small mute">${esc(S.staff[x].title||'')}</span></label>`).join('')}</div>`;
+const cnPicked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>i.value);
+function cnChForm(id){const c=id?CN.ch[id]:{cat:'team',priv:false,ro:false,ack:false,mem:[S.me]},sys=['general','announcements'].includes(id);
+ modal(id?'Edit #'+c.n:'Create a channel',`<div class="fg">${F('cc-n','Name',c.n||'','text','maxlength="40" placeholder="e.g. Production"')}${SEL('cc-cat','Category',CN_CAT,c.cat||'team')}</div>${TA('cc-d','What it’s for',c.d||'')}
+ ${projs().length?SEL('cc-p','Linked project (optional)',[['','None'],...projs().map(p=>[p.id,p.name])],c.proj||''):''}
+ ${sys?'':CK('cc-priv','Private: only invited members can see it',!!c.priv)}${CK('cc-ro','Only admins and channel owners can post',!!c.ro)}${CK('cc-ack','Ask members to acknowledge each message',!!c.ack)}
+ ${id?'':`<h4 style="margin:16px 0 8px">Members</h4>${cnPick('cc-mem',[S.me],[S.me])}`}`,
+ [...(id&&!sys?[{l:c.arch?'Restore channel':'Archive channel',f:async()=>{await S.db.doc('chan/'+id).update({arch:!c.arch});toast(c.arch?'Channel restored':'Channel archived. Members can still read it.')}}]:[]),
+  {l:id?'Save':'Create channel',c:'p',f:async()=>{const n=V('cc-n').trim();if(!n)throw new Error('Give the channel a name.');
+   const body={n,d:V('cc-d').trim(),cat:V('cc-cat'),proj:$('#cc-p')?V('cc-p'):'',priv:sys?false:C('cc-priv'),ro:C('cc-ro'),ack:C('cc-ack')};
+   if(id){await S.db.doc('chan/'+id).update(body);toast('Channel updated');return}
+   const key=(n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'channel')+'-'+Math.random().toString(36).slice(2,6);
+   const mem=body.priv?[S.me,...cnPicked('cc-mem')]:[...new Set([S.me,...cnPicked('cc-mem')])];
+   await S.db.doc('chan/'+key).set({...body,own:[S.me],mem,by:S.me,at:stamp(),arch:false});CN.ch[key]={id:key,...body,own:[S.me],mem,joined:true};toast('#'+n+' created');setTimeout(()=>cnGo(cnK('c',key)),50)}}])}
+function cnDir(){const L=Object.values(CN.ch).filter(c=>!c.priv||c.joined);const sec=(t,A)=>A.length?`<h4>${t}</h4>`+A.map(c=>`<div class="cndr"><span class="cnh">${c.priv?'🔒':'#'}</span><span><b>${esc(c.n)}</b><span>${esc(c.d||'')} · ${(c.mem||[]).length} members</span></span>${c.joined?`<button class="btn s" data-m-go="${esc(c.id)}">Open</button>`:c.arch?'':`<button class="btn s p" data-m-join="${esc(c.id)}">Join</button>`}</div>`).join(''):'';
+ modal('Browse channels',`<div class="cndir">${CN_CAT.map(([k,l])=>sec(l,L.filter(c=>!c.arch&&(c.cat||'team')===k))).join('')||'<p class="mute">No channels yet.</p>'}${sec('Archived',L.filter(c=>c.arch))}</div>`,
+ [...(S.realAdmin&&projs().some(p=>p.status!=='done'&&!Object.values(CN.ch).some(c=>c.proj===p.id))?[{l:'Create channels for active projects',f:async()=>{let n=0;for(const p of projs().filter(p=>p.status!=='done'&&!Object.values(CN.ch).some(c=>c.proj===p.id))){const mem=[...new Set([S.me,...(p.team||[]),p.owner].filter(x=>x&&S.staff[x]))];await S.db.doc('chan/proj-'+p.id).set({n:p.name.slice(0,40),d:'Project channel for '+p.name+(p.client?' ('+p.client+')':''),cat:'project',proj:p.id,priv:true,ro:false,ack:false,own:[S.me,...(p.owner?[p.owner]:[])].filter((x,i,a)=>a.indexOf(x)===i),mem,by:S.me,at:stamp(),arch:false});n++}toast(n+' project channel'+(n===1?'':'s')+' created for the project teams')}}]:[]),
+  {l:'Create a channel',c:'p',f:()=>{setTimeout(()=>cnChForm(null),30)}}]);
+ $('#box').addEventListener('click',async e=>{const g=e.target.closest('[data-m-go]'),j=e.target.closest('[data-m-join]');if(g){closeM();cnGo(cnK('c',g.dataset.mGo))}if(j){closeM();await ACT.cnJoin({dataset:{id:j.dataset.mJoin}});cnGo(cnK('c',j.dataset.mJoin))}})}
+
+const CN_ACT=({
+ cnOpen:el=>cnGo(el.dataset.id),
+ cnBack:()=>{CN.open=false;cnRender()},
+ cnDir:()=>cnDir(),
+ cnNewDm:()=>modal('New message',`<p class="mute" style="margin:0 0 12px">Choose one person for a private chat, or several for a group conversation.</p>${cnPick('dm-mem',[],[S.me])}`,[{l:'Start conversation',c:'p',f:async()=>{const L=cnPicked('dm-mem');if(!L.length)throw new Error('Choose at least one person.');if(L.length>8)throw new Error('Group conversations can have up to 9 people. Create a channel for bigger groups.');
+  let t;if(L.length===1){const id=cnPair(L[0]);t=CN.dm[id]||{id,mem:[S.me,L[0]].sort(),fresh:true}}else{const mem=[S.me,...L].sort(),ex=Object.values(CN.dm).find(d=>(d.mem||[]).slice().sort().join()===mem.join()&&!d.id.startsWith('p~'));t=ex||{id:'g~'+cnId(),mem,fresh:true}}
+  if(t.fresh)CN.dm[t.id]=t;setTimeout(()=>cnGo(cnK('d',t.id)),30)}}]),
+ cnNotif:async()=>{try{const p=await Notification.requestPermission();toast(p==='granted'?'You’ll get notifications for direct messages, replies and mentions while the hub is in the background.':'Notifications stay off. You can change this in your browser’s site settings.')}catch{}cnRender()},
+ cnStatus:()=>{const p=CN.pres[S.me]||{};modal('Your status',`<div class="fg">${SEL('ps-st','Availability',Object.entries(CN_ST).map(([k,[l]])=>[k,l]),p.st||'auto')}${F('ps-msg','Status message',p.msg||'','text','maxlength="60" placeholder="e.g. On a shoot until 3pm"')}</div><p class="small mute">When you’re on approved leave, people see “On leave” automatically. Your leave type is never shown.</p>`,
+  [{l:'Save status',c:'p',f:async()=>{const v={at:new Date().toISOString(),st:V('ps-st'),msg:V('ps-msg').trim(),em:window.PZ?.email||''};CN.pres[S.me]=v;await S.db.doc('pres/'+S.me).set(v);toast('Status updated');cnPatch()}}])},
+ cnPrefsOpen:()=>{const p=cnPrefs(),q=p.quiet||{},dnd=p.dnd>new Date().toISOString();
+  modal('Notifications',`<h4 style="margin:0 0 8px">Pause notifications</h4><div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:6px">${[[30,'30 minutes'],[60,'1 hour'],[120,'2 hours'],['t','Until tomorrow']].map(([v,l])=>`<button type="button" class="btn s" data-m-snooze="${v}">${l}</button>`).join('')}${dnd?'<button type="button" class="btn s p" data-m-snooze="0">Resume now</button>':''}</div><p class="small mute" style="margin:0 0 18px">${dnd?'Paused until '+new Date(p.dnd).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})+'.':'Unread counts still update while notifications are paused.'}</p>
+  <h4 style="margin:0 0 8px">Quiet hours</h4>${CK('np-q','No notifications during these hours every day',!!q.on)}<div class="fg">${F('np-from','From',q.from||'19:00','time')}${F('np-to','To',q.to||'08:00','time')}</div>
+  <p class="small mute">You’re always notified about direct messages, replies to you and @mentions, unless a conversation is muted or notifications are paused. Mute a conversation from its details panel.</p>`,
+  [{l:'Save',c:'p',f:async()=>{await cnSavePrefs({quiet:{on:C('np-q'),from:V('np-from'),to:V('np-to')}});toast('Notification settings saved')}}]);
+  $('#box').addEventListener('click',async e=>{const b=e.target.closest('[data-m-snooze]');if(!b)return;const v=b.dataset.mSnooze;let until='';if(v==='t'){const d=new Date();d.setDate(d.getDate()+1);d.setHours(8,0,0,0);until=d.toISOString()}else if(v!=='0')until=new Date(Date.now()+v*60000).toISOString();await cnSavePrefs({dnd:until});closeM();toast(until?'Notifications paused':'Notifications resumed');cnPatch()})},
+ cnMute:async el=>{const k=el.dataset.id,m={...(cnPrefs().mute||{})};m[k]?delete m[k]:m[k]=true;await cnSavePrefs({mute:m});toast(m[k]?'Muted. You’ll still see @mentions.':'Unmuted');cnPatch()},
+ cnJoin:async(el,quiet)=>{const c=CN.ch[el.dataset.id];if(!c)return;await S.db.doc('chan/'+c.id).update({mem:[...new Set([...(c.mem||[]),S.me])]});c.joined=true;c.mem=[...new Set([...(c.mem||[]),S.me])];cnSubs();if(!quiet){toast('Joined #'+c.n);cnPatch()}},
+ cnLeave:el=>{const c=CN.ch[el.dataset.id];if(!c)return;modal('Leave #'+c.n+'?',`<p>${c.priv?'It’s a private channel, so you’ll need an owner to add you back.':'You can join again from Browse channels.'}</p>`,[{l:'Leave channel',c:'d',f:async()=>{await S.db.doc('chan/'+c.id).update({mem:(c.mem||[]).filter(x=>x!==S.me)});CN.sel='';CN.panel=null;toast('You left #'+c.n);setTimeout(()=>cnRender(),30)}}])},
+ cnAddMem:el=>{const c=CN.ch[el.dataset.id];if(!c)return;modal('Add people to #'+c.n,cnPick('am-mem',[],c.mem||[]),[{l:'Add',c:'p',f:async()=>{const L=cnPicked('am-mem');if(!L.length)throw new Error('Choose someone to add.');await S.db.doc('chan/'+c.id).update({mem:[...new Set([...(c.mem||[]),...L])]});toast(L.length+' added')}}])},
+ cnRmMem:el=>{const[id,x]=el.dataset.id.split('|'),c=CN.ch[id];if(!c)return;modal('Remove '+full(x)+'?',`<p>They’ll no longer ${c.priv?'see #'+esc(c.n)+' or its messages':'get messages from #'+esc(c.n)+' in their sidebar'}.</p>`,[{l:'Remove',c:'d',f:async()=>{await S.db.doc('chan/'+id).update({mem:(c.mem||[]).filter(y=>y!==x),own:(c.own||[]).filter(y=>y!==x)});toast('Removed')}}])},
+ cnEditCh:el=>cnChForm(el.dataset.id),
+ cnRenameDm:()=>{const c=cnConv(CN.sel);if(!c?.t)return;modal('Name this conversation',F('dm-n','Name',c.t.n||'','text','maxlength="40"'),[{l:'Save',c:'p',f:async()=>{await S.db.doc('dm/'+c.t.id).update({n:V('dm-n').trim()});toast('Saved')}}])},
+ cnInfo:()=>{CN.panel=CN.panel==='info'?null:'info';CN.thr=null;cnRender()},
+ cnSearch:()=>{CN.panel='search';CN.thr=null;cnRender();setTimeout(()=>$('#cn-sq')?.focus(),40)},
+ cnClosePanel:()=>{CN.panel=null;CN.thr=null;cnRender()},
+ cnThread:el=>{CN.thr=el.dataset.id;CN.panel=null;cnRender();setTimeout(()=>$('#cn-tt')?.focus(),40)},
+ cnGoMsg:el=>{const k=el.dataset.k,id=el.dataset.id,m=cnFind(id);if(k!==CN.sel){CN.sel=k;CN.open=true;cnSubs()}if(m?.re){CN.thr=m.re;CN.panel=null}cnRender(m?.re||id)},
+ cnNoReply:()=>{CN.reply=null;cnRender()},
+ cnRmFile:el=>{const[dk,i]=el.dataset.id.split('|');(CN.pend?.[dk]||[]).splice(+i,1);el.closest('.cnchip')?.remove()},
+ cnFmt:el=>{const t=$('#'+el.dataset.t);if(!t)return;const v=el.dataset.v,a=t.selectionStart,b=t.selectionEnd,s=t.value;
+  if(v==='- '){const ls=s.lastIndexOf('\n',a-1)+1;t.value=s.slice(0,ls)+'- '+s.slice(ls);t.setSelectionRange(a+2,b+2)}else{t.value=s.slice(0,a)+v+s.slice(a,b)+v+s.slice(b);t.setSelectionRange(a+1,b+1)}t.focus();t.dispatchEvent(new Event('input',{bubbles:true}))},
+ cnReact:async el=>{const m=cnFind(el.dataset.id),e=el.dataset.e;if(!m)return;const L=(m.rx||{})[e]||[],has=L.includes(S.me),n=has?L.filter(x=>x!==S.me):[...L,S.me];
+  try{await S.db.doc(cnPath(m)).update({rx:{...(m.rx||{}),[e]:n}})}catch{toast('Couldn’t add your reaction. Try again.')}},
+ cnAck:async el=>{const m=cnFind(el.dataset.id);if(!m)return;try{await S.db.doc(cnPath(m)).update({ack:{...(m.ack||{}),[S.me]:new Date().toISOString()}});toast('Acknowledged')}catch{toast('Couldn’t save. Try again.')}},
+ cnMore:el=>{const m=cnFind(el.dataset.id);if(!m)return;const c=cnConv(m.k),mine=m.by===S.me,bm=!!(cnPrefs().bm||{})[m.id];
+  const acts=[];
+  acts.push({l:'Quote in reply',f:()=>{CN.reply=m.id;setTimeout(()=>{cnRender();$('#cn-t')?.focus()},30)}});
+  acts.push({l:bm?'Remove bookmark':'Bookmark',f:async()=>{const b={...(cnPrefs().bm||{})};bm?delete b[m.id]:b[m.id]={k:m.k,at:m.at};await cnSavePrefs({bm:b});toast(bm?'Bookmark removed':'Saved to your bookmarks')}});
+  if(c?.c&&c.owner)acts.push({l:m.pin?'Unpin':'Pin to channel',f:async()=>{await S.db.doc(cnPath(m)).update({pin:!m.pin,pinBy:S.me});toast(m.pin?'Unpinned':'Pinned')}});
+  if(S.realAdmin&&projs().some(p=>p.status!=='done'))acts.push({l:'Create task',f:()=>setTimeout(()=>cnTask(m),30)});
+  acts.push({l:'More reactions',f:()=>{setTimeout(()=>{modal('React',`<div class="cnrxp">${CN_RX.map(e=>`<button class="btn" data-m-rx="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div>`,[]);$('#box').addEventListener('click',ev=>{const b=ev.target.closest('[data-m-rx]');if(b){closeM();ACT.cnReact({dataset:{id:m.id,e:b.dataset.mRx}})}})},30)}});
+  if(mine)acts.push({l:'Edit',f:()=>setTimeout(()=>ACT.cnEdit({dataset:{id:m.id}}),30)});
+  if(mine||(c?.mod&&c?.c))acts.push({l:'Delete',c:'d',f:()=>setTimeout(()=>ACT.cnDel({dataset:{id:m.id}}),30)});
+  modal('Message',`<blockquote class="cnq"><b>${esc(nm(m.by))}</b> ${esc(cnPlain(m.t).slice(0,240))}</blockquote>`,acts)},
+ cnEdit:el=>{CN.edit=el.dataset.id;const m=cnFind(CN.edit);const host=m?.re?$('#cn-thr'):$('#cn-msgs'),top=host?.scrollTop;if(host){const node=host.querySelector(`[data-mid="${CSS.escape(CN.edit)}"]`);const c=cnConv(m.k);if(node&&c){const tmp=document.createElement('div');tmp.innerHTML=cnMsg(m,m.k,c,{thread:!!m.re});node.replaceWith(tmp.firstElementChild)}host.scrollTop=top}const t=$('#cn-edit');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},
+ cnCancelEdit:()=>{CN.edit=null;cnPatch()},
+ cnSaveEdit:async el=>{const m=cnFind(el.dataset.id),t=$('#cn-edit')?.value.trim();if(!m)return;if(!t&&!(m.f||[]).length)return toast('Type a message, or delete it instead.');if(t.length>4000)return toast('That message is too long.');CN.edit=null;
+  if(t!==m.t){try{await S.db.doc(cnPath(m)).update({t,ed:new Date().toISOString()})}catch{toast('Your change wasn’t saved. Try again.')}}cnPatch()},
+ cnDel:el=>{const m=cnFind(el.dataset.id);if(!m)return;const other=m.by!==S.me;
+  modal('Delete this message?',`<p>${other?`This removes ${esc(nm(m.by))}’s message for everyone and is recorded in the audit log.`:'This removes your message for everyone.'} It can’t be undone.</p><blockquote class="cnq">${esc(cnPlain(m.t).slice(0,300))}</blockquote>`,[{l:'Delete message',c:'d',f:async()=>{await S.db.doc(cnPath(m)).delete();if(other)audit('Deleted',cnPath(m),null);toast('Message deleted')}}])}
+});
+function cnTask(m){const c=cnConv(m.k),P=projs().filter(p=>p.status!=='done'),def=c?.c?.proj&&S.proj[c.c.proj]?c.c.proj:'';
+ modal('Create a task from this message',`<blockquote class="cnq"><b>${esc(nm(m.by))}</b> ${esc(cnPlain(m.t).slice(0,240))}</blockquote><div class="fg">${SEL('mt-p','Project',P.map(p=>[p.id,p.name]),def||P[0]?.id)}${F('mt-t','Task',cnPlain(m.t).split('\n')[0].slice(0,90))}${SEL('mt-a','Assigned to',[['','Unassigned'],...cnPeople().map(x=>[x,full(x)])],'')}${F('mt-d','Due',addDays(today(),3),'date')}</div><p class="small mute">The task links back to this message.</p>`,
+ [{l:'Create task',c:'p',f:async()=>{const pid=V('mt-p');if(!pid)throw new Error('Choose a project.');if(!V('mt-t'))throw new Error('Describe the task.');
+  await merge('proj/'+pid,{tasks:{[rid()]:{title:V('mt-t'),assignee:V('mt-a'),due:V('mt-d'),status:'todo',hrs:0,at:stamp(),src:{k:m.k,id:m.id}}}});
+  await S.db.doc(cnPath(m)).update({task:{pid,at:stamp(),by:S.me}}).catch(()=>{});toast('Task created in '+(S.proj[pid]?.name||'the project'))}}])}
+
+/* ================= INVITATIONS (standalone) =================
+   Adding an email lets that person sign in; the invitation itself is emailed from the admin's own Gmail.
+   If Gmail can't be used, the admin gets a ready-to-send email in their own mail app instead. */
+const invList=()=>Object.entries(window.PZ?.roles?.inv||{}).map(([e,v])=>({e,...v}));
+const invJoined=e=>{e=String(e).toLowerCase();const r=window.PZ?.roles||{};if((r.ids||{})[e])return true;
+ if(Object.values(S.staff).some(p=>String(p.email||'').toLowerCase()===e))return true;return Object.values(CN.pres||{}).some(p=>String(p.em||'').toLowerCase()===e)};
+function invMail(note){const co=S.settings?.company?.name||'PlayZense Global',who=nm(S.me)||'Your admin',url=HUB_URL;
+ const subject=`${who} invited you to the ${co} Hub`;
+ const text=`Hi,\n\n${who} has invited you to the ${co} Hub, where we manage projects, leave, payslips and team chat.\n${note?'\n'+note+'\n':''}\nJoin in three steps:\n1. Open ${url}\n2. Sign in with Google using this email address (or choose "Email me a sign-in link")\n3. Create your profile — it takes about three minutes\n\nOn a Mac, open the link in Safari and choose File › Add to Dock to keep the hub as an app.\n\nYour NIC and bank details are only visible to you and the payroll admins.\n\n${co}`;
+ const html=`<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#0e1626;max-width:560px;margin:0 auto;padding:24px">
+ <div style="display:inline-block;background:#0e1626;color:#c9f36a;font-weight:700;border-radius:12px;padding:10px 12px;font-size:16px">PZ</div>
+ <h1 style="font-size:22px;margin:20px 0 8px">You’re invited to the ${esc(co)} Hub</h1>
+ <p style="font-size:15px;line-height:1.55;margin:0 0 16px">${esc(who)} has invited you to the hub, where we manage projects, leave, payslips and team chat.</p>
+ ${note?`<p style="font-size:15px;line-height:1.55;margin:0 0 16px;padding:12px 14px;background:#f2f5f9;border-radius:10px;white-space:pre-wrap">${esc(note)}</p>`:''}
+ <p style="margin:24px 0"><a href="${esc(url)}" style="background:#0e1626;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px">Open the hub</a></p>
+ <ol style="font-size:15px;line-height:1.7;padding-left:20px;margin:0 0 16px"><li>Sign in with Google using this email address, or choose “Email me a sign-in link”.</li><li>Create your profile. It takes about three minutes.</li></ol>
+ <p style="font-size:13px;line-height:1.5;color:#5b6577;margin:0 0 8px">On a Mac, open the link in Safari and choose File › Add to Dock to keep the hub as an app.</p>
+ <p style="font-size:13px;line-height:1.5;color:#5b6577;margin:0">Your NIC and bank details are only visible to you and the payroll admins.</p></div>`;
+ return{subject,text,html}}
+function invMailto(list,note){const m=invMail(note);return`mailto:?bcc=${encodeURIComponent(list.join(','))}&subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.text)}`}
+async function invSend(list,note){const r=window.PZ.roles||{},D=r.domains||[],E=new Set(r.emails||[]),inv={};
+ for(const e of list)if(!D.includes(e.split('@')[1]))E.add(e);
+ const m=invMail(note),res=[];let stop=null;
+ for(const e of list){if(stop){res.push({e,ok:false,why:stop.message});continue}
+  try{await window.PZ.sendMail({to:e,subject:m.subject,text:m.text,html:m.html,replyTo:window.PZ.email});res.push({e,ok:true})}
+  catch(err){res.push({e,ok:false,why:err.message});if(['not_configured','needs_reauth'].includes(err.code)||/permission|not been used|disabled/i.test(err.message))stop=err}}
+ const prev=r.inv||{};for(const x of res)inv[x.e]={at:stamp(),by:S.me,st:x.ok?'sent':'pending',n:(prev[x.e]?.n||0)+(x.ok?1:0),...(x.ok?{}:{err:String(x.why||'').slice(0,160)})};
+ await setRoles({emails:[...E],inv:{...prev,...inv}});return{res,stop}}
+function invResult(list,note,{res,stop}){const ok=res.filter(x=>x.ok),bad=res.filter(x=>!x.ok);
+ const body=`${ok.length?`<p><b>${ok.length} invitation${ok.length>1?'s':''} sent</b> from ${esc(window.PZ.email)}.</p>`:''}
+ ${bad.length?`<div class="notice" style="margin:12px 0"><b>${bad.length} not sent.</b> ${esc(stop?.message||bad[0].why||'')}</div><p>They can already sign in. Send the invitation from your own email instead — it opens with the message and addresses filled in:</p>
+ <p><a class="btn p" href="${esc(invMailto(bad.map(x=>x.e),note))}">Open in my email app</a> <button class="btn" data-act="copyInvite">Copy the message</button></p>${stop?.code==='not_configured'?'<p class="small mute">To send invitations straight from the hub, the owner enables the Gmail API for the hub in Google Cloud. See Admin › Invite &amp; access.</p>':''}`:''}`;
+ modal(bad.length&&!ok.length?'Invitations not sent':'Invitations sent',body,[{l:'Done',c:'p',f:()=>{}}])}
+function inviteCardSA(){const L=invList().sort((a,b)=>String(b.at).localeCompare(String(a.at))),r=window.PZ.roles||{};
+ const pend=(r.emails||[]).filter(e=>!(r.inv||{})[e]).map(e=>({e,st:'none'}));const all=[...L,...pend];
+ const status=x=>invJoined(x.e)?chip('paid','Joined'):x.st==='sent'?chip('sent','Email sent '+fd(String(x.at).slice(0,10))):x.st==='pending'?chip('pending','Not emailed yet'):chip('draft','Can sign in · not emailed');
+ return`<div class="card glass inv"><h2>Invite people</h2><p class="mute" style="margin:0 0 14px">They’ll get an email from <b>${esc(window.PZ.email)}</b> with a link to the hub, and can sign in straight away.</p>
+ ${TA('acc-e','Email addresses (one per line, or separated by commas)','')}${TA('acc-note','Personal note (optional)','')}
+ <div class="row" style="margin-top:10px"><button class="btn p" data-act="accInvite">Send invitations</button></div></div>
+ <div class="card glass"><h2>Invitations (${all.length})</h2>${all.length?`<table class="ptab stack"><thead><tr><th>Email</th><th>Status</th><th></th></tr></thead><tbody>${all.map(x=>`<tr><td data-l="Email">${esc(x.e)}${x.st==='pending'&&x.err?`<br><span class="small mute">${esc(x.err)}</span>`:''}</td><td data-l="Status">${status(x)}</td><td class="r"><div class="invact">${invJoined(x.e)?'':`<button class="btn s" data-act="accResend" data-id="${esc(x.e)}">${x.st==='sent'?'Resend':'Send email'}</button>`} <button class="btn s" data-act="accRm" data-id="${esc('e|'+x.e)}">Remove access</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No invitations yet.</div>'}
+ <p class="small mute" style="margin:12px 0 0">Removing access stops that address signing in. People who left should also be marked as left in People.</p></div>`}
+const INV_ACT=({
+ accInvite:async el=>{const L=[...new Set(V('acc-e').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean))],bad=L.filter(x=>!/^[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}$/.test(x)),note=V('acc-note').trim().slice(0,600);
+  if(!L.length)return toast('Add at least one email address.');if(bad.length)return toast('Check these addresses: '+bad.join(', '));if(L.length>40)return toast('Send up to 40 invitations at a time.');
+  el.disabled=true;el.textContent='Sending…';try{const out=await invSend(L,note);const ta=$('#acc-e');if(ta)ta.value='';const nt=$('#acc-note');if(nt)nt.value='';invResult(L,note,out)}catch(e){toast(e?.message||'Couldn’t send. Try again.')}finally{el.disabled=false;el.textContent='Send invitations'}},
+ accResend:async el=>{const e=el.dataset.id;el.disabled=true;try{const out=await invSend([e],'');if(out.res[0]?.ok)toast('Invitation sent to '+e);else invResult([e],'',out)}catch(x){toast(x?.message||'Couldn’t send. Try again.')}finally{el.disabled=false}}
+});
 
 function priority(){const t=today(),it=[],add=(lvl,txt,sub,act,amt)=>it.push({lvl,txt,sub,act,amt});
  for(const i of invs().filter(i=>i.c.st==='overdue').sort((a,b)=>a.due.localeCompare(b.due)))add(0,`Chase ${i.client}`,`${esc(i.no)} · ${dd(i.due,t)} days overdue`,`data-act="viewInv" data-id="${i.id}"`,i.c.balL);
@@ -1723,9 +2140,9 @@ const SA=!!window.PZ_CONFIG;const HUB_URL=SA?location.origin+'/':'https://claude
 VIEWS.invite=()=>{const g=guard();if(g)return g;const joined=Object.keys(S.staff).filter(x=>!isOff(x)),off=Object.keys(S.staff).filter(isOff);const msg=inviteMsg();
  if(window.PZ?.standalone)return top('Invite your staff',`${joined.length} people have created profiles`)+accessCard(joined,off,msg);
  return top('Invite your staff',`${joined.length} people have created profiles`)+`<div class="grid g2"><div class="card"><h2>1 · Share the hub</h2><ol><li>Open the <b>Share</b> menu at the top of this page.</li><li>Add each staff member by their work email as a <b>Contributor</b> — they can create a profile, request and approve leave, and see their own payslips.</li><li>Add anyone who runs finance or HR as an <b>Editor</b>. Editors see <b>all</b> finance, salaries and private details, so keep this list short.</li><li>Never give staff Editor access just so they can approve leave — set them as a line manager in People instead.</li></ol><p class="small mute">Viewers and Commenters can only look; they can't save a profile or request leave.</p></div>
- <div class="card"><h2>2 · Send this message <button class="btn s" data-act="copyInvite">Copy</button></h2><pre style="white-space:pre-wrap;font:inherit;background:var(--soft);padding:14px;border-radius:10px">${esc(msg)}</pre></div>
+ <div class="card"><h2>2 · Send this message <button class="btn s" data-act="copyInvite">Copy</button> <a class="btn s p" href="mailto:?subject=${encodeURIComponent('You’re invited to the '+(S.settings?.company?.name||'PlayZense Global')+' Hub')}&body=${encodeURIComponent(msg)}">Open in email</a></h2><pre style="white-space:pre-wrap;font:inherit;background:var(--soft);padding:14px;border-radius:10px">${esc(msg)}</pre></div>
  <div class="card"><h2>3 · Who's joined</h2>${joined.length?`<table><tbody>${joined.map(id=>`<tr><td>${esc(full(id))}</td><td>${esc(S.staff[id].title||'')}</td><td>${onbPct(id)}% onboarded</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nobody yet.</div>'}${off.length?`<p class="small mute">Added without an account: ${off.map(x=>esc(full(x))).join(', ')}. Once they join, use “Link account” in People.</p>`:''}</div></div>`};
-function inviteMsg(){const co=S.settings?.company?.name||'PlayZense Global';return`Hi team,\n\nWe're moving HR and leave to the ${co} hub. Please open the link below, sign in with your work email and create your profile — it takes about three minutes.\n\n${HUB_URL||'[link from the Share menu]'}\n\nIn the hub you can:\n• request leave and see your balance (Shop & Office Act rules)\n• see who's away and upcoming birthdays\n• find your payslips each month\n• work through your onboarding checklist\n\nYour NIC and bank details are only visible to you and the payroll admins.\n\nThanks!`}
+function inviteMsg(){const co=S.settings?.company?.name||'PlayZense Global';return`Hi team,\n\nWe're moving HR and leave to the ${co} hub. Please open the link below, sign in with your work email and create your profile — it takes about three minutes.\n\n${HUB_URL||'[link from the Share menu]'}\n\nIn the hub you can:\n• request leave and see your balance (Shop & Office Act rules)\n• see who's away and upcoming birthdays\n• find your payslips each month\n• work through your onboarding checklist\n• chat with the team in Connect\n\nYour NIC and bank details are only visible to you and the payroll admins.\n\nThanks!`}
 
 /* ---- Settings ---- */
 VIEWS.settings=()=>{const g=guard();if(g)return g;const s=S.settings,c=s.company||{},P=pol(),acc=people().filter(x=>!isOff(x));
@@ -1953,7 +2370,7 @@ const ACT={
  readAll:()=>{lsSet('pz-read',[...new Set([...lsGet('pz-read',[]),...inboxItems().map(x=>x.id)])]);render()},signOut:()=>window.PZ?.signOut(),
  accAddD:async()=>{const d=V('acc-d').trim().toLowerCase().replace(/^@/,'');if(!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d))return toast('Type a domain like company.com');const D=new Set(window.PZ.roles?.domains||[]);D.add(d);await setRoles({domains:[...D]});toast('Anyone @'+d+' can now sign in')},
  accAddE:async()=>{const L=V('acc-e').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean),bad=L.filter(x=>!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(x));if(!L.length)return toast('Add at least one email.');if(bad.length)return toast('Check these addresses: '+bad.join(', '));const ta=$('#acc-e');if(ta){ta.value='';ta.blur()}const E=new Set(window.PZ.roles?.emails||[]);L.forEach(x=>E.add(x));await setRoles({emails:[...E]});toast(L.length+' email'+(L.length>1?'s':'')+' invited. Send them the message.')},
- accRm:async el=>{const[k,v]=el.dataset.id.split('|');const key=k==='d'?'domains':'emails';await setRoles({[key]:(window.PZ.roles?.[key]||[]).filter(x=>x!==v)});toast('Removed')},
+ accRm:async el=>{const[k,v]=el.dataset.id.split('|');const key=k==='d'?'domains':'emails';const upd={[key]:(window.PZ.roles?.[key]||[]).filter(x=>x!==v)};if(k==='e'){const inv={...(window.PZ.roles?.inv||{})};delete inv[v];upd.inv=inv}await setRoles(upd);toast(k==='e'?v+' can no longer sign in':'Removed')},
  accAdm:async el=>{const[id,on]=el.dataset.id.split('|');const A=new Set(window.PZ.roles?.admins||[]);on==='1'?A.add(id):A.delete(id);await setRoles({admins:[...A]});toast(on==='1'?full(id)+' is now an admin. They see it after reloading.':'Admin access removed')},appMenu:()=>{S.appMenu=!S.appMenu;drawNav();if(S.appMenu)setTimeout(()=>$('.appm a')?.focus(),20)},
  newContact:()=>contactForm(),editContact:el=>contactForm(el.dataset.id),openContact:el=>openContact(el.dataset.id),newContactFor:el=>contactForm(null,{company:el.dataset.id}),
  editClient:el=>clientForm(el.dataset.id),addClientN:el=>clientForm(null,el.dataset.id),newQuoteFor:el=>quoteForm(null,{client:el.dataset.id}),newDealFor:el=>dealForm(null,el.dataset.id),
@@ -2046,6 +2463,7 @@ document.addEventListener('change',e=>{const t=e.target;
 let qt;document.addEventListener('input',e=>{if(e.target.id==='gp-p'){const v=$('#gp-v');if(v)v.textContent=e.target.value+'%';return}if(e.target.id?.startsWith('lt-f-')&&e.target.type!=='checkbox'){S.lt.p[e.target.id.slice(5)]=e.target.value;ltRefresh();return}if(e.target.id==='q'){S.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{const pos=e.target.selectionStart;pend=false;drawNav();$('#main').innerHTML=VIEWS[route()]();const n=$('#q');if(n){n.focus();n.setSelectionRange(pos,pos)}},250)}});
 
 /* ---------- boot ---------- */
+Object.assign(ACT,CN_ACT,INV_ACT);
 function sub(ref,isCol,onData){return ref.onSnapshot(s=>{if(isCol){onData(Object.fromEntries(s.docs.map(d=>[d.id,d.data()])),s)}else onData(s.exists?s.data():null,s);if(!s.metadata.fromCache){S.ok=true;clearTimeout(boot.t)}sched()},err=>{S.ok=true;clearTimeout(boot.t);if(err?.code!=='invalid_argument')toast('Live updates stopped. Reload the page to reconnect.');sched()})}
 async function boot(){
  for(let i=0;i<100&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,100));
@@ -2055,8 +2473,9 @@ async function boot(){
  S.me=await user.id();try{S.assets=await claude.use('assets')}catch{S.assets=null}S.realAdmin=!!(await user.canEdit());if(S.realAdmin){try{S.mcp=await claude.use('mcp')}catch{S.mcp=null}}try{S.staffMode=localStorage.getItem('pz-mode')==='s'}catch{}S.admin=S.realAdmin&&!S.staffMode;try{const me=await user.me();S.meName=me?.name||''}catch{}
  if(!S.me){render();return}
  boot.t=setTimeout(()=>{S.timeout=true;sched()},10000);
+ if(CHAT_OK())setTimeout(cnStart,300);
  sub(db.doc('org/settings'),0,(d,s)=>{S.settings=d;if(!s.metadata.fromCache||d)S.setLoaded=true});
- sub(db.collection('staff'),1,d=>S.staff=d);sub(db.collection('emp'),1,d=>S.emp=d);sub(db.collection('leave'),1,d=>S.leave=d);sub(db.collection('dec'),1,d=>S.dec=d);sub(db.collection('onb'),1,d=>S.onb=d);sub(db.collection('proj'),1,d=>S.proj=d);sub(db.doc('org/appr'),0,d=>S.appr=d);sub(db.doc('org/policies'),0,d=>S.pols=d);
+ sub(db.collection('staff'),1,d=>{S.staff=d;if(CHAT_OK()&&CN.started)cnSubs()});sub(db.collection('emp'),1,d=>S.emp=d);sub(db.collection('leave'),1,d=>S.leave=d);sub(db.collection('dec'),1,d=>S.dec=d);sub(db.collection('onb'),1,d=>S.onb=d);sub(db.collection('proj'),1,d=>S.proj=d);sub(db.doc('org/appr'),0,d=>S.appr=d);sub(db.doc('org/policies'),0,d=>S.pols=d);
  if(S.realAdmin){sub(db.collection('hrp'),1,d=>S.hrp=d);sub(db.collection('fin/main/invoices'),1,d=>S.inv=d);sub(db.collection('fin/main/bills'),1,d=>S.bills=d);sub(db.collection('fin/main/payruns'),1,d=>S.runs=d);sub(db.collection('fin/main/comp'),1,d=>S.comp=d);sub(db.collection('claims'),1,(d,sn)=>{S.claims=d;if(!sn.metadata.fromCache)setTimeout(syncRefs,1500)});sub(db.collection('claimst'),1,d=>S.cst=d);sub(db.doc('slips/'+S.me),0,d=>S.slips=d);sub(db.collection('letters'),1,d=>S.letters=d);setTimeout(autoBackup,15000);setTimeout(portalAuto,9000);sub(db.collection('fin/main/clients'),1,d=>S.clients=d);sub(db.collection('fin/main/contacts'),1,d=>S.contacts=d);sub(db.collection('rec/main/assets'),1,d=>S.assets=d);sub(db.collection('audit'),1,d=>S.audit=d);sub(db.doc('fin/main/compl'),0,d=>S.compl=d);sub(db.collection('fin/main/acts'),1,d=>S.acts=d);sub(db.collection('fin/main/deals'),1,d=>S.deals=d);sub(db.collection('fin/main/quotes'),1,d=>S.quotes=d);sub(db.collection('fin/main/rets'),1,d=>S.rets=d);sub(db.collection('fin/main/projfin'),1,d=>S.projfin=d);sub(db.doc('fin/main/prices'),0,d=>S.prices=d);sub(db.collection('rec/main/reviews'),1,d=>S.reviews=d);sub(db.collection('rec/main/jobs'),1,(d,sn)=>{S.jobs=d;if(!sn.metadata.fromCache){S.jobsLoaded=true;setTimeout(syncPubJobs,1500)}});sub(db.collection('rec/main/apps'),1,(d,sn)=>{S.apps=d;if(!sn.metadata.fromCache){S.appsLoaded=true;setTimeout(syncRefs,1200)}});sub(db.doc('org/jobs'),0,(d,sn)=>{S.pubJobs=d?.list||{};S.pubLoaded=!sn.metadata.fromCache;setTimeout(syncPubJobs,1500)});setTimeout(recAuto,12000)}
  else{sub(db.doc('hrp/'+S.me),0,d=>S.hrp=d?{[S.me]:d}:{});sub(db.doc('claims/'+S.me),0,d=>S.claims=d?{[S.me]:d}:{});sub(db.doc('claimst/'+S.me),0,d=>S.cst=d?{[S.me]:d}:{});sub(db.doc('letters/'+S.me),0,d=>S.letters=d?{[S.me]:d}:{});sub(db.doc('org/jobs'),0,d=>S.jobs=d?.list||{});sub(db.doc('slips/'+S.me),0,d=>S.slips=d)}
  render()}
