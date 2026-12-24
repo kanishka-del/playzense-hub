@@ -211,13 +211,15 @@ async function mailToken(force) {
 }
 const b64u = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') };
 const hdr = v => /^[\x20-\x7e]*$/.test(v) ? v : '=?UTF-8?B?' + btoa(String.fromCharCode(...new TextEncoder().encode(v))) + '?=';
-async function sendMail({ to, subject, text, html, replyTo }) {
+async function sendMail({ to, subject, text, html, replyTo, fromName, headers }) {
   const addr = String(to || '').trim();
   if (!/^[^@\s<>,]+@[^@\s<>,]+\.[a-z]{2,}$/i.test(addr)) throw new Error('That email address doesn’t look right: ' + addr);
   const bnd = 'pz' + Math.random().toString(36).slice(2);
-  const raw = [`To: ${addr}`, `Subject: ${hdr(subject)}`, replyTo ? `Reply-To: ${replyTo}` : '', 'MIME-Version: 1.0', `Content-Type: multipart/alternative; boundary="${bnd}"`, '',
+  const extra = Object.entries(headers || {}).filter(([k, v]) => /^[A-Za-z-]+$/.test(k) && v && !/[\r\n]/.test(v)).map(([k, v]) => `${k}: ${v}`);
+  const from = fromName && auth.currentUser?.email ? `From: ${hdr(String(fromName).replace(/["\r\n<>]/g, ''))} <${auth.currentUser.email}>` : '';
+  const raw = [from, `To: ${addr}`, `Subject: ${hdr(subject)}`, replyTo && !/[\r\n]/.test(replyTo) ? `Reply-To: ${replyTo}` : '', ...extra, 'MIME-Version: 1.0', `Content-Type: multipart/alternative; boundary="${bnd}"`, '',
     `--${bnd}`, 'Content-Type: text/plain; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', btoa(String.fromCharCode(...new TextEncoder().encode(text))).replace(/.{76}/g, '$&\r\n'),
-    `--${bnd}`, 'Content-Type: text/html; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', btoa(String.fromCharCode(...new TextEncoder().encode(html || text))).replace(/.{76}/g, '$&\r\n'), `--${bnd}--`, ''].filter((l, i) => l !== '' || i > 2).join('\r\n');
+    `--${bnd}`, 'Content-Type: text/html; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', btoa(String.fromCharCode(...new TextEncoder().encode(html || text))).replace(/.{76}/g, '$&\r\n'), `--${bnd}--`, ''].filter((l, i, a) => l !== '' || a.slice(0, i).some(x => x.startsWith('Content-Type: multipart'))).join('\r\n');
   for (let i = 0; i < 2; i++) {
     const t = await mailToken(i > 0);
     const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw: b64u(raw) }) });

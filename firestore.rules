@@ -34,8 +34,8 @@ service cloud.firestore {
 
     // Default: members read, admins write. Private areas are excluded here and handled below.
     match /{col}/{rest=**} {
-      allow read: if member() && !(col in ['hrp', 'claims', 'claimst', 'slips', 'letters', 'rec', 'fin', 'audit', 'chan', 'dm', 'chatr']);
-      allow write: if admin() && !(col in ['audit', 'chan', 'dm', 'chatr', 'pres']) && request.path != rolesPath();
+      allow read: if member() && !(col in ['hrp', 'claims', 'claimst', 'slips', 'letters', 'rec', 'fin', 'audit', 'chan', 'dm', 'chatr', 'mtrk']);
+      allow write: if admin() && !(col in ['audit', 'chan', 'dm', 'chatr', 'pres', 'mtrk']) && request.path != rolesPath();
     }
 
     // Each person writes their own profile, leave, declarations and onboarding checklist.
@@ -54,6 +54,21 @@ service cloud.firestore {
     // Finance, recruitment and appraisals: admins only.
     match /fin/{rest=**} { allow read: if admin(); }
     match /rec/{rest=**} { allow read: if admin(); }
+
+    // ---------- Email campaign tracking ----------
+    // Opens, clicks and unsubscribes are recorded by the hub's /api endpoints on behalf of people reading an email,
+    // so anyone may add one small event, but only admins can read them.
+    match /mtrk/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['c', 'r', 't', 'at', 'l'])
+        && request.resource.data.c is string && request.resource.data.c.size() <= 40
+        && request.resource.data.r is string && request.resource.data.r.size() <= 40
+        && request.resource.data.t in ['o', 'c', 'u']
+        && request.resource.data.at is string && request.resource.data.at.size() <= 30
+        && (!('l' in request.resource.data) || request.resource.data.l is int);
+      allow read, delete: if admin();
+    }
+    // The list of links in a sent campaign, so the click endpoint only redirects to links that were in the email.
+    match /mlink/{id} { allow get: if true; }
 
     // ---------- Connect (team chat) ----------
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }

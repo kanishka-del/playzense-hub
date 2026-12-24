@@ -760,6 +760,91 @@ header.bar{padding:14px 0 10px}.tb{max-width:1440px;margin:0 auto}
 .cand[draggable=true]{cursor:grab}.cand[draggable=true]:active{cursor:grabbing}.cand.drag{opacity:.4;transform:scale(.98)}
 body.dragging .col2{transition:background .12s}.col2.over{background:light-dark(rgba(79,124,255,.08),rgba(79,124,255,.14));outline:2px dashed light-dark(rgba(79,124,255,.55),rgba(120,160,255,.6));outline-offset:-4px}
 .wrow{cursor:default}.wrow[draggable=true]{cursor:grab}.wrow.drag{opacity:.4}.wgrp2.over{outline:2px dashed light-dark(rgba(79,124,255,.55),rgba(120,160,255,.6));outline-offset:2px;border-radius:16px}
+
+/* ================= premium icon system ================= */
+.pzi .d{fill:currentColor;opacity:.16;stroke:none}
+.ri .pzi{width:22px;height:22px}
+.ri.on .rii{background:linear-gradient(160deg,#23304b 0%,#0e1626 70%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.4),0 10px 22px -10px rgba(8,14,26,.85)}
+.ri.on .pzi .d{fill:var(--lime);opacity:.55}
+.ri.on::before{content:'';position:absolute;left:-6px;top:12px;width:3px;height:22px;border-radius:0 3px 3px 0;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.ri:not(.on):hover .rii{background:light-dark(rgba(14,22,38,.06),rgba(255,255,255,.08))}
+.ri:not(.on):hover .pzi .d{opacity:.28}
+.rlogo .mark{background:linear-gradient(150deg,#1d2a44,#0b1220);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px -10px rgba(8,14,26,.9)}
+.hti{background:linear-gradient(155deg,color-mix(in srgb,var(--tc) 72%,#fff) 0%,var(--tc) 48%,color-mix(in srgb,var(--tc) 82%,#000) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 4px rgba(0,0,0,.14),0 14px 26px -14px var(--tc)!important}
+.hti .pzi{width:27px;height:27px}.hti .pzi .d{fill:#fff;opacity:.3}
+.htile{overflow:hidden}.htile::before{content:'';position:absolute;inset:-40% -30% auto auto;width:70%;height:90%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tc) 18%,transparent),transparent);pointer-events:none}
+.htile>*{position:relative}
+.hsh{border:0!important;color:#fff}.hsh .pzi .d{fill:#fff;opacity:.32}
+.hscol:nth-child(1) .hsh{background:linear-gradient(155deg,#7b9cff,#4f7cff 55%,#3a5fd6)}
+.hscol:nth-child(2) .hsh{background:linear-gradient(155deg,#c08af0,#9b51e0 55%,#7d3cbf)}
+.hscol:nth-child(3) .hsh{background:linear-gradient(155deg,#4fd17f,#16a34a 55%,#11833b)}
+.hsh,.hsic{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -10px rgba(14,22,38,.5)}
+.hsic{color:var(--ink)}
+.kic,.ti,.aic,.bh svg{color:inherit}
+.sngm a .pzi{width:18px;height:18px}.sngm a:hover .pzi .d{opacity:.28}
+.bh .pzi{width:16px;height:16px}
+/* ================= marketing ================= */
+.mkci{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(155deg,#ffb27a,#e8590c 60%,#c4470a);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);flex:none}.mkci .pzi{width:18px;height:18px}.mkci .pzi .d{fill:#fff;opacity:.3}
+.mkempty{text-align:center;padding:46px 24px}.mkempty h3{margin:14px 0 6px;font-size:20px}.mkempty p{max-width:460px;margin:0 auto 18px}
+.mkbig{width:64px;height:64px;border-radius:20px;display:inline-grid;place-items:center;background:linear-gradient(155deg,#ffb27a,#e8590c 60%,#c4470a);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 30px -16px #e8590c}.mkbig .pzi{width:32px;height:32px}.mkbig .pzi .d{fill:#fff;opacity:.3}
+.mkckl{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.mkck{display:flex;gap:16px;padding:20px 22px;border-radius:22px}
+.mkcki{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px dashed light-dark(rgba(14,22,38,.22),rgba(255,255,255,.25));font-weight:700;font-size:14px}
+.mkck.ok .mkcki{border:0;background:linear-gradient(155deg,#4fd17f,#16a34a);color:#fff;box-shadow:0 8px 16px -10px #16a34a}
+.mkckb{flex:1;min-width:0}.mkckb h3{margin:3px 0 2px;font-size:16px}.mkcks{color:var(--mute);font-size:14px;margin-bottom:12px}
+.mkr{gap:10px;align-items:flex-end;margin-bottom:6px}.mkr select{min-width:240px}
+.mktips{margin:8px 0 0;padding-left:18px;font-size:13px;color:#b45309}
+.mkcontent{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.mkthumb{width:240px;height:300px;border-radius:14px;overflow:hidden;border:1px solid var(--glb);background:#eef1f6;flex:none;position:relative}
+.mkthumb iframe{width:640px;height:800px;border:0;transform:scale(.375);transform-origin:0 0;pointer-events:none}
+.mkcb{flex:1;min-width:260px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mkstart{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;width:100%}
+.mkst{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--glb);background:var(--gl2);cursor:pointer;font:inherit;color:inherit}.mkst:hover{border-color:var(--ink2)}.mkst b{display:block;font-size:14px}.mkst span{font-size:12.5px;color:var(--mute)}
+.mksend{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 22px;border-radius:22px}.mksend h3{margin:0 0 2px}.mksend p{margin:0}
+.mkpbar{height:10px;border-radius:99px;background:var(--gl2);overflow:hidden;margin:6px 0 12px}.mkpbar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4fd17f);border-radius:99px;transition:width .3s}
+.mkstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.mkstat{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:20px;border:1px solid var(--glb);background:var(--gl);box-shadow:var(--gls);cursor:pointer;font:inherit;color:inherit;text-align:left}
+.mkstat b{font-size:24px;letter-spacing:-.02em}.mkstat span:last-child{color:var(--mute);font-size:14px}.mkstat.on{outline:2px solid var(--ink2);outline-offset:-2px}
+.mkdot{width:10px;height:10px;border-radius:50%}.mkdot.sub{background:#16a34a}.mkdot.none{background:#94a3b8}.mkdot.unsub{background:#e11d48}
+.mksegs{margin-bottom:14px}.mksegh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.mksegh h3{margin:0;font-size:15px}
+.mksegl,.mktagl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mktagl{margin-top:10px}
+.mkseg{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:99px;border:1px solid var(--glb);background:var(--gl2);font:inherit;font-size:14px;cursor:pointer;color:inherit}.mkseg span{font-size:12px;color:var(--mute);font-weight:600}.mkseg.on{background:var(--ink2);color:var(--onink);border-color:transparent}.mkseg.on span{color:inherit;opacity:.7}
+.mksegw{display:inline-flex;align-items:center;gap:2px}
+.mktag{padding:5px 11px;border-radius:99px;border:0;background:light-dark(rgba(232,89,12,.1),rgba(232,89,12,.2));color:light-dark(#9a3a08,#ffb27a);font:600 12.5px/1.2 inherit;cursor:pointer}.mktag.on{background:#e8590c;color:#fff}.mktag.sm{font-size:11.5px;padding:3px 9px;cursor:default;display:inline-block;margin:1px 0}
+.mkbulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:16px;margin-bottom:12px;position:sticky;top:76px;z-index:5}
+.lnk{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.lnk:hover b{text-decoration:underline}
+.sgr{display:grid;grid-template-columns:1.1fr .7fr 1.4fr auto;gap:6px;margin-bottom:6px;align-items:center}.sgr select,.sgr input{width:100%;min-width:0}
+.mktg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-bottom:26px}
+.mktc{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;padding:0!important}
+.mktp{height:250px;overflow:hidden;background:#eef1f6;position:relative}.mktp iframe{width:640px;height:780px;border:0;transform:scale(.36);transform-origin:0 0;pointer-events:none;position:absolute;left:50%;margin-left:-115px}
+.mktb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}.mktb b{display:block;font-size:15px}.mktb span{font-size:12.5px;color:var(--mute)}
+/* editor */
+.mked{display:flex;flex-direction:column;gap:14px}
+.mkeh{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mket{flex:1;min-width:200px}.mket h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}.mket p{margin:0;color:var(--mute);font-size:13.5px}
+#mk-save.dirty{background:var(--lime);color:var(--onlime)}
+.mkeg{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.mkside{border-radius:22px;padding:16px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.mkside h3{font-size:13.5px;margin:6px 2px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mkadd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+.mkab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;border:1px solid var(--glb);background:var(--gl2);font:inherit;font-size:12px;font-weight:600;color:inherit;cursor:grab}.mkab span{font-size:18px;line-height:1;opacity:.75}.mkab:hover{border-color:var(--ink2)}
+.mkblist{display:flex;flex-direction:column;gap:4px;min-height:60px;border-radius:14px;padding:2px}.mkblist.ov{outline:2px dashed #4f7cff}
+.mkb{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 4px;border-radius:12px;background:var(--gl2);border:1px solid transparent}.mkb.on{border-color:var(--ink2)}.mkb.drag{opacity:.4}
+.mkb.ovt{box-shadow:0 -3px 0 #4f7cff}.mkb.ovb{box-shadow:0 3px 0 #4f7cff}
+.mkg{cursor:grab;color:var(--mute);font-size:12px;letter-spacing:-2px;padding:0 4px}
+.mkbt{flex:1;min-width:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:4px}.mkbt b{display:block;font-size:13.5px}.mkbt span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkbx{display:flex;gap:2px;opacity:.45}.mkb:hover .mkbx,.mkb.on .mkbx{opacity:1}
+.ib.xs{width:26px;height:26px;font-size:12px;border-radius:8px;padding:0;display:grid;place-items:center}
+.mkp{padding:10px 8px 14px;display:flex;flex-direction:column;gap:10px}
+.mkf{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600}.mkf>span{color:var(--mute)}.mkf input,.mkf textarea,.mkf select{font:inherit;font-weight:400;font-size:14px}
+.mkf textarea{resize:vertical;min-height:90px}
+.mkfc{flex-direction:row;align-items:center;justify-content:space-between}.mkfc input{width:44px;height:32px;padding:2px;border-radius:9px}
+.mkh{margin:0;font-size:12px;color:var(--mute);line-height:1.5}
+.mkstyle{margin-top:14px;border-top:1px solid var(--sep);padding-top:10px}.mkstyle summary{cursor:pointer;font-weight:600;font-size:13.5px;padding:4px 2px}
+.mkpv{border-radius:22px;padding:18px;min-height:600px}
+.mkdev{margin:0 auto;width:100%;max-width:680px;height:calc(100vh - 210px);min-height:560px;border-radius:16px;overflow:hidden;background:#eef1f6;transition:max-width .25s var(--ease)}
+.mkdev.mob{max-width:390px;border:8px solid #0e1626;border-radius:34px}
+.mkdev iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:900px){.mkeg{grid-template-columns:1fr}.mkside{position:static;max-height:none}.mkstats{grid-template-columns:1fr}.sgr{grid-template-columns:1fr 1fr}.mkdev{height:640px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -889,7 +974,74 @@ const stamp=()=>new Date().toISOString();
 const BLOB=id=>/^https?:/.test(String(id))?String(id):'/_blob/'+id;
 
 const IC={dashboard:'M3 12l9-8 9 8M5 10v10h14V10',finance:'M4 20h16M6 16V10M10 16V6M14 16v-4M18 16V8',sell:'M3 7h18l-2 11H5zM8 7V5a4 4 0 018 0v2',contacts:'M16 19v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M9 10a3 3 0 100-6 3 3 0 000 6M17 11h5M19.5 8.5v5',assets:'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10',security:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9.5 11.5V10a2.5 2.5 0 015 0v1.5M9 11.5h6v4H9z',audit:'M8 6h11M8 12h11M8 18h11M4 6h.01M4 12h.01M4 18h.01',myassets:'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10',purchase:'M3 4h2l2.5 11h11L21 7H6.2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z',capacity:'M4 20V10M10 20V4M16 20v-7M22 20H2',deliver:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',compliance:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',approvals:'M9 11l3 3 8-8M20 12v7H4V5h11',inbox:'M4 13h4l2 3h4l2-3h4M4 13l2-8h12l2 8v6H4z',mywork:'M9 11l3 3 8-8M20 12v7H4V5h11',activities:'M3 12h4l3-8 4 16 3-8h4',clients:'M4 21V5a1 1 0 011-1h9a1 1 0 011 1v16M15 9h4a1 1 0 011 1v11M8 8h3M8 12h3M8 16h3M3 21h18',deals:'M7 11l3-3 3 3 4-4M3 4h18v14H3zM8 21h8',quotes:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h6M9 16h4',retainers:'M4 12a8 8 0 0113.7-5.7L20 9M20 4v5h-5M20 12a8 8 0 01-13.7 5.7L4 15M4 20v-5h5',attendance:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',myatt:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',appraisals:'M12 3l2.6 5.6 6 .6-4.5 4.1 1.3 6L12 16.3 6.6 19.3l1.3-6L3.4 9.2l6-.6z',goals:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 17a5 5 0 100-10 5 5 0 000 10zM12 13a1 1 0 100-2 1 1 0 000 2z',run:'M13 2L4 14h7l-1 8 9-12h-7z',projects:'M3 6h7l2 2h9v11H3zM3 10h18',mytasks:'M9 11l3 3 8-8M20 12v7H4V5h11',signoffs:'M4 19c3 0 4-4 6-4s1 3 3 3 3-6 7-6M4 22h16M14 3l4 4-9 9H5v-4z',portal:'M4 7h16v12H4zM9 7V4h6v3M4 12h16',careers:'M4 8h16v12H4zM9 8V5h6v3M4 13h16',recruit:'M10 11a4 4 0 100-8 4 4 0 000 8zM3 21a7 7 0 0114 0M19 8v6M16 11h6',hr:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20a6.5 6.5 0 0113 0M17 11a3 3 0 000-6M18 14a5 5 0 014 6',invoices:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',receivables:'M4 7h16v10H4zM12 9.5v5M9.5 12h5',payables:'M4 7h16v10H4zM9 12h6',payroll:'M12 3v18M16 7H10a2.5 2.5 0 000 5h4a2.5 2.5 0 010 5H8',reports:'M5 20V10M12 20V4M19 20v-7',leave:'M4 6h16v14H4zM4 10h16M9 3v5M15 3v5',calendar:'M4 6h16v14H4zM4 10h16M8 14h2M12 14h2M16 14h2',people:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20a6.5 6.5 0 0113 0M17 11a3 3 0 000-6M18 14a5 5 0 014 6',onboarding:'M5 12l4 4 10-10',payslips:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',letters:'M4 6h16v12H4zM4 7l8 6 8-6M8 3h8',backup:'M7 18a4 4 0 01-.5-8 6 6 0 0111.5 1.5A3.5 3.5 0 0117.5 18zM12 11v6M9.5 14.5L12 17l2.5-2.5',documents:'M7 3h7l4 4v14H7zM13 3v5h5M10 13h5M10 17h5',claims:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 9l2 2 4-4',expenses:'M6 3h12v18l-3-2-3 2-3-2-3 2zM12 7v8M9 10h6',profile:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',invite:'M4 6h16v12H4zM4 7l8 6 8-6',settings:'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12l2-1-1-3-2 .3-1.5-1.5L17 5l-3-1-1 2h-2l-1-2-3 1 .3 2L5.8 8.3 4 8l-1 3 2 1v2l-2 1 1 3 2-.3 1.5 1.5L7 19l3 1 1-2h2l1 2 3-1-.3-2 1.5-1.5 2 .3 1-3-2-1z'};
-const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]||''}"/></svg>`;
+/* ---- PlayZense icon set: two-tone line icons drawn on a 24px grid (soft tinted fill + 1.7px outline) ---- */
+const ICX=(()=>{const d=(s)=>s.replace(/<(\w+) d0 /g,'<$1 class="d" ');
+const doc='<path d0 d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/>';
+const users='<circle d0 cx="9" cy="8" r="3.5"/><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>';
+const receipt='<path d0 d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>';
+const ring=(inner)=>`<circle d0 cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/>${inner}`;
+const shield='<path d0 d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/>';
+const mail='<rect d0 x="3" y="5" width="18" height="14" rx="2.5"/><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.8 8.4 6.4 8.4-6.4"/>';
+const card='<rect d0 x="2.5" y="5" width="19" height="14" rx="2.5"/><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>';
+const I={
+ dashboard:'<path d0 d="M5 10.2 12 4.5l7 5.7V19a1 1 0 0 1-1 1h-3.5v-5.5h-5V20H6a1 1 0 0 1-1-1z"/><path d="M3 11 12 3.5 21 11"/><path d="M5 9.5V19a1 1 0 0 0 1 1h3.5v-5.5h5V20H18a1 1 0 0 0 1-1V9.5"/>',
+ run:'<rect d0 x="3.5" y="3.5" width="5" height="13" rx="1.6"/><rect x="3.5" y="3.5" width="5" height="13" rx="1.6"/><rect d0 x="15.5" y="3.5" width="5" height="17" rx="1.6"/><rect x="9.5" y="3.5" width="5" height="9" rx="1.6"/><rect x="15.5" y="3.5" width="5" height="17" rx="1.6"/>',
+ chat:'<path d0 d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9.5L5 20v-4.3A2.5 2.5 0 0 1 4 13.5z"/><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9.5L5 20v-4.3A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 8.8h7M8.5 12h4.5"/>',
+ sell:'<circle d0 cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.6"/><path d="m13.2 10.8 6.3-6.3M17 4.5h2.5V7"/>',
+ finance:'<path d0 d="M3.5 7.5h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 7.5v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-15"/><path d="M3.5 7.5 15.2 4.1a1 1 0 0 1 1.3 1V7.5"/><path d="M15.5 13.5h2"/>',
+ hr:users,people:users,
+ contacts:'<circle d0 cx="10" cy="8" r="3.5"/><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/>',
+ clients:'<path d0 d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16z"/><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2.5 21h19M8 8h3M8 12h3M8 16h3"/>',
+ deals:'<path d0 d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0z"/><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.5"/>',
+ quotes:doc+'<path d="M8.5 13h7M8.5 16.5h5"/>',documents:doc+'<path d="M8.5 13h7M8.5 16.5h5"/>',
+ invoices:receipt,payslips:receipt,
+ receivables:ring('<path d="M15.5 8.5l-7 7M8.5 10v5.5H14"/>'),
+ payables:ring('<path d="M8.5 15.5l7-7M10 8.5h5.5V14"/>'),
+ payroll:'<rect d0 x="2.5" y="6" width="19" height="12" rx="2.2"/><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/>',
+ reports:'<path d0 d="M12 3a9 9 0 0 1 9 9h-9z"/><path d="M21 12a9 9 0 1 1-9-9"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/>',
+ compliance:shield+'<path d="m8.8 12 2.2 2.2 4.4-4.4"/>',
+ security:shield+'<rect x="9" y="10.5" width="6" height="4.8" rx="1.1"/><path d="M10.2 10.5V9.2a1.8 1.8 0 0 1 3.6 0v1.3"/>',
+ audit:'<rect d0 x="5" y="4" width="14" height="17" rx="2.2"/><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 2.8h6v2.7H9zM8.5 10h.01M11 10h4.5M8.5 13.5h.01M11 13.5h4.5M8.5 17h.01M11 17h4.5"/>',
+ approvals:ring('<path d="m8 12.3 2.7 2.7L16 9.6"/>'),
+ inbox:'<path d0 d="M3 13h5l1.5 2.5h5L16 13h5v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13l2.6-7.3A1.5 1.5 0 0 1 7 4.7h10a1.5 1.5 0 0 1 1.4 1L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/>',
+ mywork:'<rect d0 x="3.5" y="3.5" width="17" height="17" rx="4.5"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/>',
+ activities:'<path d="M3 12h4l2.5-6.5 5 13L17 12h4"/>',
+ retainers:'<path d="M4 11a8 8 0 0 1 14-5.3L20 8M20 3.5V8h-4.5"/><path d="M20 13a8 8 0 0 1-14 5.3L4 16M4 20.5V16h4.5"/>',
+ attendance:ring('<path d="M12 7v5l3.2 2"/>'),myatt:ring('<path d="M12 7v5l3.2 2"/>'),
+ appraisals:'<path d0 d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+ goals:'<path d0 d="M5 4h12l-2.2 4L17 12H5z"/><path d="M5 21V4h12l-2.2 4L17 12H5"/>',
+ projects:'<path d0 d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+ signoffs:'<path d="M4 20.5h16"/><path d0 d="M15.5 4.5l3 3L9 17l-4 1 1-4z"/><path d="M15.5 4.5l3 3L9 17l-4 1 1-4z"/>',
+ capacity:'<path d0 d="M3.5 16a8.5 8.5 0 0 1 17 0z"/><path d="M3.5 16a8.5 8.5 0 0 1 17 0"/><path d="m12 16 3.5-4.5M3 19.5h18"/>',
+ deliver:'<path d0 d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.3l8.5 4.5"/>',
+ assets:'<rect d0 x="4.5" y="5" width="15" height="10" rx="1.6"/><rect x="4.5" y="5" width="15" height="10" rx="1.6"/><path d="M2.5 19h19l-1.5-4H4z"/>',
+ purchase:'<path d0 d="M6.2 7h14.3l-1.7 7.5a1.5 1.5 0 0 1-1.5 1.2H8.6a1.5 1.5 0 0 1-1.5-1.2z"/><path d="M2.5 3.5h2.4l2.2 11a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L20.5 7H5.6"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
+ portal:'<path d0 d="M2.5 6h11v10h-11z"/><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+ careers:'<rect d0 x="3" y="7" width="18" height="13" rx="2.2"/><rect x="3" y="7" width="18" height="13" rx="2.2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/>',
+ recruit:'<circle d0 cx="10" cy="8" r="3.5"/><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 9-6"/><circle cx="17" cy="16.5" r="2.8"/><path d="m19 18.5 2 2"/>',
+ leave:'<circle d0 cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+ calendar:'<rect d0 x="3.5" y="5" width="17" height="15.5" rx="2.6"/><rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
+ onboarding:'<path d0 d="M13 3.5h5a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5h-5z"/><path d="M13 3.5h5a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5h-5M3.5 12H14M10 8l4 4-4 4"/>',
+ letters:mail,invite:'<path d0 d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M21 3 3 10.5l7 2.5 2.5 7zM21 3 10 13"/>',
+ backup:'<path d0 d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 10z"/><path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 10H7"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',
+ claims:card,expenses:card,myassets:'<rect d0 x="4.5" y="5" width="15" height="10" rx="1.6"/><rect x="4.5" y="5" width="15" height="10" rx="1.6"/><path d="M2.5 19h19l-1.5-4H4z"/>',
+ profile:ring('<circle cx="12" cy="10" r="3"/><path d="M6.7 18.3a6 6 0 0 1 10.6 0"/>'),
+ settings:'<path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle d0 cx="15" cy="6.5" r="2"/><circle cx="15" cy="6.5" r="2"/><circle d0 cx="9" cy="12" r="2"/><circle cx="9" cy="12" r="2"/><circle d0 cx="17" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+ mytasks:'<rect d0 x="3.5" y="3.5" width="17" height="17" rx="4.5"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/>',
+ search:'<circle d0 cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+ bell:'<path d0 d="M6 9.5a6 6 0 1 1 12 0c0 4.5 2 6 2 6H4s2-1.5 2-6z"/><path d="M6 9.5a6 6 0 1 1 12 0c0 4.5 2 6 2 6H4s2-1.5 2-6z"/><path d="M10 19a2 2 0 0 0 4 0"/>',
+ /* marketing */
+ mkt:'<path d0 d="M4 9.5h3l9-5v15l-9-5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/><path d="M4 9.5h3l9-5v15l-9-5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/><path d="M7 14.5l1.5 5h2.5l-1.3-4.3M19 9.5a3 3 0 0 1 0 5"/>',
+ mcamp:mail,
+ maud:'<circle d0 cx="12" cy="8" r="3.3"/><circle cx="12" cy="8" r="3.3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="4.8" cy="10" r="2"/><circle cx="19.2" cy="10" r="2"/><path d="M1.8 17.5a3.5 3.5 0 0 1 3.4-2.9M22.2 17.5a3.5 3.5 0 0 0-3.4-2.9"/>',
+ mtpl:'<rect d0 x="3.5" y="3.5" width="17" height="17" rx="2.6"/><rect x="3.5" y="3.5" width="17" height="17" rx="2.6"/><path d="M3.5 9h17M9.5 9v11.5"/>',
+ mrep:'<path d="M4 20h16"/><rect d0 x="5.5" y="11" width="3" height="6.5" rx="1"/><rect x="5.5" y="11" width="3" height="6.5" rx="1"/><rect d0 x="10.5" y="6.5" width="3" height="11" rx="1"/><rect x="10.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="9" width="3" height="8.5" rx="1"/>',
+ sparkle:'<path d0 d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9zM18.5 16v4M16.5 18h4"/>'
+};for(const k in I)I[k]=d(I[k]);return I})();
+const svgI=(k,cls='')=>`<svg class="pzi${cls?' '+cls:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICX[k]}</svg>`;
+
+const icoOld=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]||''}"/></svg>`;
+const ico=k=>ICX[k]?svgI(k):icoOld(k);
 const av=id=>{const n=nm(id).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%3;return`<span class="av a${h}" aria-hidden="true">${esc(n)}</span>`};
 /* ---------- routing ---------- */
 const FAMS=()=>{const ap=myApprovals().length,cp=claimsAll().filter(c=>c.s==='pending').length,bp=billsToApprove().length,na=Object.values(S.apps||{}).filter(a=>a.stage==='new').length,rd=retDue().length,sp=signPending().length,lt=allTasks().filter(tLate).length,t=today(),ot=acts().filter(a=>a.type==='task'&&!a.done&&a.due&&a.due<=t).length,pr=prAll().filter(x=>x.s==='pending').length,cd=complDue().filter(x=>x.state==='overdue'||x.state==='soon').length,qe=quotes().filter(q=>q.qs==='expired').length;
@@ -897,7 +1049,7 @@ const FAMS=()=>{const ap=myApprovals().length,cp=claimsAll().filter(c=>c.s==='pe
  const T={home:{n:'Home',sn:'Home',ic:'dashboard',ov:'dashboard',d:'Your day across the hub',tree:[['dashboard','Overview'],['inbox','Inbox'],['approvals','Approvals',ac],['mywork','My work']]},
  run:{n:'Operations',sn:'Operations',ms:'Operations',ic:'run',ov:'run',d:'Tasks, projects, capacity, retainer delivery and sign-offs',tree:[['run','Overview'],['work','Tasks',lt],['projects','Projects'],{g:'Planning',i:[['capacity','Capacity'],['deliver','Retainer deliverables'],['signoffs','Sign-offs',sp]]}]},
  chat:{n:'Chat',sn:'Chat',ic:'chat',ov:'chat',d:'Channels and direct messages',tree:[['chat','Chat']]},
- sell:{n:'CRM & Marketing',sn:'CRM',ic:'sell',ov:'sell',d:'Contacts, companies, deals, quotations and retainers',tree:[['sell','Overview'],{g:'Contacts',i:[['contacts','People'],['clients','Companies']]},{g:'Sales',i:[['deals','Deals'],['quotes','Quotations',qe],['retainers','Retainers',rd]]},['activities','Activities',ot]]},
+ sell:{n:'CRM & Marketing',sn:'CRM',ic:'sell',ov:'sell',d:'Contacts, companies, deals, quotations and retainers',tree:[['sell','Overview'],{g:'Contacts',i:[['contacts','People'],['clients','Companies']]},{g:'Sales',i:[['deals','Deals'],['quotes','Quotations',qe],['retainers','Retainers',rd]]},['activities','Activities',ot],{g:'Marketing',i:[['mkt','Campaigns'],['maud','Audience'],['mtpl','Templates'],['mrep','Reports']]}]},
  money:{n:'Finance',sn:'Finance',ic:'finance',ov:'finance',d:'Billing, payables, payroll, compliance and reports',tree:[['finance','Overview'],{g:'Sales',i:[['invoices','Invoices'],['receivables','Receivables']]},{g:'Purchases',i:[['payables','Bills',bp],['purchase','Purchase requests',pr],['claims','Reimbursements',cp],['portal','Supplier portal']]},['payroll','Payroll'],{g:'Accountant',i:[['compliance','Tax & compliance',cd],['reports','Reports']]}]},
  people:{n:'HR & Admin',sn:'HR & Admin',ms:'HR',ic:'hr',ov:'hr',d:'Employees, time off, attendance, performance and hiring',tree:[['hr','Overview'],{g:'Core HR',i:[['people','Employees'],['onboarding','Onboarding'],['letters','Letters & documents'],['assets','Assets']]},{g:'Time',i:[['leave','Leave',ap],['attendance','Attendance'],['calendar','Team calendar']]},{g:'Talent',i:[['appraisals','Performance'],['recruit','Hiring',na]]}]},
  admin:{n:'Admin',sn:'Admin',ic:'settings',ov:'invite',d:'Access, security, data and settings',tree:[['invite','Invite & access'],['security','Security'],['audit','Audit log'],['backup','Data & backups'],['settings','Settings']],hidden:true}};
@@ -933,9 +1085,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.qu
 addEventListener('keydown',()=>window.__kb=true,true);addEventListener('pointerdown',()=>window.__kb=false,true);
 addEventListener('scroll',()=>document.querySelectorAll('details.sng[open]').forEach(o=>o.open=false),{passive:true});
 function drawNav(){$('#nav').innerHTML='';drawBar()}
-const IC_CHAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
-const IC_SRCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
-const IC_BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9a6 6 0 1112 0c0 5 2 6.5 2 6.5H4S6 14 6 9M10 19a2 2 0 004 0"/></svg>';
+const IC_CHAT=svgI('chat');
+const IC_SRCH=svgI('search');
+const IC_BELL=svgI('bell');
 const DOCK=()=>!!(CHAT_OK()&&S.me&&S.db&&innerWidth>=1100&&!S.dockOff);
 const MOB=()=>innerWidth<=760;
 function ensureShell(){if($('#rail'))return;const app=$('.app');const rl=document.createElement('aside');rl.id='rail';rl.className='rail';const dk=document.createElement('aside');dk.id='dock';dk.className='dock';dk.setAttribute('aria-label','Chat');app.insertBefore(dk,app.querySelector('.colm'));app.insertBefore(rl,dk)}
@@ -1604,7 +1756,7 @@ function homeTiles(){const t=today(),cu=cnUnreadAll();
  const T=S.admin?[
   ['run','Operations','Tasks, projects, capacity and sign-offs','run',[`${allTasks().filter(x=>x.s!=='done').length} open tasks`,`${allTasks().filter(tLate).length} overdue`],'#4f7cff'],
   ['finance','Finance','Invoices, bills, payroll and reports','finance',[`${big(sum(invs().filter(i=>!['draft','void'].includes(i.c.st)),i=>i.c.balL))} receivable`,`${billsToApprove().length} bills to approve`],'#16a34a'],
-  ['sell','CRM & Marketing','Contacts, deals, quotations and retainers','sell',[`${deals().filter(d=>!['won','lost'].includes(d.stage)).length} open deals`,`${big(mrr())} a month in retainers`],'#e8590c'],
+  ['sell','CRM & Marketing','Contacts, deals, quotations and email campaigns','sell',[`${deals().filter(d=>!['won','lost'].includes(d.stage)).length} open deals`,`${mkSubTotals().sub} subscribed`],'#e8590c'],
   ['hr','HR & Admin','People, leave, attendance, hiring and settings','hr',[`${people().length} employees`,`${allReqs().filter(r=>r.s==='approved'&&r.from<=t&&r.to>=t).length} away today`],'#9b51e0'],
   ['chat','Chat','Channels and direct messages','chat',[cu?`${cu} unread`:'All caught up',`${Object.values(CN.ch||{}).filter(c=>c.joined&&!c.arch).length||''} channels`.trim()],'#0ea5a4']]:[
   ['work','My work','Your tasks and projects','mytasks',[`${allTasks().filter(x=>x.s!=='done'&&(x.as||[]).includes(S.me)).length} open tasks`,''],'#4f7cff'],
@@ -1620,7 +1772,7 @@ VIEWS.dashboard=()=>{const g=guard();if(g)return g;const tk=hsTasks(),ap=hsAppr(
  (bd.length?`<div class="bday glass">${av(bd[0].id)}<span><b>It's ${bd.map(b=>esc(nm(b.id))).join(' and ')}'s birthday today.</b> Say happy birthday!</span></div>`:'')+
  `<section class="hstat glass" aria-labelledby="hs-t"><div class="hsth"><h2 id="hs-t">Today’s status</h2><p>${sub}</p></div><div class="hscols">
  ${col('mytasks','Tasks due',tk.n,tk.html,'#mytasks','My tasks',tk.team?'Nothing due for you. The team has '+tk.team+' overdue.':'Nothing due in the next two days.',tk.team?`<p class="hsx"><a href="#work">${tk.team} overdue across the team</a></p>`:'')}
- ${col('leave','Approvals due',ap.n,ap.html,'#approvals','All approvals','You’re all caught up.')}
+ ${col('approvals','Approvals due',ap.n,ap.html,'#approvals','All approvals','You’re all caught up.')}
  ${col('finance',S.admin?'Pending payments':'My claims',py.n,py.html,py.more,S.admin?'Receivables':'My expenses',S.admin?'No payments pending.':'No claims waiting.',py.sum)}
  </div></section>
  <h2 class="hsec">Go to</h2>${homeTiles()}
@@ -3397,7 +3549,271 @@ document.addEventListener('change',e=>{const t=e.target;
 let qt;document.addEventListener('input',e=>{if(e.target.id==='gp-p'){const v=$('#gp-v');if(v)v.textContent=e.target.value+'%';return}if(e.target.id?.startsWith('lt-f-')&&e.target.type!=='checkbox'){S.lt.p[e.target.id.slice(5)]=e.target.value;ltRefresh();return}if(e.target.id==='q'){S.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{const pos=e.target.selectionStart;pend=false;document.querySelectorAll('body>.sngm').forEach(x=>x.remove());drawNav();$('#main').innerHTML=VIEWS[route()]();const n=$('#q');if(n){n.focus();n.setSelectionRange(pos,pos)}},250)}});
 
 /* ---------- boot ---------- */
-Object.assign(ACT,CN_ACT,INV_ACT,WK_ACT);Object.assign(ACT,CN_ACT2);
+/* ================= MARKETING (Mailchimp-style) =================
+   Audience = CRM contacts with an email. Campaigns are designed with blocks, sent one by one from the
+   admin's own Gmail, and tracked through /api/o (opens), /api/c (clicks) and /api/u (unsubscribe). */
+const MK_BASE=()=>SA?location.origin+'/':'';
+const mkC=()=>Object.entries(S.mcamp||{}).map(([id,c])=>({id,...c})).sort((a,b)=>String(b.sentAt||b.at||'').localeCompare(String(a.sentAt||a.at||'')));
+const mkSegs=()=>Object.entries(S.mseg||{}).map(([id,s])=>({id,...s}));
+const mkTpls=()=>Object.entries(S.mtpl||{}).map(([id,t])=>({id,...t}));
+const mkOkMail=e=>/^[^@\s<>,]+@[^@\s<>,]+\.[a-z]{2,}$/i.test(String(e||'').trim());
+const mkPeople=()=>contacts().filter(c=>mkOkMail(c.email));
+const mkSt=c=>c.mk==='unsub'?'unsub':c.mk==='sub'?'sub':'none';
+const MKS={sub:['paid','Subscribed'],unsub:['overdue','Unsubscribed'],none:['draft','Not subscribed']};
+const mkTags=()=>[...new Set(contacts().flatMap(c=>c.tags||[]))].sort((a,b)=>a.localeCompare(b));
+/* ---- tracking events ---- */
+let MKE=null;function mkEvents(){if(MKE&&MKE.s===S.mtrk)return MKE.m;const m={};for(const e of Object.values(S.mtrk||{})){if(!e?.c)continue;(m[e.c]||=[]).push(e)}MKE={s:S.mtrk,m};return m}
+function mkStats(c){const E=(mkEvents()[c.id]||[]).filter(e=>e.r!=='test'),R=Object.entries(c.rcp||{}),sent=R.filter(([,x])=>x.st==='sent').length,fail=R.filter(([,x])=>x.st==='fail').length;
+ const op=new Set(E.filter(e=>e.t==='o').map(e=>e.r)),cl=new Set(E.filter(e=>e.t==='c').map(e=>e.r)),un=new Set(E.filter(e=>e.t==='u').map(e=>e.r));for(const r of cl)op.add(r);
+ const links={};for(const e of E.filter(e=>e.t==='c')){const k=e.l??-1;(links[k]||=new Set()).add(e.r)}
+ const pct=n=>sent?Math.round(n/sent*1000)/10:0;return{sent,fail,total:R.length,opens:op.size,clicks:cl.size,unsubs:un.size,or:pct(op.size),cr:pct(cl.size),ur:pct(un.size),op,cl,un,E,links}}
+function mkEngaged(id,days=90){const since=addDays(today(),-days);return(Object.values(S.mtrk||{})).some(e=>e.r===id&&(e.t==='o'||e.t==='c')&&String(e.at).slice(0,10)>=since)}
+/* unsubscribes recorded by the tracking server are applied to the contact */
+function mkSyncUnsubs(){if(!S.realAdmin)return;for(const e of Object.values(S.mtrk||{})){if(e?.t!=='u')continue;const c=S.contacts?.[e.r];if(c&&c.mk!=='unsub'&&!(c.mkAt&&c.mkAt>e.at))merge('fin/main/contacts/'+e.r,{mk:'unsub',mkAt:e.at,mkVia:'link'}).catch(()=>{})}}
+/* ---- segments ---- */
+const MKF=[['tag','Tag'],['stage','Lifecycle stage'],['company','Company'],['src','Source'],['owner','Contact owner'],['status','Subscription'],['engaged','Engagement']];
+function mkRule(c,r){const v=String(r.v||'').toLowerCase();switch(r.f){
+ case'tag':return(c.tags||[]).some(t=>t.toLowerCase()===v)===(r.op!=='not');
+ case'stage':return((c.stage||'lead')===r.v)===(r.op!=='not');
+ case'company':return(nk(c.company||'')===nk(r.v))===(r.op!=='not');
+ case'src':return(String(c.src||'').toLowerCase().includes(v))===(r.op!=='not');
+ case'owner':return(c.owner===r.v)===(r.op!=='not');
+ case'status':return(mkSt(c)===r.v)===(r.op!=='not');
+ case'engaged':return mkEngaged(c.id,+r.v||90)===(r.op!=='not');default:return true}}
+const mkInSeg=(c,s)=>!s||!s.rules?.length?true:s.match==='any'?s.rules.some(r=>mkRule(c,r)):s.rules.every(r=>mkRule(c,r));
+const mkSeg=id=>id&&id!=='all'?S.mseg?.[id]:null;
+const mkRecipients=c=>mkPeople().filter(p=>mkSt(p)==='sub'&&mkInSeg(p,mkSeg(c.to)));
+/* ---- email design ---- */
+const MK_FONTS=[['Helvetica,Arial,sans-serif','Helvetica'],['Arial,Helvetica,sans-serif','Arial'],['Georgia,"Times New Roman",serif','Georgia'],['Verdana,Geneva,sans-serif','Verdana'],['"Trebuchet MS",Arial,sans-serif','Trebuchet']];
+const MKB=[['heading','Heading','H'],['text','Text','¶'],['image','Image','▣'],['button','Button','⬭'],['cols','Two columns','▥'],['divider','Divider','—'],['spacer','Spacer','↕'],['social','Social links','◎'],['logo','Logo','✦']];
+const mkId=()=>Math.random().toString(36).slice(2,8);
+const mkBlock=t=>({id:mkId(),t,...{heading:{text:'A headline that says one thing',size:28,align:'left'},text:{text:'Hi *|FNAME|*,\n\nWrite your message here. Use **bold** for emphasis and [a link](https://playzense.com) to send people somewhere.',align:'left'},image:{src:'',alt:'',href:'',w:100},button:{label:'Learn more',href:'https://playzense.com',align:'left'},cols:{a:'**Left column**\nA short paragraph.',b:'**Right column**\nA short paragraph.'},divider:{},spacer:{h:24},social:{web:'https://playzense.com',ig:'',fb:'',li:'',tt:''},logo:{text:S.settings?.company?.name||'PlayZense',img:'',align:'left'}}[t]});
+function mkDefault(kind){const co=S.settings?.company||{},name=co.name||'PlayZense Global';
+ const base={bg:'#eef1f6',body:'#ffffff',ink:'#0e1626',brand:'#0e1626',btn:'#0e1626',btnInk:'#ffffff',font:MK_FONTS[0][0],radius:12,footer:`${name}${co.addr?' · '+co.addr:''}\nYou’re receiving this because you’re in touch with ${name}.`};
+ const B=(t,o)=>({...mkBlock(t),...o});
+ const T={
+  news:[B('logo',{}),B('heading',{text:'What we’ve been making this month'}),B('text',{text:'Hi *|FNAME|*,\n\nHere’s a short round-up of new work, ideas and what’s coming up at '+name+'.'}),B('image',{src:'',alt:'Featured project'}),B('heading',{text:'Featured: a launch film for a luxury brand',size:20}),B('text',{text:'Two sentences about the project, the idea behind it and the result for the client.'}),B('button',{label:'See the project'}),B('divider',{}),B('cols',{}),B('social',{})],
+  offer:[B('logo',{align:'center'}),B('heading',{text:'20% off your first content retainer',align:'center',size:30}),B('text',{text:'Book a social media retainer before the end of the month and we’ll take 20% off the first three months.',align:'center'}),B('button',{label:'Book a call',align:'center'}),B('spacer',{h:12}),B('text',{text:'Offer ends 31 January. One per company.',align:'center'})],
+  event:[B('logo',{}),B('heading',{text:'You’re invited: the opening of our new studio'}),B('text',{text:'Hi *|FNAME|*,\n\nJoin us for an evening at our new HQ in Nugegoda. Drinks, a short showreel and a look at the studio.\n\n**When:** Friday, 6:30 pm\n**Where:** PlayZense HQ, Nugegoda'}),B('button',{label:'Save my spot'}),B('social',{})],
+  update:[B('logo',{}),B('heading',{text:'An update from '+name,size:24}),B('text',{text:'Hi *|FNAME|*,\n\nA short, personal note. Plain emails like this often get more replies than designed ones.\n\nThanks,\n'+(nm(S.me)||'')})],
+  blank:[B('text',{text:'Hi *|FNAME|*,\n\n'})]};
+ return{...base,blocks:T[kind]||T.blank}}
+const MK_START=[['news','Newsletter','A round-up with a featured project'],['offer','Promotion','One offer and one button'],['event','Event invitation','Date, place and an RSVP button'],['update','Plain update','A personal note, like a normal email'],['blank','Start from scratch','An empty email']];
+const mkMergeVals=(r)=>{const p=String(r.name||'').trim().split(/\s+/);return{FNAME:p[0]||'there',LNAME:p.slice(1).join(' '),NAME:r.name||'',EMAIL:r.email||'',COMPANY:r.company||''}};
+const mkMerge=(s,r)=>String(s||'').replace(/\*\|([A-Z]+)\|\*/g,(m,k)=>{const v=mkMergeVals(r)[k];return v==null?m:v});
+function mkMd(s,r,link,ink){let h=esc(mkMerge(s,r));h=h.replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>`<a href="${esc(link(u.replace(/&amp;/g,'&')))}" style="color:${ink};text-decoration:underline">${t}</a>`);return h.replace(/\n/g,'<br>')}
+function mkLinks(d){const L=[],add=u=>{u=String(u||'').trim();if(/^https?:\/\//i.test(u)&&!L.includes(u))L.push(u)};
+ for(const b of d.blocks||[]){if(b.t==='button')add(b.href);if(b.t==='image')add(b.href);if(b.t==='social')['web','ig','fb','li','tt'].forEach(k=>add(b[k]));for(const s of[b.text,b.a,b.b])String(s||'').replace(/\[[^\]\n]+\]\((https?:\/\/[^)\s]+)\)/g,(m,u)=>add(u))}return L}
+function mkHtml(d,r,o={}){const link=o.link||(u=>u),F=d.font||MK_FONTS[0][0],ink=d.ink||'#0e1626',mute='#5b6577',pad='0 32px';
+ const al=a=>a==='center'?'center':a==='right'?'right':'left';
+ const row=(inner,p=pad)=>`<tr><td style="padding:${p}">${inner}</td></tr>`;
+ const B=(b)=>{switch(b.t){
+  case'logo':return row(b.img?`<div style="text-align:${al(b.align)}"><img src="${esc(b.img)}" alt="${esc(b.text||'')}" height="40" style="height:40px;border:0"></div>`:`<div style="text-align:${al(b.align)};font:700 20px/1.2 ${F};color:${d.brand||ink};letter-spacing:-.02em">${esc(b.text||'')}</div>`,'28px 32px 8px');
+  case'heading':return row(`<h1 style="margin:0;font:700 ${+b.size||28}px/1.2 ${F};color:${ink};text-align:${al(b.align)};letter-spacing:-.02em">${mkMd(b.text,r,link,ink)}</h1>`,'16px 32px 4px');
+  case'text':return row(`<div style="font:16px/1.6 ${F};color:${ink};text-align:${al(b.align)}">${mkMd(b.text,r,link,ink)}</div>`,'10px 32px');
+  case'image':{if(!b.src)return o.preview?row(`<div style="background:#e7ebf2;border-radius:${d.radius||0}px;height:200px;display:flex;align-items:center;justify-content:center;font:14px ${F};color:${mute}">Image: paste a link in the block settings</div>`,'12px 32px'):'';const img=`<img src="${esc(b.src)}" alt="${esc(b.alt||'')}" width="${Math.round(536*(+b.w||100)/100)}" style="display:block;width:${+b.w||100}%;max-width:100%;height:auto;border:0;border-radius:${d.radius||0}px;margin:0 auto">`;return row(b.href?`<a href="${esc(link(b.href))}">${img}</a>`:img,'12px 32px')}
+  case'button':return row(`<div style="text-align:${al(b.align)}"><a href="${esc(link(b.href||'#'))}" style="display:inline-block;background:${d.btn||ink};color:${d.btnInk||'#fff'};font:600 15px/1 ${F};text-decoration:none;padding:15px 26px;border-radius:${Math.min(+d.radius||0,24)}px">${esc(mkMerge(b.label,r))}</a></div>`,'16px 32px');
+  case'cols':return row(`<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td width="50%" valign="top" style="padding-right:12px;font:15px/1.55 ${F};color:${ink}">${mkMd(b.a,r,link,ink)}</td><td width="50%" valign="top" style="padding-left:12px;font:15px/1.55 ${F};color:${ink}">${mkMd(b.b,r,link,ink)}</td></tr></table>`,'12px 32px');
+  case'divider':return row('<div style="border-top:1px solid #e3e7ee;height:1px;line-height:1px">&nbsp;</div>','18px 32px');
+  case'spacer':return`<tr><td style="height:${+b.h||24}px;line-height:${+b.h||24}px">&nbsp;</td></tr>`;
+  case'social':{const S2=[['web','Website'],['ig','Instagram'],['fb','Facebook'],['li','LinkedIn'],['tt','TikTok']].filter(([k])=>/^https?:\/\//.test(b[k]||''));return S2.length?row(`<div style="font:600 14px/1.6 ${F}">${S2.map(([k,l])=>`<a href="${esc(link(b[k]))}" style="color:${d.brand||ink};text-decoration:none;margin-right:16px">${l}</a>`).join('')}</div>`,'14px 32px'):''}
+  default:return''}};
+ const pre=o.pre?`<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(mkMerge(o.pre,r))}${'&nbsp;&zwnj;'.repeat(40)}</div>`:'';
+ const unsub=o.unsub||'#';
+ return`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(mkMerge(o.subject||'',r))}</title></head><body style="margin:0;padding:0;background:${d.bg||'#eef1f6'}">${pre}
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${d.bg||'#eef1f6'}"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:${d.body||'#fff'};border-radius:${d.radius||0}px;overflow:hidden">${(d.blocks||[]).map(B).join('')}<tr><td style="height:24px">&nbsp;</td></tr></table>
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px"><tr><td style="padding:20px 32px;font:12px/1.6 ${F};color:${mute};text-align:center">${esc(mkMerge(d.footer||'',r)).replace(/\n/g,'<br>')}<br><a href="${esc(unsub)}" style="color:${mute};text-decoration:underline">Unsubscribe</a> from these emails.</td></tr></table>
+</td></tr></table>${o.pixel?`<img src="${esc(o.pixel)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0">`:''}</body></html>`}
+function mkText(d,r,o={}){const L=[];const md=s=>mkMerge(s,r).replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>`${t} (${(o.link||(x=>x))(u)})`);
+ for(const b of d.blocks||[]){if(b.t==='heading'||b.t==='text')L.push(md(b.text));if(b.t==='cols')L.push(md(b.a),md(b.b));if(b.t==='button')L.push(`${mkMerge(b.label,r)}: ${(o.link||(x=>x))(b.href||'')}`);if(b.t==='divider')L.push('—')}
+ L.push('',mkMerge(d.footer||'',r),'Unsubscribe: '+(o.unsub||''));return L.join('\n\n')}
+const mkShow=s=>String(s||'').replace(/\*\|([A-Z]+)\|\*/g,(m,k)=>'['+({FNAME:'first name',LNAME:'last name',NAME:'name',EMAIL:'email',COMPANY:'company'}[k]||k.toLowerCase())+']');
+const mkSample=()=>({id:'preview',name:nm(S.me)||'Alex Perera',email:window.PZ?.email||'alex@example.com',company:S.settings?.company?.name||'PlayZense'});
+/* ---- editor state ---- */
+const MKE2={};/* open editor: {kind:'camp'|'tpl',id,d,sel,dev} */
+function mkOpenEditor(kind,id,d){Object.assign(MKE2,{kind,id,d:JSON.parse(JSON.stringify(d)),sel:null,dev:'desk',dirty:false});location.hash='#mtpl?ed=1';render()}
+function mkPreviewHtml(){const c=MKE2.kind==='camp'?S.mcamp?.[MKE2.id]:null;return mkHtml(MKE2.d,mkSample(),{preview:true,pre:c?.pre,subject:c?.subject})}
+function mkRefresh(){const f=$('#mk-prev');if(f)f.srcdoc=mkPreviewHtml();const L=$('#mk-blist');if(L&&!L.contains(document.activeElement))L.innerHTML=mkBlist();MKE2.dirty=true;const s=$('#mk-save');if(s)s.classList.add('dirty')}
+const mkSum=b=>{const t=String(b.text||b.label||b.a||b.src||'').replace(/\*\|[A-Z]+\|\*/g,'…').replace(/[*\[\]()#]/g,'').replace(/https?:\/\/\S+/g,'').trim();return t.slice(0,46)||({divider:'Line',spacer:(b.h||24)+'px of space',social:'Website and social links'}[b.t]||'')};
+function mkBlist(){return(MKE2.d.blocks||[]).map((b,i)=>`<div class="mkb${MKE2.sel===b.id?' on':''}" draggable="true" data-mkb="${b.id}"><span class="mkg" aria-hidden="true">⋮⋮</span><button class="mkbt" data-act="mkSel" data-id="${b.id}"><b>${esc((MKB.find(x=>x[0]===b.t)||[,b.t])[1])}</b><span>${esc(mkSum(b))}</span></button><span class="mkbx"><button class="ib xs" data-act="mkMove" data-id="${b.id}|-1" aria-label="Move up" ${i?'':'disabled'}>↑</button><button class="ib xs" data-act="mkMove" data-id="${b.id}|1" aria-label="Move down" ${i<MKE2.d.blocks.length-1?'':'disabled'}>↓</button><button class="ib xs" data-act="mkDup" data-id="${b.id}" aria-label="Duplicate">⧉</button><button class="ib xs" data-act="mkDel" data-id="${b.id}" aria-label="Delete block">✕</button></span></div>${MKE2.sel===b.id?mkProps(b):''}`).join('')}
+const mkIn=(b,k,l,type='text',extra='')=>`<label class="mkf"><span>${l}</span><input type="${type}" data-mk="${b.id}.${k}" value="${esc(b[k]??'')}" ${extra}></label>`;
+const mkTa=(b,k,l)=>`<label class="mkf"><span>${l}</span><textarea data-mk="${b.id}.${k}" rows="5">${esc(b[k]??'')}</textarea></label>`;
+const mkAl=b=>`<div class="mkf"><span>Align</span><div class="sw">${['left','center','right'].map(a=>`<button type="button" data-act="mkSet" data-id="${b.id}|align|${a}" class="${(b.align||'left')===a?'on':''}">${a[0].toUpperCase()+a.slice(1)}</button>`).join('')}</div></div>`;
+function mkProps(b){const h={
+ heading:mkTa(b,'text','Text')+mkIn(b,'size','Size (px)','number','min="16" max="48"')+mkAl(b),
+ text:mkTa(b,'text','Text')+mkAl(b)+'<p class="mkh">**bold**, [link text](https://…), and merge tags: *|FNAME|* *|LNAME|* *|COMPANY|* *|EMAIL|*</p>',
+ image:mkIn(b,'src','Image link (https://…)','url','placeholder="https://…/image.jpg"')+mkIn(b,'alt','Description for screen readers')+mkIn(b,'href','Opens this link when clicked','url')+mkIn(b,'w','Width (%)','number','min="20" max="100"')+'<p class="mkh">Use an image that’s already online, such as one on your website or Google Drive shared publicly. Emails can’t carry uploaded images.</p>',
+ button:mkIn(b,'label','Button text')+mkIn(b,'href','Link','url')+mkAl(b),
+ cols:mkTa(b,'a','Left column')+mkTa(b,'b','Right column'),
+ divider:'<p class="mkh">A thin line between sections.</p>',spacer:mkIn(b,'h','Height (px)','number','min="4" max="96"'),
+ social:mkIn(b,'web','Website','url')+mkIn(b,'ig','Instagram','url')+mkIn(b,'fb','Facebook','url')+mkIn(b,'li','LinkedIn','url')+mkIn(b,'tt','TikTok','url'),
+ logo:mkIn(b,'text','Name')+mkIn(b,'img','Logo image link (optional)','url')+mkAl(b)}[b.t]||'';return`<div class="mkp">${h}</div>`}
+function mkEditorView(){const d=MKE2.d,c=MKE2.kind==='camp'?S.mcamp?.[MKE2.id]:null,t=MKE2.kind==='tpl'?S.mtpl?.[MKE2.id]:null;
+ const sty=(k,l,type='color')=>`<label class="mkf mkfc"><span>${l}</span><input type="${type}" data-mk="_.${k}" value="${esc(d[k]??'')}"></label>`;
+ return`<div class="mked"><header class="mkeh"><button class="btn s" data-act="mkClose">‹ ${c?'Back to campaign':'Templates'}</button><div class="mket"><h1>${esc(c?.name||t?.name||'New template')}</h1><p>${c?'Designing the email for this campaign':'Editing a saved template'}</p></div><div class="row"><div class="sw" role="group" aria-label="Preview size"><button data-act="mkDev" data-id="desk" class="${MKE2.dev==='desk'?'on':''}">Desktop</button><button data-act="mkDev" data-id="mob" class="${MKE2.dev==='mob'?'on':''}">Phone</button></div>${c?'<button class="btn s" data-act="mkSaveTpl">Save as template</button>':''}<button class="btn p" id="mk-save" data-act="mkSaveEd">Save</button></div></header>
+ <div class="mkeg"><aside class="mkside glass"><h3>Add content</h3><div class="mkadd">${MKB.map(([k,l,g])=>`<button class="mkab" data-act="mkAdd" data-id="${k}" draggable="true" data-mknew="${k}"><span>${g}</span>${l}</button>`).join('')}</div>
+ <h3>Email layout <span class="small mute">Drag to reorder · click to edit</span></h3><div id="mk-blist" class="mkblist">${mkBlist()}</div>
+ <details class="mkstyle"><summary>Style</summary><div class="mkp">${sty('bg','Background')}${sty('body','Email body')}${sty('ink','Text')}${sty('brand','Brand colour')}${sty('btn','Buttons')}${sty('btnInk','Button text')}<label class="mkf"><span>Font</span><select data-mk="_.font">${MK_FONTS.map(([v,l])=>`<option value="${esc(v)}" ${d.font===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="mkf"><span>Corner rounding (px)</span><input type="number" min="0" max="24" data-mk="_.radius" value="${+d.radius||0}"></label><label class="mkf"><span>Footer (your address is required by anti-spam laws)</span><textarea rows="3" data-mk="_.footer">${esc(d.footer||'')}</textarea></label></div></details></aside>
+ <section class="mkpv glass"><div class="mkdev ${MKE2.dev}"><iframe id="mk-prev" title="Email preview" sandbox="" srcdoc="${esc(mkPreviewHtml())}"></iframe></div><p class="small mute" style="text-align:center;margin:10px 0 0">Preview with your name filled in. The unsubscribe link and footer are added to every email.</p></section></div></div>`}
+document.addEventListener('input',e=>{const k=e.target.dataset?.mk;if(!k||!MKE2.d)return;const[id,p]=k.split('.');let v=e.target.value;if(e.target.type==='number')v=+v;
+ if(id==='_')MKE2.d[p]=v;else{const b=MKE2.d.blocks.find(x=>x.id===id);if(b)b[p]=v}clearTimeout(MKE2.t);MKE2.t=setTimeout(mkRefresh,160)});
+document.addEventListener('change',e=>{if(e.target.dataset?.mk&&e.target.tagName==='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+/* drag blocks to reorder, or drag a new block in */
+document.addEventListener('dragstart',e=>{const b=e.target.closest?.('[data-mkb],[data-mknew]');if(!b)return;e.dataTransfer.setData('text/pz-mk',b.dataset.mkb?'m:'+b.dataset.mkb:'n:'+b.dataset.mknew);e.dataTransfer.effectAllowed='move';setTimeout(()=>b.classList.add('drag'),0)});
+document.addEventListener('dragend',e=>{e.target.closest?.('[data-mkb],[data-mknew]')?.classList.remove('drag');document.querySelectorAll('.mkb.ovt,.mkb.ovb,.mkblist.ov').forEach(x=>x.classList.remove('ovt','ovb','ov'))});
+document.addEventListener('dragover',e=>{if(![...e.dataTransfer.types].includes('text/pz-mk'))return;const L=e.target.closest?.('.mkblist');if(!L)return;e.preventDefault();document.querySelectorAll('.mkb.ovt,.mkb.ovb').forEach(x=>x.classList.remove('ovt','ovb'));const b=e.target.closest('.mkb');if(b){const r=b.getBoundingClientRect();b.classList.add(e.clientY<r.top+r.height/2?'ovt':'ovb')}else L.classList.add('ov')});
+document.addEventListener('drop',e=>{const L=e.target.closest?.('.mkblist');if(!L||!MKE2.d)return;const v=e.dataTransfer.getData('text/pz-mk');if(!v)return;e.preventDefault();const A=MKE2.d.blocks;
+ const tgt=e.target.closest('.mkb');let at=A.length;if(tgt){const i=A.findIndex(x=>x.id===tgt.dataset.mkb),r=tgt.getBoundingClientRect();at=i+(e.clientY<r.top+r.height/2?0:1)}
+ let blk;if(v.startsWith('m:')){const i=A.findIndex(x=>x.id===v.slice(2));if(i<0)return;blk=A.splice(i,1)[0];if(i<at)at--}else{blk=mkBlock(v.slice(2));MKE2.sel=blk.id}
+ A.splice(at,0,blk);mkRefresh();const BL=$('#mk-blist');if(BL)BL.innerHTML=mkBlist()});
+/* ---- views ---- */
+const mkSubTotals=()=>{const P=mkPeople();return{all:P.length,sub:P.filter(c=>mkSt(c)==='sub').length,unsub:P.filter(c=>mkSt(c)==='unsub').length,none:P.filter(c=>mkSt(c)==='none').length}};
+const mkSentC=()=>mkC().filter(c=>c.status==='sent'||c.status==='partial');
+function mkAvg(){const L=mkSentC().map(mkStats).filter(s=>s.sent);if(!L.length)return{or:null,cr:null,ur:null};const a=k=>Math.round(L.reduce((n,s)=>n+s[k],0)/L.length*10)/10;return{or:a('or'),cr:a('cr'),ur:a('ur')}}
+const MKST={draft:['draft','Draft'],scheduled:['sent','Scheduled'],sending:['pending','Sending'],partial:['pending','Partly sent'],sent:['paid','Sent']};
+const mkNoSend=()=>!window.PZ?.sendMail?`<div class="notice" style="margin-bottom:16px">You can build campaigns here. Sending and tracking work in the hub app at <a href="https://playzense-hub.vercel.app/#mkt" target="_blank" rel="noopener">playzense-hub.vercel.app</a>, which sends from your Gmail.</div>`:'';
+VIEWS.mkt=()=>{const g=guard();if(g)return g;if(MKE2.cid&&S.mcamp?.[MKE2.cid])return mkCampView(MKE2.cid);const T=mkSubTotals(),A=mkAvg(),L=mkC(),[tb,cur]=tabs('mk',[['all',`All (${L.length})`],['draft','Drafts'],['sent','Sent']]);
+ const F=L.filter(c=>cur==='all'||(cur==='draft'?['draft','scheduled'].includes(c.status||'draft'):['sent','partial','sending'].includes(c.status)));
+ return top('Campaigns','Design emails, send them from your Gmail and see who opened and clicked','<button class="btn p" data-act="mkNew">Create campaign</button>')+mkNoSend()+
+ band([{ic:'maud',l:'Subscribed contacts',v:String(T.sub),dn:`${T.none} not subscribed · ${T.unsub} unsubscribed`},{ic:'mcamp',l:'Campaigns sent',v:String(mkSentC().length),dn:`${L.filter(c=>(c.status||'draft')==='draft').length} drafts`},{ic:'mrep',l:'Average open rate',v:A.or==null?'—':A.or+'%',dn:'Across sent campaigns'},{ic:'sparkle',l:'Average click rate',v:A.cr==null?'—':A.cr+'%',dn:A.ur==null?'':`${A.ur}% unsubscribe rate`}])+tb+
+ (F.length?`<section class="pan"><table class="ptab stack mkct"><thead><tr><th>Campaign</th><th>Status</th><th>Audience</th><th class="r">Recipients</th><th class="r">Opens</th><th class="r">Clicks</th><th></th></tr></thead><tbody>${F.map(c=>{const s=mkStats(c),st=MKST[c.status||'draft']||MKST.draft,seg=mkSeg(c.to);return`<tr class="click" data-act="mkOpen" data-id="${c.id}"><td data-l="Campaign"><div class="pn"><span class="mkci">${ico('mcamp')}</span><div><b>${esc(c.name||'Untitled campaign')}</b><br><span class="small mute">${esc(mkShow(c.subject)||'No subject yet')}</span></div></div></td><td data-l="Status">${chip(st[0],st[1])}<br><span class="small mute">${c.sentAt?fd(String(c.sentAt).slice(0,10)):c.sched?'For '+new Date(c.sched).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Edited '+fd(String(c.upd||c.at||'').slice(0,10))}</span></td><td data-l="Audience">${esc(seg?.name||'All subscribed')}</td><td data-l="Recipients" class="r">${s.total||mkRecipients(c).length}</td><td data-l="Opens" class="r">${s.sent?`<b>${s.or}%</b><br><span class="small mute">${s.opens}</span>`:'—'}</td><td data-l="Clicks" class="r">${s.sent?`<b>${s.cr}%</b><br><span class="small mute">${s.clicks}</span>`:'—'}</td><td class="r">${s.sent?`<button class="btn s" data-act="mkReport" data-id="${c.id}">Report</button>`:''}</td></tr>`}).join('')}</tbody></table></section>`:
+ `<div class="empty glass mkempty"><span class="mkbig">${ico('mkt')}</span><h3>Send your first campaign</h3><p class="mute">Pick who it goes to, design the email from a template and send it from your own Gmail. Opens, clicks and unsubscribes come back here.</p><button class="btn p" data-act="mkNew">Create campaign</button></div>`)};
+function mkCampView(id){const c={id,...S.mcamp[id]},R=mkRecipients(c),st=c.status||'draft',sent=['sent','partial','sending'].includes(st),s=mkStats(c),segs=mkSegs(),d=c.design;
+ const ok={to:R.length>0,from:!!(c.from?.name&&mkOkMail(c.from?.reply)),subj:!!c.subject,content:!!d?.blocks?.length};const all=Object.values(ok).every(Boolean);
+ const sec=(k,title,sum,body)=>`<section class="mkck glass${ok[k]?' ok':''}"><span class="mkcki">${ok[k]?'✓':''}</span><div class="mkckb"><h3>${title}</h3><div class="mkcks">${sum}</div>${body}</div></section>`;
+ const lock=sent?'disabled':'';
+ const segOpts=[['all','All subscribed contacts'],...segs.map(s=>[s.id,s.name])];
+ return`<div class="mkcamp">${top(esc(c.name||'Untitled campaign'),`${chip((MKST[st]||MKST.draft)[0],(MKST[st]||MKST.draft)[1])}${c.sentAt?' · Sent '+fd(String(c.sentAt).slice(0,10)):''}`,`<button class="btn s" data-act="mkBack">‹ Campaigns</button>${sent?`<button class="btn p" data-act="mkReport" data-id="${id}">View report</button>`:''}<button class="btn s" data-act="mkMenu" data-id="${id}">More</button>`)}${mkNoSend()}
+ ${sent&&st!=='sent'?`<div class="notice" style="margin-bottom:14px"><b>${s.sent} of ${s.total} sent.</b> ${s.fail?s.fail+' failed. ':''}<button class="btn s p" data-act="mkResume" data-id="${id}">Send to the rest</button></div>`:''}
+ <div class="mkckl">
+ ${sec('to','To',`${R.length} subscribed recipient${R.length===1?'':'s'}${c.to&&c.to!=='all'?' in '+esc(mkSeg(c.to)?.name||'a segment'):''}`,`<div class="row mkr"><select id="mk-to" data-mkc="${id}" ${lock} aria-label="Audience">${segOpts.map(([v,l])=>`<option value="${esc(v)}" ${(c.to||'all')===v?'selected':''}>${esc(l)}</option>`).join('')}</select><a class="btn s" href="#maud">Manage audience</a></div>${R.length?'':'<p class="small late">Nobody here is subscribed yet. Mark contacts as subscribed in Audience.</p>'}`)}
+ ${sec('from','From',`${esc(c.from?.name||'')} · replies go to ${esc(c.from?.reply||'')}`,`<div class="fg mkr">${F('mk-fn','Sender name',c.from?.name||S.settings?.company?.name||'PlayZense Global','text',lock)}${F('mk-fr','Reply-to email',c.from?.reply||window.PZ?.email||'','email',lock)}</div><p class="small mute">Sent from ${esc(window.PZ?.email||'your Gmail account')}. Gmail allows about 500 emails a day on a personal account and 2,000 on Google Workspace.</p>`)}
+ ${sec('subj','Subject',c.subject?esc(c.subject):'What’s the subject line?',`<div class="fg mkr">${F('mk-sj','Subject line',c.subject||'','text','maxlength="150" '+lock)}${F('mk-pre','Preview text (shows after the subject in the inbox)',c.pre||'','text','maxlength="150" '+lock)}</div>${mkSubjTips(c.subject||'')}`)}
+ ${sec('content','Content',d?.blocks?.length?`${d.blocks.length} blocks · ${mkLinks(d).length} links`:'Design the email',`<div class="mkcontent">${d?`<div class="mkthumb"><iframe title="Email preview" sandbox="" srcdoc="${esc(mkHtml(d,mkSample(),{preview:true,pre:c.pre}))}" tabindex="-1"></iframe></div>`:''}<div class="mkcb">${sent?'':`<button class="btn p" data-act="mkDesign" data-id="${id}">${d?'Edit design':'Design email'}</button>`}${d||sent?'':`<div class="mkstart">${[...MK_START.map(([k,l,dd])=>`<button class="mkst" data-act="mkFrom" data-id="${id}|s:${k}"><b>${l}</b><span>${dd}</span></button>`),...mkTpls().map(t=>`<button class="mkst" data-act="mkFrom" data-id="${id}|t:${t.id}"><b>${esc(t.name)}</b><span>Saved template</span></button>`)].join('')}</div>`}</div></div>`)}
+ </div>
+ ${sent?'':`<section class="mksend glass"><div><h3>Ready to send?</h3><p class="mute">${all?`This goes to ${R.length} people, one email each, from your Gmail. Unsubscribed people are always left out.`:'Finish the steps above first.'}</p></div><div class="row"><button class="btn" data-act="mkTest" data-id="${id}" ${d?'':'disabled'}>Send a test to me</button><button class="btn" data-act="mkSched" data-id="${id}" ${all?'':'disabled'}>${c.sched?'Change schedule':'Schedule'}</button><button class="btn lime" data-act="mkSendNow" data-id="${id}" ${all?'':'disabled'}>Send now</button></div></section>`}</div>`}
+function mkSubjTips(s){const T=[];if(s.length>60)T.push('Long subjects get cut off on phones. Try to stay under 60 characters.');if(/[A-Z]{6,}/.test(s))T.push('Words in capitals can look like spam.');if((s.match(/!/g)||[]).length>1)T.push('One exclamation mark is plenty.');if(s&&!/\*\|FNAME\|\*/.test(s)&&s.length<25)T.push('Tip: *|FNAME|* adds each person’s first name.');
+ return T.length?`<ul class="mktips">${T.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='mk-to'&&t.dataset.mkc)merge('fin/main/mcamp/'+t.dataset.mkc,{to:t.value,upd:stamp()}).catch(err=>toast(err.message))});
+document.addEventListener('focusout',e=>{const t=e.target,id=MKE2.cid;if(!id||!S.mcamp?.[id]||!['mk-fn','mk-fr','mk-sj','mk-pre'].includes(t.id))return;
+ const upd=t.id==='mk-fn'||t.id==='mk-fr'?{from:{name:V('mk-fn'),reply:V('mk-fr')}}:t.id==='mk-sj'?{subject:t.value}:{pre:t.value};merge('fin/main/mcamp/'+id,{...upd,upd:stamp()}).catch(err=>toast(err.message))});
+addEventListener('hashchange',()=>{const r=route();if(r!=='mkt')MKE2.cid=null;if(r!=='mrep')MKE2.rep=null;if(!/ed=1/.test(location.hash))MKE2.d=null});
+VIEWS.maud=()=>{const g=guard();if(g)return g;const T=mkSubTotals(),P=mkPeople(),segs=mkSegs(),q=S.q.toLowerCase();S.mkAud=S.mkAud||{seg:'',st:'',tag:''};const A=S.mkAud;
+ let L=P;if(A.seg)L=L.filter(c=>mkInSeg(c,S.mseg?.[A.seg]));if(A.st)L=L.filter(c=>mkSt(c)===A.st);if(A.tag)L=L.filter(c=>(c.tags||[]).includes(A.tag));if(q)L=L.filter(c=>[c.name,c.email,c.company,(c.tags||[]).join(' ')].join(' ').toLowerCase().includes(q));L.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+ const sel=S.mkSel||new Set();S.mkSel=sel;const noMail=contacts().length-P.length;
+ return top('Audience',`${T.all} contacts with an email · ${T.sub} subscribed`,`<input class="search" id="q" placeholder="Search name, email, tag" value="${esc(S.q)}" aria-label="Search audience"><button class="btn" data-act="mkImport">Import</button><button class="btn" data-act="mkExport">Export</button><button class="btn p" data-act="newContact">Add contact</button>`)+
+ `<div class="mkstats">${[['sub','Subscribed',T.sub],['none','Not subscribed',T.none],['unsub','Unsubscribed',T.unsub]].map(([k,l,n])=>`<button class="mkstat${A.st===k?' on':''}" data-act="mkAudSt" data-id="${k}"><span class="mkdot ${k}"></span><b>${n}</b><span>${l}</span></button>`).join('')}</div>
+ <section class="mksegs"><div class="mksegh"><h3>Segments</h3><button class="btn s" data-act="mkSegNew">New segment</button></div><div class="mksegl"><button class="mkseg${!A.seg?' on':''}" data-act="mkAudSeg" data-id="">Everyone<span>${P.length}</span></button>${segs.map(s=>`<span class="mksegw"><button class="mkseg${A.seg===s.id?' on':''}" data-act="mkAudSeg" data-id="${s.id}">${esc(s.name)}<span>${P.filter(c=>mkInSeg(c,s)).length}</span></button><button class="ib xs" data-act="mkSegEdit" data-id="${s.id}" aria-label="Edit ${esc(s.name)}">✎</button></span>`).join('')}</div>${mkTags().length?`<div class="mktagl"><span class="small mute">Tags</span>${mkTags().map(t=>`<button class="mktag${A.tag===t?' on':''}" data-act="mkAudTag" data-id="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</section>
+ ${sel.size?`<div class="mkbulk glass"><b>${sel.size} selected</b><button class="btn s" data-act="mkBulk" data-id="sub">Subscribe</button><button class="btn s" data-act="mkBulk" data-id="unsub">Unsubscribe</button><button class="btn s" data-act="mkBulk" data-id="tag">Add tag</button><button class="btn s" data-act="mkBulk" data-id="untag">Remove tag</button><button class="btn s" data-act="mkBulk" data-id="clear">Clear</button></div>`:''}
+ ${L.length?`<section class="pan"><table class="ptab stack"><thead><tr><th style="width:36px"><input type="checkbox" id="mk-all" aria-label="Select all" ${L.every(c=>sel.has(c.id))?'checked':''}></th><th>Contact</th><th>Company</th><th>Status</th><th>Tags</th><th>Last activity</th></tr></thead><tbody>${L.map(c=>{const ev=Object.values(S.mtrk||{}).filter(e=>e.r===c.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];return`<tr><td><input type="checkbox" data-mksel="${c.id}" ${sel.has(c.id)?'checked':''} aria-label="Select ${esc(c.name)}"></td><td data-l="Contact"><button class="lnk" data-act="openContact" data-id="${c.id}"><b>${esc(c.name||c.email)}</b></button><br><span class="small mute">${esc(c.email)}</span></td><td data-l="Company">${esc(c.company||'—')}</td><td data-l="Status">${chip(...MKS[mkSt(c)])}${c.mkVia==='link'?'<br><span class="small mute">by email link</span>':''}</td><td data-l="Tags">${(c.tags||[]).map(t=>`<span class="mktag sm">${esc(t)}</span>`).join(' ')||'<span class="mute">—</span>'}</td><td data-l="Last activity" class="small">${ev?`${{o:'Opened',c:'Clicked',u:'Unsubscribed'}[ev.t]||''} · ${fd(String(ev.at).slice(0,10))}`:'<span class="mute">—</span>'}</td></tr>`}).join('')}</tbody></table><footer><span>${L.length} contact${L.length===1?'':'s'}</span>${noMail?`<span class="small mute">${noMail} contact${noMail===1?' has':'s have'} no email and aren’t shown.</span>`:''}</footer></section>`:`<div class="empty glass"><p style="margin:0 0 12px">${P.length?'Nobody matches.':'No contacts with an email yet. Import a list or add contacts in CRM.'}</p><button class="btn p" data-act="mkImport">Import contacts</button></div>`}`};
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.mksel){t.checked?S.mkSel.add(t.dataset.mksel):S.mkSel.delete(t.dataset.mksel);render()}else if(t.id==='mk-all'){const ids=[...document.querySelectorAll('[data-mksel]')].map(x=>x.dataset.mksel);ids.forEach(i=>t.checked?S.mkSel.add(i):S.mkSel.delete(i));render()}});
+VIEWS.mtpl=()=>{const g=guard();if(g)return g;if(MKE2.d&&/ed=1/.test(location.hash))return mkEditorView();const T=mkTpls();
+ const card=(title,sub,act,id,d)=>`<article class="mktc glass"><div class="mktp"><iframe title="${esc(title)} preview" sandbox="" srcdoc="${esc(mkHtml(d,mkSample(),{preview:true}))}" tabindex="-1"></iframe></div><div class="mktb"><div><b>${esc(title)}</b><span>${esc(sub)}</span></div><button class="btn s" data-act="${act}" data-id="${id}">${act==='mkTplEdit'?'Edit':'Use'}</button></div></article>`;
+ return top('Email templates','Start campaigns from a design, or save your own','<button class="btn p" data-act="mkTplNew">New template</button>')+
+ (T.length?`<h3 class="hsec">Saved templates</h3><div class="mktg">${T.map(t=>card(t.name,'Edited '+fd(String(t.upd||t.at||'').slice(0,10)),'mkTplEdit',t.id,t.design)).join('')}</div>`:'')+
+ `<h3 class="hsec">Starter designs</h3><div class="mktg">${MK_START.map(([k,l,d])=>card(l,d,'mkTplUse',k,mkDefault(k))).join('')}</div>`};
+VIEWS.mrep=()=>{const g=guard();if(g)return g;if(MKE2.rep&&S.mcamp?.[MKE2.rep])return mkRepView(MKE2.rep);const L=mkSentC(),A=mkAvg();
+ const T=L.map(c=>({c,s:mkStats(c)}));
+ return top('Marketing reports','How your campaigns performed','')+band([{ic:'mcamp',l:'Emails delivered',v:String(T.reduce((n,x)=>n+x.s.sent,0)),dn:`${L.length} campaign${L.length===1?'':'s'}`},{ic:'mrep',l:'Average open rate',v:A.or==null?'—':A.or+'%',dn:'Unique opens ÷ delivered'},{ic:'sparkle',l:'Average click rate',v:A.cr==null?'—':A.cr+'%',dn:'Unique clicks ÷ delivered'},{ic:'maud',l:'Unsubscribes',v:String(T.reduce((n,x)=>n+x.s.unsubs,0)),dn:A.ur==null?'':A.ur+'% on average'}])+
+ (T.length?`<section class="pan glass" style="padding:18px 20px;margin-bottom:18px"><h3 style="margin:0 0 12px">Open and click rates by campaign</h3>${barCh(T.slice(0,8).reverse().map(x=>({l:String(x.c.name||'').slice(0,14),a:x.s.or,b:x.s.cr,t:x.c.name})),{aria:'Open and click rate by campaign',two:true,fmt:v=>v+'%'})}<p class="small mute" style="margin:8px 0 0">Darker bars are open rates, lighter bars click rates.</p></section>
+ <section class="pan"><table class="ptab stack"><thead><tr><th>Campaign</th><th>Sent</th><th class="r">Delivered</th><th class="r">Open rate</th><th class="r">Click rate</th><th class="r">Unsubscribes</th></tr></thead><tbody>${T.map(({c,s})=>`<tr class="click" data-act="mkReport" data-id="${c.id}"><td data-l="Campaign"><b>${esc(c.name)}</b><br><span class="small mute">${esc(mkShow(c.subject))}</span></td><td data-l="Sent">${c.sentAt?fd(String(c.sentAt).slice(0,10)):'—'}</td><td data-l="Delivered" class="r">${s.sent}${s.fail?` <span class="small late">(${s.fail} failed)</span>`:''}</td><td data-l="Open rate" class="r"><b>${s.or}%</b></td><td data-l="Click rate" class="r"><b>${s.cr}%</b></td><td data-l="Unsubscribes" class="r">${s.unsubs}</td></tr>`).join('')}</tbody></table></section>`:`<div class="empty glass">No campaigns sent yet. Reports appear here after your first send.</div>`)+
+ `<p class="small mute" style="margin-top:14px">Opens are counted when the email’s images load, so Apple Mail can count opens that didn’t happen and some mail apps that block images won’t count real ones. Clicks are exact.</p>`};
+function mkRepView(id){const c={id,...S.mcamp[id]},s=mkStats(c),links=mkLinksSent(c),R=Object.entries(c.rcp||{});
+ const hrs={};const t0=Date.parse(c.sentAt||0);for(const e of s.E.filter(e=>e.t==='o')){const h=Math.max(0,Math.floor((Date.parse(e.at)-t0)/36e5));if(h<48)hrs[h]=(hrs[h]||new Set()).add(e.r)}
+ const G=[];for(let h=0;h<48;h+=4){let n=new Set();for(let k=h;k<h+4;k++)for(const r of hrs[k]||[])n.add(r);G.push({l:h+'h',a:n.size,t:`${h}–${h+4} hours after sending`})}
+ return top(esc(c.name),`Sent ${c.sentAt?fd(String(c.sentAt).slice(0,10)):''} to ${s.total} people · “${esc(mkShow(c.subject))}”`,`<button class="btn s" data-act="mkRepBack">‹ All reports</button><button class="btn s" data-act="mkOpen" data-id="${id}">Campaign</button><button class="btn s" data-act="mkDupe" data-id="${id}">Duplicate</button>`)+
+ band([{ic:'mcamp',l:'Delivered',v:String(s.sent),dn:s.fail?`${s.fail} failed`:'of '+s.total},{ic:'mrep',l:'Open rate',v:s.or+'%',dn:`${s.opens} people opened`},{ic:'sparkle',l:'Click rate',v:s.cr+'%',dn:`${s.clicks} people clicked`},{ic:'maud',l:'Unsubscribed',v:String(s.unsubs),dn:s.ur+'%'}])+
+ `<div class="grid g2"><section class="pan glass" style="padding:18px 20px"><h3 style="margin:0 0 12px">Opens in the first 48 hours</h3>${barCh(G,{aria:'Unique opens by hours after sending',empty:'No opens yet'})}</section>
+ <section class="pan"><header style="padding:16px 18px 6px"><h3 style="margin:0">Links clicked</h3></header><table class="ptab"><thead><tr><th>Link</th><th class="r">People</th></tr></thead><tbody>${links.length?links.map((u,i)=>`<tr><td class="small" style="word-break:break-all">${esc(u)}</td><td class="r"><b>${s.links[i]?.size||0}</b></td></tr>`).join(''):'<tr><td colspan="2" class="mute">No links in this email.</td></tr>'}</tbody></table></section></div>
+ <section class="pan" style="margin-top:18px"><header style="padding:16px 18px 6px"><h3 style="margin:0">Recipients</h3></header><table class="ptab stack"><thead><tr><th>Contact</th><th>Delivery</th><th>Opened</th><th>Clicked</th><th>Unsubscribed</th></tr></thead><tbody>${R.sort((a,b)=>(s.cl.has(b[0])-s.cl.has(a[0]))||(s.op.has(b[0])-s.op.has(a[0]))).map(([rid,x])=>`<tr><td data-l="Contact"><b>${esc(x.n||x.e)}</b><br><span class="small mute">${esc(x.e)}</span></td><td data-l="Delivery">${x.st==='sent'?chip('paid','Sent'):x.st==='fail'?chip('overdue','Failed')+`<br><span class="small mute">${esc(x.err||'')}</span>`:chip('draft','Not sent')}</td><td data-l="Opened">${s.op.has(rid)?'✓':''}</td><td data-l="Clicked">${s.cl.has(rid)?'✓':''}</td><td data-l="Unsubscribed">${s.un.has(rid)?'✓':''}</td></tr>`).join('')}</tbody></table></section>`}
+const mkLinksSent=c=>c.links||mkLinks(c.design||{blocks:[]});
+/* ---- sending ---- */
+async function mkSendOne(c,r,links,base,test){const q=`c=${encodeURIComponent(c.id)}&r=${encodeURIComponent(r.id)}`,idx=Object.fromEntries(links.map((u,i)=>[u,i]));
+ const link=u=>base&&u in idx?`${base}api/c?${q}&l=${idx[u]}`:u,unsub=base?`${base}api/u?${q}`:'mailto:'+(c.from?.reply||'')+'?subject=Unsubscribe',pixel=base?`${base}api/o?${q}`:'';
+ const subject=(test?'[Test] ':'')+mkMerge(c.subject,r);
+ return window.PZ.sendMail({to:r.email,subject,text:mkText(c.design,r,{link,unsub}),html:mkHtml(c.design,r,{link,unsub,pixel,pre:c.pre,subject}),replyTo:c.from?.reply,fromName:c.from?.name,headers:base?{'List-Unsubscribe':`<${unsub}>`,'List-Unsubscribe-Post':'List-Unsubscribe=One-Click'}:{}})}
+let MKRUN=null;
+async function mkRun(id){const c={id,...S.mcamp[id]};if(!window.PZ?.sendMail)return toast('Sending works in the hub app.');const base=MK_BASE(),links=mkLinks(c.design);
+ const rcp={...(c.rcp||{})};const R=mkRecipients(c);for(const r of R)if(!rcp[r.id])rcp[r.id]={e:r.email,n:r.name||'',st:'q'};
+ const todo=R.filter(r=>rcp[r.id].st!=='sent');if(!todo.length)return toast('Everyone on the list has already been sent this.');
+ await put('mlink/'+id,{u:links}).catch(()=>{});await merge('fin/main/mcamp/'+id,{status:'sending',sentAt:c.sentAt||stamp(),links,rcp,sched:''});audit('Sent campaign','fin/main/mcamp/'+id,{n:todo.length});
+ MKRUN={id,n:0,ok:0,fail:0,tot:todo.length,stop:false};const box=()=>{const b=$('#mk-prog');if(b)b.innerHTML=`<div class="mkpbar"><i style="width:${Math.round(MKRUN.n/MKRUN.tot*100)}%"></i></div><p><b>${MKRUN.ok}</b> sent${MKRUN.fail?` · <span class="late">${MKRUN.fail} failed</span>`:''} · ${MKRUN.tot-MKRUN.n} to go</p>`};
+ modal('Sending “'+esc(c.name)+'”','<div id="mk-prog"></div><p class="small mute">Keep this tab open until it finishes. If it stops, you can carry on from where it left off.</p>',[{l:'Stop',c:'d',f:()=>{MKRUN.stop=true;throw new Error('Stopping after the current email…')}}]);box();
+ let halt=null;for(const r of todo){if(MKRUN.stop)break;try{await mkSendOne(c,r,links,base,false);rcp[r.id]={...rcp[r.id],st:'sent',at:stamp()};MKRUN.ok++}catch(err){rcp[r.id]={...rcp[r.id],st:'fail',err:String(err.message||'').slice(0,140)};MKRUN.fail++;if(['not_configured','needs_reauth'].includes(err.code)){halt=err;break}}
+  MKRUN.n++;box();if(MKRUN.n%10===0)await merge('fin/main/mcamp/'+id,{rcp}).catch(()=>{});await new Promise(res=>setTimeout(res,350))}
+ const left=R.filter(r=>rcp[r.id].st!=='sent').length;await merge('fin/main/mcamp/'+id,{rcp,status:left?'partial':'sent'});closeM();
+ modal(left?'Campaign partly sent':'Campaign sent',`<p><b>${MKRUN.ok} email${MKRUN.ok===1?'':'s'} sent</b> from ${esc(window.PZ.email||'')}.</p>${MKRUN.fail?`<p class="late">${MKRUN.fail} couldn’t be sent.${halt?' '+esc(halt.message):''}</p>`:''}${left?'<p>Open the campaign and choose “Send to the rest” to carry on.</p>':'<p>Opens and clicks will appear in the report as people read it.</p>'}`,[{l:'View report',c:'p',f:()=>{MKE2.rep=id;MKE2.cid=null;location.hash='#mrep'}}]);MKRUN=null}
+/* scheduled campaigns go out the next time an admin has the hub open after the chosen time */
+setInterval(()=>{if(!S.realAdmin||!window.PZ?.sendMail||MKRUN||M)return;const due=mkC().find(c=>c.status==='scheduled'&&c.sched&&c.sched<=new Date().toISOString());if(due){toast('Sending scheduled campaign “'+(due.name||'')+'”');mkRun(due.id)}},60000);
+/* ---- segment and import dialogs ---- */
+function mkSegForm(id){const s=id?S.mseg[id]:{name:'',match:'all',rules:[{f:'tag',op:'is',v:''}]};const W={rules:JSON.parse(JSON.stringify(s.rules||[]))};
+ const valIn=(r,i)=>{const o=(l,v)=>`<option value="${esc(v)}" ${String(r.v)===String(v)?'selected':''}>${esc(l)}</option>`;
+  if(r.f==='stage')return`<select data-sg="${i}.v">${LCS.map(([v,l])=>o(l,v)).join('')}</select>`;if(r.f==='status')return`<select data-sg="${i}.v">${Object.entries(MKS).map(([v,[,l]])=>o(l,v)).join('')}</select>`;
+  if(r.f==='owner')return`<select data-sg="${i}.v">${people().filter(p=>!isOff(p)).map(p=>o(nm(p),p)).join('')}</select>`;if(r.f==='engaged')return`<select data-sg="${i}.v">${[[30,'Opened or clicked in the last 30 days'],[90,'… last 90 days'],[180,'… last 180 days']].map(([v,l])=>o(l,v)).join('')}</select>`;
+  if(r.f==='tag')return`<input data-sg="${i}.v" list="mk-tags" value="${esc(r.v||'')}" placeholder="Tag"><datalist id="mk-tags">${mkTags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`;
+  if(r.f==='company')return`<input data-sg="${i}.v" list="cln2" value="${esc(r.v||'')}" placeholder="Company"><datalist id="cln2">${clientNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
+  return`<input data-sg="${i}.v" value="${esc(r.v||'')}" placeholder="Contains…">`};
+ const draw=()=>{const b=$('#sg-rules');if(!b)return;b.innerHTML=W.rules.map((r,i)=>`<div class="sgr"><select data-sg="${i}.f">${MKF.map(([v,l])=>`<option value="${v}" ${r.f===v?'selected':''}>${l}</option>`).join('')}</select><select data-sg="${i}.op"><option value="is" ${r.op!=='not'?'selected':''}>is</option><option value="not" ${r.op==='not'?'selected':''}>is not</option></select>${valIn(r,i)}<button type="button" class="ib xs" data-sgdel="${i}" aria-label="Remove condition">✕</button></div>`).join('');const n=$('#sg-n2');if(n)n.textContent=mkPeople().filter(c=>mkInSeg(c,{match:$('#sg-m')?.value||'all',rules:W.rules})).length+' contacts match'};
+ modal(id?'Edit segment':'New segment',`${F('sg-n','Segment name',s.name)}<div class="fg">${SEL('sg-m','Contacts must match',[['all','All of these conditions'],['any','Any of these conditions']],s.match||'all')}</div><div id="sg-rules"></div><div class="row" style="justify-content:space-between;margin-top:8px"><button type="button" class="btn s" id="sg-add">Add condition</button><b id="sg-n2" class="small"></b></div>`,
+ [...(id?[{l:'Delete',c:'d',f:async()=>{await del('fin/main/mseg/'+id);toast('Segment deleted')}}]:[]),{l:id?'Save':'Create segment',c:'p',f:async()=>{if(!V('sg-n'))throw new Error('Name the segment.');const d={name:V('sg-n'),match:V('sg-m'),rules:W.rules.filter(r=>r.f==='engaged'||String(r.v||'').trim()),upd:stamp()};await (id?merge:put)('fin/main/mseg/'+(id||rid()),d);toast(id?'Segment saved':'Segment created')}}]);
+ draw();const box=$('#box');box.addEventListener('input',e=>{const k=e.target.dataset?.sg;if(!k)return;const[i,p]=k.split('.');W.rules[+i][p]=e.target.value;if(p==='f'){W.rules[+i].v=e.target.value==='engaged'?90:e.target.value==='status'?'sub':e.target.value==='stage'?'lead':'';draw()}else{const n=$('#sg-n2');if(n)n.textContent=mkPeople().filter(c=>mkInSeg(c,{match:$('#sg-m')?.value||'all',rules:W.rules})).length+' contacts match'}});
+ box.addEventListener('change',e=>{if(e.target.dataset?.sg||e.target.id==='sg-m')e.target.dispatchEvent(new Event('input',{bubbles:true}));if(e.target.id==='sg-m')draw()});
+ box.addEventListener('click',e=>{if(e.target.id==='sg-add'){W.rules.push({f:'tag',op:'is',v:''});draw()}const d=e.target.closest('[data-sgdel]');if(d){W.rules.splice(+d.dataset.sgdel,1);draw()}})}
+function mkImportDlg(){modal('Import contacts',`<p class="mute" style="margin:0 0 12px">Upload a CSV with an email column. Name, first name, last name, company, phone and tags columns are picked up too. Existing contacts with the same email are updated, not duplicated.</p><label class="btn s" style="display:inline-flex;cursor:pointer">Choose CSV file<input type="file" id="mk-csv" accept=".csv,text/csv" hidden></label> <span id="mk-csvn" class="small mute"></span>${F('mk-itag','Add a tag to everyone imported (optional)','','text','placeholder="e.g. Newsletter 2026"')}${CK('mk-icon','These people agreed to receive marketing emails from us',false)}<p class="small mute">Only tick this if they did. Anyone not ticked comes in as “Not subscribed”, and you can’t email them a campaign.</p>`,
+ [{l:'Import',c:'p',f:async()=>{const rows=MKIMP||[];if(!rows.length)throw new Error('Choose a CSV file first.');const H=rows[0].map(h=>String(h).trim().toLowerCase()),ix=n=>H.findIndex(h=>n.some(x=>h===x||h.includes(x)));
+  const ie=ix(['email','e-mail']),iname=ix(['full name','name']),ifn=ix(['first']),iln=ix(['last','surname']),ico2=ix(['company','organisation','organization']),iph=ix(['phone','mobile']),itg=ix(['tags','tag']);if(ie<0)throw new Error('There’s no email column in that file.');
+  const byMail=Object.fromEntries(contacts().filter(c=>c.email).map(c=>[c.email.toLowerCase(),c]));const tag=V('mk-itag').trim(),con=C('mk-icon');let n=0,u=0,bad=0;
+  for(const r of rows.slice(1)){const e=String(r[ie]||'').trim().toLowerCase();if(!mkOkMail(e)){if(r.some(Boolean))bad++;continue}const name=(iname>=0&&!/first/.test(H[iname])?r[iname]:[r[ifn],r[iln]].filter(Boolean).join(' '))||e.split('@')[0];
+   const tags=[...new Set([...(itg>=0?String(r[itg]||'').split(/[;,|]/).map(x=>x.trim()).filter(Boolean):[]),...(tag?[tag]:[])])];const ex=byMail[e];
+   if(ex){await merge('fin/main/contacts/'+ex.id,{tags:[...new Set([...(ex.tags||[]),...tags])],...(con&&ex.mk!=='unsub'?{mk:'sub',mkAt:stamp(),mkVia:'import'}:{})});u++}
+   else{await put('fin/main/contacts/'+rid(),{name:String(name).trim(),email:e,company:ico2>=0?String(r[ico2]||'').trim():'',phone:iph>=0?String(r[iph]||'').trim():'',stage:'lead',owner:S.me,src:'Import',tags,mk:con?'sub':'',...(con?{mkAt:stamp(),mkVia:'import'}:{}),at:stamp()});n++}}
+  audit('Imported contacts','fin/main/contacts',{n,u});toast(`${n} added, ${u} updated${bad?`, ${bad} rows skipped (no valid email)`:''}`);MKIMP=null}}]);
+ $('#mk-csv').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;MKIMP=wkCsvParse(await f.text());$('#mk-csvn').textContent=`${f.name} · ${Math.max(0,MKIMP.length-1)} rows`})}
+let MKIMP=null;
+function mkTagDlg(add){const ids=[...S.mkSel];modal(add?'Add tag':'Remove tag',`${F('mk-tg','Tag','','text','list="mk-tags2"')}<datalist id="mk-tags2">${mkTags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist><p class="small mute">${ids.length} contact${ids.length===1?'':'s'} selected.</p>`,[{l:add?'Add tag':'Remove tag',c:'p',f:async()=>{const t=V('mk-tg').trim();if(!t)throw new Error('Type a tag.');for(const id of ids){const c=S.contacts[id];if(!c)continue;const T=new Set(c.tags||[]);add?T.add(t):T.delete(t);await merge('fin/main/contacts/'+id,{tags:[...T]})}toast(add?'Tag added':'Tag removed')}}])}
+/* ---- actions ---- */
+const MK_ACT={
+ mkNew:()=>modal('Create campaign',`${F('mkn-n','Campaign name (only you see this)','')}`,[{l:'Create',c:'p',f:async()=>{const id=rid(),n=V('mkn-n')||'Untitled campaign';await put('fin/main/mcamp/'+id,{name:n,status:'draft',to:'all',from:{name:S.settings?.company?.name||'PlayZense Global',reply:window.PZ?.email||S.staff[S.me]?.email||''},subject:'',pre:'',design:null,at:stamp(),upd:stamp(),by:S.me});MKE2.cid=id;location.hash='#mkt';setTimeout(render,200)}}]),
+ mkOpen:el=>{MKE2.cid=el.dataset.id;MKE2.rep=null;if(location.hash!=='#mkt')location.hash='#mkt';else render()},
+ mkBack:()=>{MKE2.cid=null;render()},
+ mkReport:(el,e)=>{e?.stopPropagation?.();MKE2.rep=el.dataset.id;MKE2.cid=null;if(location.hash!=='#mrep')location.hash='#mrep';else render()},
+ mkRepBack:()=>{MKE2.rep=null;render()},
+ mkFrom:async el=>{const[id,src]=el.dataset.id.split('|');const d=src.startsWith('s:')?mkDefault(src.slice(2)):JSON.parse(JSON.stringify(S.mtpl[src.slice(2)].design));await merge('fin/main/mcamp/'+id,{design:d,upd:stamp()});mkOpenEditor('camp',id,d)},
+ mkDesign:el=>{const c=S.mcamp[el.dataset.id];mkOpenEditor('camp',el.dataset.id,c.design||mkDefault('blank'))},
+ mkSel:el=>{MKE2.sel=MKE2.sel===el.dataset.id?null:el.dataset.id;$('#mk-blist').innerHTML=mkBlist();const f=document.querySelector('.mkb.on+.mkp textarea,.mkb.on+.mkp input');f?.focus()},
+ mkAdd:el=>{const b=mkBlock(el.dataset.id);const A=MKE2.d.blocks,i=MKE2.sel?A.findIndex(x=>x.id===MKE2.sel)+1:A.length;A.splice(i||A.length,0,b);MKE2.sel=b.id;mkRefresh();$('#mk-blist').innerHTML=mkBlist()},
+ mkMove:el=>{const[id,dir]=el.dataset.id.split('|'),A=MKE2.d.blocks,i=A.findIndex(x=>x.id===id),j=i+(+dir);if(j<0||j>=A.length)return;[A[i],A[j]]=[A[j],A[i]];mkRefresh();$('#mk-blist').innerHTML=mkBlist()},
+ mkDup:el=>{const A=MKE2.d.blocks,i=A.findIndex(x=>x.id===el.dataset.id);const b={...JSON.parse(JSON.stringify(A[i])),id:mkId()};A.splice(i+1,0,b);MKE2.sel=b.id;mkRefresh();$('#mk-blist').innerHTML=mkBlist()},
+ mkDel:el=>{MKE2.d.blocks=MKE2.d.blocks.filter(x=>x.id!==el.dataset.id);if(MKE2.sel===el.dataset.id)MKE2.sel=null;mkRefresh();$('#mk-blist').innerHTML=mkBlist()},
+ mkSet:el=>{const[id,k,v]=el.dataset.id.split('|');const b=MKE2.d.blocks.find(x=>x.id===id);if(b){b[k]=v;mkRefresh();$('#mk-blist').innerHTML=mkBlist()}},
+ mkDev:el=>{MKE2.dev=el.dataset.id;document.querySelector('.mkdev')?.classList.toggle('mob',MKE2.dev==='mob');document.querySelectorAll('[data-act=mkDev]').forEach(b=>b.classList.toggle('on',b.dataset.id===MKE2.dev))},
+ mkSaveEd:async()=>{const d=MKE2.d;if(MKE2.kind==='camp')await merge('fin/main/mcamp/'+MKE2.id,{design:d,upd:stamp()});else await (S.mtpl?.[MKE2.id]?merge:put)('fin/main/mtpl/'+MKE2.id,{name:S.mtpl?.[MKE2.id]?.name||'New template',design:d,upd:stamp(),at:S.mtpl?.[MKE2.id]?.at||stamp()});MKE2.dirty=false;$('#mk-save')?.classList.remove('dirty');toast('Saved')},
+ mkSaveTpl:()=>modal('Save as template',F('mkt-n','Template name',S.mcamp?.[MKE2.id]?.name||''),[{l:'Save template',c:'p',f:async()=>{await put('fin/main/mtpl/'+rid(),{name:V('mkt-n')||'Template',design:MKE2.d,at:stamp(),upd:stamp()});toast('Template saved')}}]),
+ mkClose:async()=>{if(MKE2.dirty&&await new Promise(r=>modal('Save your changes?','<p>You have changes that aren’t saved yet.</p>',[{l:'Discard',f:()=>r(false)},{l:'Save',c:'p',f:()=>r(true)}])))await MK_ACT.mkSaveEd();const k=MKE2.kind,id=MKE2.id;MKE2.d=null;if(k==='camp'){MKE2.cid=id;location.hash='#mkt'}else location.hash='#mtpl';render()},
+ mkTplNew:()=>mkOpenEditor('tpl',rid(),mkDefault('news')),
+ mkTplEdit:el=>mkOpenEditor('tpl',el.dataset.id,S.mtpl[el.dataset.id].design),
+ mkTplUse:el=>modal('Start a campaign',F('mkn-n','Campaign name',''),[{l:'Create',c:'p',f:async()=>{const id=rid();await put('fin/main/mcamp/'+id,{name:V('mkn-n')||'Untitled campaign',status:'draft',to:'all',from:{name:S.settings?.company?.name||'PlayZense Global',reply:window.PZ?.email||''},subject:'',pre:'',design:mkDefault(el.dataset.id),at:stamp(),upd:stamp(),by:S.me});MKE2.cid=id;location.hash='#mkt'}}]),
+ mkTest:async el=>{const c={id:el.dataset.id,...S.mcamp[el.dataset.id]};if(!window.PZ?.sendMail)return toast('Sending works in the hub app.');const me={id:'test',email:window.PZ.email,name:nm(S.me)||'',company:S.settings?.company?.name||''};
+  try{await mkSendOne(c,me,mkLinks(c.design),MK_BASE(),true);toast('Test sent to '+window.PZ.email)}catch(err){toast(err.message)}},
+ mkSendNow:el=>{const c={id:el.dataset.id,...S.mcamp[el.dataset.id]},n=mkRecipients(c).length;modal('Send this campaign now?',`<p>“${esc(mkShow(c.subject))}” goes to <b>${n} ${n===1?'person':'people'}</b> from ${esc(window.PZ?.email||'your Gmail')}. This can’t be undone.</p>`,[{l:'Send to '+n,c:'p',f:()=>{setTimeout(()=>mkRun(c.id),50)}}])},
+ mkResume:el=>mkRun(el.dataset.id),
+ mkSched:el=>{const c=S.mcamp[el.dataset.id],d=new Date(Date.now()+864e5);d.setHours(9,0,0,0);const v=c.sched?new Date(c.sched):d,loc=new Date(v.getTime()-v.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  modal('Schedule campaign',`${F('mk-sd','Send at','' ,'datetime-local',`value="${loc}"`)}<p class="small mute">The hub sends it the first time an admin has the hub open after this time. If nobody has it open, it waits until someone does.</p>`,[...(c.sched?[{l:'Unschedule',c:'d',f:async()=>{await merge('fin/main/mcamp/'+el.dataset.id,{status:'draft',sched:''});toast('Unscheduled')}}]:[]),{l:'Schedule',c:'p',f:async()=>{const t=V('mk-sd');if(!t)throw new Error('Pick a time.');const iso=new Date(t).toISOString();if(iso<new Date().toISOString())throw new Error('Pick a time in the future.');await merge('fin/main/mcamp/'+el.dataset.id,{status:'scheduled',sched:iso});toast('Scheduled')}}])},
+ mkMenu:el=>{const id=el.dataset.id,c=S.mcamp[id];modal(esc(c.name),'',[{l:'Rename',f:()=>setTimeout(()=>modal('Rename campaign',F('mkr-n','Name',c.name),[{l:'Save',c:'p',f:async()=>{await merge('fin/main/mcamp/'+id,{name:V('mkr-n')})}}]),30)},{l:'Duplicate',f:()=>MK_ACT.mkDupe(el)},{l:'Delete',c:'d',f:()=>setTimeout(()=>modal('Delete campaign?',`<p>“${esc(c.name)}” and its report will be deleted.</p>`,[{l:'Delete',c:'d',f:async()=>{await del('fin/main/mcamp/'+id);MKE2.cid=null;toast('Campaign deleted')}}]),30)}])},
+ mkDupe:async el=>{const c=S.mcamp[el.dataset.id],id=rid();await put('fin/main/mcamp/'+id,{name:(c.name||'Campaign')+' (copy)',status:'draft',to:c.to||'all',from:c.from||{},subject:c.subject||'',pre:c.pre||'',design:c.design||null,at:stamp(),upd:stamp(),by:S.me});MKE2.cid=id;MKE2.rep=null;location.hash='#mkt';toast('Duplicated')},
+ mkImport:()=>mkImportDlg(),
+ mkExport:()=>save('audience-'+today()+'.csv',csv([['Name','Email','Company','Phone','Lifecycle stage','Status','Tags'],...mkPeople().map(c=>[c.name,c.email,c.company,c.phone,c.stage,MKS[mkSt(c)][1],(c.tags||[]).join('; ')])])),
+ mkAudSt:el=>{S.mkAud.st=S.mkAud.st===el.dataset.id?'':el.dataset.id;render()},
+ mkAudSeg:el=>{S.mkAud.seg=el.dataset.id;render()},
+ mkAudTag:el=>{S.mkAud.tag=S.mkAud.tag===el.dataset.id?'':el.dataset.id;render()},
+ mkSegNew:()=>mkSegForm(null),mkSegEdit:el=>mkSegForm(el.dataset.id),
+ mkBulk:async el=>{const k=el.dataset.id,ids=[...S.mkSel];if(k==='clear'){S.mkSel.clear();return render()}if(k==='tag'||k==='untag')return mkTagDlg(k==='tag');
+  if(k==='sub'){const un=ids.filter(i=>S.contacts[i]?.mk==='unsub').length;modal('Subscribe '+ids.length+' contact'+(ids.length===1?'':'s')+'?',`<p>Only subscribe people who agreed to hear from you.</p>${un?`<p class="late">${un} of them unsubscribed before. They’ll stay unsubscribed unless they asked you to add them back.</p>`:''}${un?CK('mk-reun','They asked to be added back',false):''}`,[{l:'Subscribe',c:'p',f:async()=>{const re=un&&C('mk-reun');for(const i of ids){const c=S.contacts[i];if(!c||(c.mk==='unsub'&&!re))continue;await merge('fin/main/contacts/'+i,{mk:'sub',mkAt:stamp(),mkVia:'admin'})}S.mkSel.clear();toast('Subscribed')}}]);return}
+  for(const i of ids)await merge('fin/main/contacts/'+i,{mk:'unsub',mkAt:stamp(),mkVia:'admin'});S.mkSel.clear();toast('Unsubscribed')}
+};
+
+Object.assign(ACT,CN_ACT,INV_ACT,WK_ACT);Object.assign(ACT,MK_ACT);Object.assign(ACT,CN_ACT2);
 function sub(ref,isCol,onData){return ref.onSnapshot(s=>{if(isCol){onData(Object.fromEntries(s.docs.map(d=>[d.id,d.data()])),s)}else onData(s.exists?s.data():null,s);if(!s.metadata.fromCache){S.ok=true;clearTimeout(boot.t)}sched()},err=>{S.ok=true;clearTimeout(boot.t);if(err?.code!=='invalid_argument')toast('Live updates stopped. Reload the page to reconnect.');sched()})}
 async function boot(){
  for(let i=0;i<100&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,100));
@@ -3410,7 +3826,7 @@ async function boot(){
  if(CHAT_OK())setTimeout(cnStart,300);
  sub(db.doc('org/settings'),0,(d,s)=>{S.settings=d;if(!s.metadata.fromCache||d)S.setLoaded=true});
  sub(db.collection('staff'),1,d=>{S.staff=d;if(CHAT_OK()&&CN.started)cnSubs()});sub(db.collection('emp'),1,d=>S.emp=d);sub(db.collection('leave'),1,d=>S.leave=d);sub(db.collection('dec'),1,d=>S.dec=d);sub(db.collection('onb'),1,d=>S.onb=d);sub(db.collection('proj'),1,d=>S.proj=d);sub(db.doc('org/appr'),0,d=>S.appr=d);sub(db.doc('org/wm'),0,d=>S.wm=d);sub(db.doc('org/emoji'),0,d=>{S.chatEmoji=d;if(route()==='chat')cnPatch()});sub(db.doc('org/policies'),0,d=>S.pols=d);
- if(S.realAdmin){sub(db.collection('hrp'),1,d=>S.hrp=d);sub(db.collection('fin/main/invoices'),1,d=>S.inv=d);sub(db.collection('fin/main/bills'),1,d=>S.bills=d);sub(db.collection('fin/main/payruns'),1,d=>S.runs=d);sub(db.collection('fin/main/comp'),1,d=>S.comp=d);sub(db.collection('claims'),1,(d,sn)=>{S.claims=d;if(!sn.metadata.fromCache)setTimeout(syncRefs,1500)});sub(db.collection('claimst'),1,d=>S.cst=d);sub(db.doc('slips/'+S.me),0,d=>S.slips=d);sub(db.collection('letters'),1,d=>S.letters=d);setTimeout(autoBackup,15000);setTimeout(portalAuto,9000);sub(db.collection('fin/main/clients'),1,d=>S.clients=d);sub(db.collection('fin/main/contacts'),1,d=>S.contacts=d);sub(db.collection('rec/main/assets'),1,d=>S.assets=d);sub(db.collection('audit'),1,d=>S.audit=d);sub(db.doc('fin/compl'),0,d=>S.compl=d);sub(db.collection('fin/main/acts'),1,d=>S.acts=d);sub(db.collection('fin/main/deals'),1,d=>S.deals=d);sub(db.collection('fin/main/quotes'),1,d=>S.quotes=d);sub(db.collection('fin/main/rets'),1,d=>S.rets=d);sub(db.collection('fin/main/projfin'),1,d=>S.projfin=d);sub(db.doc('fin/prices'),0,d=>S.prices=d);sub(db.collection('rec/main/reviews'),1,d=>S.reviews=d);sub(db.collection('rec/main/jobs'),1,(d,sn)=>{S.jobs=d;if(!sn.metadata.fromCache){S.jobsLoaded=true;setTimeout(syncPubJobs,1500)}});sub(db.collection('rec/main/apps'),1,(d,sn)=>{S.apps=d;if(!sn.metadata.fromCache){S.appsLoaded=true;setTimeout(syncRefs,1200)}});sub(db.doc('org/jobs'),0,(d,sn)=>{S.pubJobs=d?.list||{};S.pubLoaded=!sn.metadata.fromCache;setTimeout(syncPubJobs,1500)});setTimeout(recAuto,12000)}
+ if(S.realAdmin){sub(db.collection('hrp'),1,d=>S.hrp=d);sub(db.collection('fin/main/invoices'),1,d=>S.inv=d);sub(db.collection('fin/main/bills'),1,d=>S.bills=d);sub(db.collection('fin/main/payruns'),1,d=>S.runs=d);sub(db.collection('fin/main/comp'),1,d=>S.comp=d);sub(db.collection('claims'),1,(d,sn)=>{S.claims=d;if(!sn.metadata.fromCache)setTimeout(syncRefs,1500)});sub(db.collection('claimst'),1,d=>S.cst=d);sub(db.doc('slips/'+S.me),0,d=>S.slips=d);sub(db.collection('letters'),1,d=>S.letters=d);setTimeout(autoBackup,15000);setTimeout(portalAuto,9000);sub(db.collection('fin/main/clients'),1,d=>S.clients=d);sub(db.collection('fin/main/contacts'),1,d=>S.contacts=d);sub(db.collection('rec/main/assets'),1,d=>S.assets=d);sub(db.collection('audit'),1,d=>S.audit=d);sub(db.doc('fin/compl'),0,d=>S.compl=d);sub(db.collection('fin/main/acts'),1,d=>S.acts=d);sub(db.collection('fin/main/deals'),1,d=>S.deals=d);sub(db.collection('fin/main/mcamp'),1,d=>S.mcamp=d);sub(db.collection('fin/main/mtpl'),1,d=>S.mtpl=d);sub(db.collection('fin/main/mseg'),1,d=>S.mseg=d);sub(db.collection('mtrk'),1,d=>{S.mtrk=d;setTimeout(mkSyncUnsubs,800)});sub(db.collection('fin/main/quotes'),1,d=>S.quotes=d);sub(db.collection('fin/main/rets'),1,d=>S.rets=d);sub(db.collection('fin/main/projfin'),1,d=>S.projfin=d);sub(db.doc('fin/prices'),0,d=>S.prices=d);sub(db.collection('rec/main/reviews'),1,d=>S.reviews=d);sub(db.collection('rec/main/jobs'),1,(d,sn)=>{S.jobs=d;if(!sn.metadata.fromCache){S.jobsLoaded=true;setTimeout(syncPubJobs,1500)}});sub(db.collection('rec/main/apps'),1,(d,sn)=>{S.apps=d;if(!sn.metadata.fromCache){S.appsLoaded=true;setTimeout(syncRefs,1200)}});sub(db.doc('org/jobs'),0,(d,sn)=>{S.pubJobs=d?.list||{};S.pubLoaded=!sn.metadata.fromCache;setTimeout(syncPubJobs,1500)});setTimeout(recAuto,12000)}
  else{sub(db.doc('hrp/'+S.me),0,d=>S.hrp=d?{[S.me]:d}:{});sub(db.doc('claims/'+S.me),0,d=>S.claims=d?{[S.me]:d}:{});sub(db.doc('claimst/'+S.me),0,d=>S.cst=d?{[S.me]:d}:{});sub(db.doc('letters/'+S.me),0,d=>S.letters=d?{[S.me]:d}:{});sub(db.doc('org/jobs'),0,d=>S.jobs=d?.list||{});sub(db.doc('slips/'+S.me),0,d=>S.slips=d)}
  render()}
 render();boot();
