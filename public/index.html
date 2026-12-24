@@ -667,6 +667,30 @@ header.bar::before{inset:0 calc(50% - 50vw)}
 .wadd{flex-wrap:wrap}.wqk{display:inline-flex;gap:4px;flex-wrap:wrap}.wqb{position:relative;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;color:var(--mute);border:1px solid var(--glb);background:var(--gl2);border-radius:999px;padding:4px 10px;cursor:pointer;overflow:hidden}.wqb svg{width:14px;height:14px}.wqb.on{color:#3a3ab0;border-color:#b7b7f5;background:light-dark(#ececff,#25264a)}
 .wqdi{display:inline-flex;align-items:center;gap:5px}.wqd{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .wadd .wqs{display:none}.wadd:focus-within .wqs,.wadd:has(input[name=t]:not(:placeholder-shown)) .wqs{display:inline-flex}
+
+/* ---- unified shell: six workspaces ---- */
+.pills a svg{width:17px;height:17px;flex:none;opacity:.8}.pills a.on svg{opacity:1}
+.pills i.n{font-style:normal}.pills .ps{display:none}
+.subnav{overflow:visible!important;flex-wrap:wrap;row-gap:2px}
+.sng{position:static}.sng>summary{list-style:none;display:flex;align-items:center;gap:6px;padding:8px 12px 8px 15px;border-radius:999px;font-size:14px;white-space:nowrap;cursor:pointer;user-select:none}
+.sng>summary::-webkit-details-marker{display:none}.sng>summary:hover{background:var(--gli)}
+.sng>summary svg{width:15px;height:15px;opacity:.6;transition:transform .15s var(--ease)}.sng[open]>summary svg{transform:rotate(180deg)}
+.sng.on>summary{background:var(--ink2);color:var(--onink)}.sng.on>summary svg{opacity:.85}
+.sngc{font-weight:600}.sngc::before{content:'·';margin:0 6px 0 0;opacity:.6}
+.sngm{position:fixed;z-index:60;min-width:230px;padding:6px;border-radius:18px;background:var(--gl2);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--glb);box-shadow:0 24px 50px -18px rgba(11,18,32,.4),var(--gls)}
+.sngm a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;font-size:14.5px;color:inherit;text-decoration:none;white-space:nowrap}
+.sngm a:hover{background:var(--gli)}.sngm a.on{background:var(--ink2);color:var(--onink)}.sngm a svg{width:17px;height:17px;color:var(--mute);flex:none}.sngm a.on svg{color:inherit}.sngm a .n{margin-left:auto}
+@media(max-width:1180px) and (min-width:761px){.pills a{padding:9px 13px}}
+@media(max-width:1020px) and (min-width:901px){.pills a .pl{display:none}.pills a.on .pl{display:inline}}
+@media(max-width:760px){
+ .pills{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));top:auto;margin:0!important;width:auto!important;order:0;z-index:50;justify-content:space-between;border-radius:24px;padding:5px;overflow:visible;background:light-dark(rgba(255,255,255,.88),rgba(16,22,34,.9))}
+ .pills a{flex:1 1 0;flex-direction:column;gap:3px;padding:7px 2px 6px;border-radius:18px;font-size:11px;font-weight:600;min-width:0;position:relative}
+ .pills a svg{width:21px;height:21px}.pills a .pl{display:none!important}.pills a .ps{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .pills a i.n{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;font-size:10px}
+ .colm{padding-bottom:104px}.tb{flex-wrap:nowrap}
+ .subnav{flex-wrap:nowrap;overflow-x:auto!important;width:100%;border-radius:20px}
+ .cn{height:calc(100dvh - 196px)}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -800,43 +824,56 @@ const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const av=id=>{const n=nm(id).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%3;return`<span class="av a${h}" aria-hidden="true">${esc(n)}</span>`};
 /* ---------- routing ---------- */
 const FAMS=()=>{const ap=myApprovals().length,cp=claimsAll().filter(c=>c.s==='pending').length,bp=billsToApprove().length,na=Object.values(S.apps||{}).filter(a=>a.stage==='new').length,rd=retDue().length,sp=signPending().length,lt=allTasks().filter(tLate).length,t=today(),ot=acts().filter(a=>a.type==='task'&&!a.done&&a.due&&a.due<=t).length,pr=prAll().filter(x=>x.s==='pending').length,cd=complDue().filter(x=>x.state==='overdue'||x.state==='soon').length,qe=quotes().filter(q=>q.qs==='expired').length;
- const T={run:{n:'Operations',sn:'Operations',ic:'run',ov:'run',d:'Projects, capacity, retainer delivery and sign-offs',tree:[['run','Overview'],['work','Tasks',lt],['projects','Projects'],['capacity','Capacity'],['deliver','Retainer deliverables'],['signoffs','Sign-offs',sp]]},
- money:{n:'Finance',sn:'Finance',ic:'finance',ov:'finance',d:'Billing, payables, payroll, compliance and reports',tree:[['finance','Overview'],['invoices','Sales invoices'],['receivables','Receivables'],['payables','Supplier bills',bp],['purchase','Purchase requests',pr],['portal','Supplier portal'],['claims','Reimbursements',cp],['payroll','Payroll'],['compliance','Compliance',cd],['reports','Reports']]},
- people:{n:'People & Admin',sn:'People',ic:'hr',ov:'hr',d:'Employees, leave, attendance, performance, hiring and assets',tree:[['hr','Overview'],['people','Employees'],['leave','Leave',ap],['attendance','Attendance'],['calendar','Team calendar'],['appraisals','Performance'],['recruit','Recruitment',na],['onboarding','Onboarding'],['assets','Assets'],['letters','Letters & documents']]},
- sell:{n:'CRM & Marketing',sn:'CRM',ic:'sell',ov:'sell',d:'Contacts, companies, deals, quotations and retainers',tree:[['sell','Overview'],['contacts','Contacts'],['clients','Companies'],['deals','Deals'],['activities','Activities & tasks',ot],['quotes','Quotations',qe],['retainers','Retainers',rd]]},
+ const ac=apprCount();
+ const T={home:{n:'Home',sn:'Home',ic:'dashboard',ov:'dashboard',d:'Your day across the hub',tree:[['dashboard','Overview'],['inbox','Inbox'],['approvals','Approvals',ac],['mywork','My work']]},
+ run:{n:'Operations',sn:'Operations',ms:'Ops',ic:'run',ov:'run',d:'Tasks, projects, capacity, retainer delivery and sign-offs',tree:[['run','Overview'],['work','Tasks',lt],['projects','Projects'],{g:'Planning',i:[['capacity','Capacity'],['deliver','Retainer deliverables'],['signoffs','Sign-offs',sp]]}]},
+ chat:{n:'Chat',sn:'Chat',ic:'chat',ov:'chat',d:'Channels and direct messages',tree:[['chat','Chat']]},
+ sell:{n:'CRM & Marketing',sn:'CRM',ic:'sell',ov:'sell',d:'Contacts, companies, deals, quotations and retainers',tree:[['sell','Overview'],{g:'Contacts',i:[['contacts','People'],['clients','Companies']]},{g:'Sales',i:[['deals','Deals'],['quotes','Quotations',qe],['retainers','Retainers',rd]]},['activities','Activities',ot]]},
+ money:{n:'Finance',sn:'Finance',ic:'finance',ov:'finance',d:'Billing, payables, payroll, compliance and reports',tree:[['finance','Overview'],{g:'Sales',i:[['invoices','Invoices'],['receivables','Receivables']]},{g:'Purchases',i:[['payables','Bills',bp],['purchase','Purchase requests',pr],['claims','Reimbursements',cp],['portal','Supplier portal']]},['payroll','Payroll'],{g:'Accountant',i:[['compliance','Tax & compliance',cd],['reports','Reports']]}]},
+ people:{n:'People',sn:'People',ic:'hr',ov:'hr',d:'Employees, time off, attendance, performance and hiring',tree:[['hr','Overview'],{g:'Core HR',i:[['people','Employees'],['onboarding','Onboarding'],['letters','Letters & documents'],['assets','Assets']]},{g:'Time',i:[['leave','Leave',ap],['attendance','Attendance'],['calendar','Team calendar']]},{g:'Talent',i:[['appraisals','Performance'],['recruit','Hiring',na]]}]},
  admin:{n:'Admin',sn:'Admin',ic:'settings',ov:'invite',d:'Access, security, data and settings',tree:[['invite','Invite & access'],['security','Security'],['audit','Audit log'],['backup','Data & backups'],['settings','Settings']],hidden:true}};
  for(const f of Object.values(T))f.apps=f.tree.flatMap(x=>x.g?x.i:[x]);return T};
-const SFAMS=()=>{const mt=allTasks().filter(t=>(t.as||[t.assignee]).includes(S.me)&&t.s!=='done').length,sg=signPending().filter(x=>x.emp===S.me).length;
- const T={work:{n:'My work',sn:'My work',ic:'mytasks',ov:'mytasks',tree:[['work','Tasks',mt],['mytasks','My tasks'],['projects','Projects'],['myatt','Attendance'],['goals','Reviews & goals']]},
- time:{n:'Time off',sn:'Time off',ic:'leave',ov:'leave',tree:[['leave','My leave'],['calendar','Team calendar']]},
- pay:{n:'Expenses & pay',sn:'Expenses',ic:'claims',ov:'expenses',tree:[['expenses','My expenses'],['purchase','Purchase requests'],['payslips','My payslips']]},
- docs:{n:'Documents',sn:'Documents',ic:'letters',ov:'documents',tree:[['documents','My documents',sg],['myassets','My equipment'],['onboarding','Onboarding']]},
- team:{n:'Team',sn:'Team',ic:'people',ov:'people',tree:[['people','People'],['careers','Open roles']]}};
- for(const f of Object.values(T))f.apps=f.tree;return T};
+const SFAMS=()=>{const mt=allTasks().filter(t=>(t.as||[t.assignee]).includes(S.me)&&t.s!=='done').length,sg=signPending().filter(x=>x.emp===S.me).length,ac=apprCount();
+ const T={home:{n:'Home',sn:'Home',ic:'dashboard',ov:'dashboard',tree:[['dashboard','Overview'],['inbox','Inbox'],...(ac?[['approvals','Approvals',ac]]:[])]},
+ work:{n:'Work',sn:'Work',ic:'mytasks',ov:'work',tree:[['work','Tasks',mt],['mytasks','My tasks'],['projects','Projects']]},
+ chat:{n:'Chat',sn:'Chat',ic:'chat',ov:'chat',tree:[['chat','Chat']]},
+ time:{n:'Time',sn:'Time',ic:'leave',ov:'leave',tree:[['leave','Leave'],['myatt','Attendance'],['calendar','Team calendar']]},
+ pay:{n:'Pay',sn:'Pay',ic:'claims',ov:'expenses',tree:[['expenses','Expenses'],['purchase','Purchase requests'],['payslips','Payslips']]},
+ me:{n:'Me',sn:'Me',ic:'profile',ov:'profile',tree:[['profile','Profile'],['goals','Goals & reviews'],{g:'Files',i:[['documents','Documents',sg],['myassets','Equipment'],['onboarding','Onboarding']]},{g:'Company',i:[['people','Directory'],['careers','Open roles']]}]}};
+ for(const f of Object.values(T))f.apps=f.tree.flatMap(x=>x.g?x.i:[x]);return T};
 const FAM=()=>S.admin?FAMS():SFAMS();
 const famOf=r=>{const F=FAM();for(const k in F)if(F[k].apps.some(x=>x[0]===r))return k;return null};
 const FINS=()=>FAMS().money.apps,HRS=()=>FAMS().people.apps;
 const inSec=(r,L)=>L.some(x=>x[0]===r);
 const famBadge=k=>sum(FAM()[k].apps,x=>num(x[2]));
 const apprCount=()=>apprItems().length;
-const NAV=()=>{const F=FAM(),fam=Object.entries(F).filter(([,f])=>!f.hidden).map(([k,f])=>[f.ov,f.sn,famBadge(k)]);
- const ac=apprCount();
- return S.admin?[['dashboard','Home'],['mywork','My work'],['approvals','Approvals',ac],...fam]:[['dashboard','Home'],...fam,...(ac?[['approvals','Approvals',ac]]:[])]};
+const NAV=()=>Object.entries(FAM()).filter(([,f])=>!f.hidden).map(([k,f])=>[f.ov,f.sn,k==='chat'?(typeof cnUnreadAll==='function'?cnUnreadAll():0):k==='home'?famBadge(k):0,f.ic,k,f.ms||f.sn]);
 const ROUTES=()=>{const F=FAM();return[['dashboard','Home'],['inbox','Inbox'],['approvals','Approvals'],['mywork','My work'],['mytasks','My tasks'],['profile','My profile'],['careers','Open roles'],['chat','Connect'],...Object.values(F).flatMap(f=>f.apps)]};
 const route=()=>{const h=location.hash.slice(1).split('?')[0]||'dashboard';return ROUTES().some(x=>x[0]===h)?h:'dashboard'};
-const navOn=(id,r)=>{if(id===r)return true;if(id==='mywork'&&r==='mytasks')return true;const f=famOf(r);return!!f&&FAM()[f].ov===id};
-function subnav(r){const f=famOf(r);if(!f)return'';const F=FAM()[f];if(F.apps.length<2)return'';return`<nav class="subnav" aria-label="${esc(F.n)} sections"><span class="snt">${esc(F.n)}</span>${F.apps.map(([id,l,n])=>`<a href="#${id}" class="${id===r?'on':''}" ${id===r?'aria-current="page"':''}>${l}${n?`<span class="n">${n}</span>`:''}</a>`).join('')}</nav>`}
+const navOn=(id,r)=>{if(id===r)return true;if(id==='mywork'&&r==='mytasks'&&S.admin)return false;const f=famOf(r);return!!f&&FAM()[f].ov===id};
+function subnav(r){const f=famOf(r);if(!f)return'';const F=FAM()[f];if(F.apps.length<2)return'';
+ const tab=([id,l,n])=>`<a href="#${id}" class="${id===r?'on':''}" ${id===r?'aria-current="page"':''}>${esc(l)}${n?`<span class="n">${n}</span>`:''}</a>`;
+ const grp=x=>{const cur=x.i.find(y=>y[0]===r),n=sum(x.i,y=>num(y[2]));return`<details class="sng${cur?' on':''}"><summary${cur?' aria-current="page"':''}>${esc(x.g)}${cur?`<span class="sngc">${esc(cur[1])}</span>`:''}${n&&!cur?`<span class="n">${n}</span>`:''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="sngm" role="menu">${x.i.map(([id,l,n])=>`<a role="menuitem" href="#${id}" class="${id===r?'on':''}">${ico(id)}<span>${esc(l)}</span>${n?`<span class="n">${n}</span>`:''}</a>`).join('')}</div></details>`};
+ return`<nav class="subnav" aria-label="${esc(F.n)} sections">${F.tree.map(x=>x.g?grp(x):tab(x)).join('')}</nav>`}
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList?.contains('sng'))return;const m=d._m||d.querySelector('.sngm');d._m=m;
+ if(!d.open){if(m.parentNode!==d)d.appendChild(m);return}
+ document.querySelectorAll('details.sng[open]').forEach(o=>{if(o!==d)o.open=false});document.body.appendChild(m);const r=d.querySelector('summary').getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left))+'px';if(window.__kb)m.querySelector('a.on,a')?.focus({preventScroll:true})},true);
+document.addEventListener('click',e=>{if(e.target.closest('.sngm a')){document.querySelectorAll('details.sng[open]').forEach(o=>o.open=false);return}if(!e.target.closest('details.sng,.sngm'))document.querySelectorAll('details.sng[open]').forEach(o=>o.open=false)});
+document.addEventListener('keydown',e=>{const m=e.target.closest?.('.sngm');if(!m||!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();const L=[...m.querySelectorAll('a')],i=L.indexOf(e.target);L[(i+(e.key==='ArrowDown'?1:-1)+L.length)%L.length].focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('details.sng[open]');if(o){e.stopPropagation();o.open=false;o.querySelector('summary').focus()}}});
+addEventListener('keydown',()=>window.__kb=true,true);addEventListener('pointerdown',()=>window.__kb=false,true);
+addEventListener('scroll',()=>document.querySelectorAll('details.sng[open]').forEach(o=>o.open=false),{passive:true});
 function drawNav(){$('#nav').innerHTML='';drawBar()}
 const IC_CHAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
 const IC_SRCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 const IC_BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9a6 6 0 1112 0c0 5 2 6.5 2 6.5H4S6 14 6 9M10 19a2 2 0 004 0"/></svg>';
 function drawBar(){const cu=typeof cnUnreadAll==='function'?cnUnreadAll():0;const r=route(),meN=S.staff[S.me]?nm(S.me):(S.meName||''),un=inboxUnread(),co=esc(S.settings?.company?.name||'PlayZense Global');
- const pills=NAV().map(([id,l,n])=>`<a href="#${id}" class="${navOn(id,r)?'on':''}" ${navOn(id,r)?'aria-current="page"':''}>${esc(l)}${n?`<span class="n">${n}</span>`:''}</a>`).join('');
+ const pills=NAV().map(([id,l,n,ic,k,ms])=>`<a href="#${id}" class="${navOn(id,r)?'on':''}${k==='chat'?' cnbtn':''}" ${navOn(id,r)?'aria-current="page"':''}title="${esc(l)}"${k==='chat'&&n?` aria-label="Chat, ${n} unread"`:''}>${ic==='chat'?IC_CHAT:ico(ic)}<span class="pl">${esc(l)}</span><span class="ps">${esc(ms)}</span>${n?`<i class="n">${n>99?'99+':n}</i>`:''}</a>`).join('');
  const A=FAMS().admin;
  const menu=S.meMenu?`<div class="mem" role="menu"><div class="memh">${S.staff[S.me]?av(S.me):`<span class="av a2">${esc((meN||'?')[0])}</span>`}<div><b>${esc(meN||'You')}</b><span>${esc(window.PZ?.email||S.staff[S.me]?.email||'')}</span><span>${S.realAdmin?(S.admin?'Admin view':'Employee preview'):'Employee'}</span></div></div>
  ${S.realAdmin?`<div class="sw memsw" role="group" aria-label="Switch view"><button data-act="mode" data-v="a" class="${S.admin?'on':''}" aria-pressed="${S.admin}">Admin</button><button data-act="mode" data-v="s" class="${!S.admin?'on':''}" aria-pressed="${!S.admin}">Employee</button></div>`:''}
  <a role="menuitem" href="#profile">${ico('profile')}My profile</a><a role="menuitem" href="#inbox">${ico('activities')}Inbox${un?`<span class="n">${un}</span>`:''}</a>${S.admin?A.apps.map(([id,l])=>`<a role="menuitem" href="#${id}">${ico(id)}${esc(l)}</a>`).join(''):''}<button role="menuitem" data-act="tour">${ico('onboarding')}Take the tour</button>${window.PZ?.signOut?`<button role="menuitem" data-act="signOut">${ico('backup')}Sign out</button>`:''}</div>`:'';
- $('#bar').innerHTML=`<div class="tb"><a class="logo" href="#dashboard" aria-label="${co} home"><span class="mark">PZ</span><b>PlayZense<span>Hub</span></b></a><nav class="pills" aria-label="Main">${pills}</nav><div class="tbr"><button class="srch" data-act="palette" aria-label="Search or create (Ctrl+K)">${IC_SRCH}<span>Search or create…</span><kbd>${/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><a class="ib bell cnbtn${r==='chat'?' on':''}" href="#chat" aria-label="Connect${cu?', '+cu+' unread messages':''}" title="Connect">${IC_CHAT}${cu?`<i>${cu>9?'9+':cu}</i>`:''}</a><a class="ib bell${r==='inbox'?' on':''}" href="#inbox" aria-label="Inbox${un?', '+un+' unread':''}">${IC_BELL}${un?`<i>${un>9?'9+':un}</i>`:''}</a><div class="avm"><button class="avb" data-act="meMenu" aria-haspopup="true" aria-expanded="${!!S.meMenu}" aria-label="Your account menu">${S.staff[S.me]?av(S.me):`<span class="av a2">${esc((meN||'?')[0])}</span>`}</button>${menu}</div></div></div>`}
+ $('#bar').innerHTML=`<div class="tb"><a class="logo" href="#dashboard" aria-label="${co} home"><span class="mark">PZ</span><b>PlayZense<span>Hub</span></b></a><nav class="pills" aria-label="Main">${pills}</nav><div class="tbr"><button class="srch" data-act="palette" aria-label="Search or create (Ctrl+K)">${IC_SRCH}<span>Search or create…</span><kbd>${/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><a class="ib bell${r==='inbox'?' on':''}" href="#inbox" aria-label="Inbox${un?', '+un+' unread':''}">${IC_BELL}${un?`<i>${un>9?'9+':un}</i>`:''}</a><div class="avm"><button class="avb" data-act="meMenu" aria-haspopup="true" aria-expanded="${!!S.meMenu}" aria-label="Your account menu">${S.staff[S.me]?av(S.me):`<span class="av a2">${esc((meN||'?')[0])}</span>`}</button>${menu}</div></div></div>`}
 function launcher(){const F=FAMS(),I=invs().filter(i=>!['draft','void'].includes(i.c.st)),t=today(),P=people();
  const stat={contacts:contacts().length+' contacts',clients:clientRecs().length+' companies',deals:deals().filter(d=>!['won','lost'].includes(d.stage)).length+' open deals',activities:acts().filter(a=>a.type==='task'&&!a.done).length+' open tasks',quotes:quotes().filter(q=>q.qs==='sent').length+' awaiting reply',retainers:big(mrr())+' a month',
   invoices:big(sum(I,i=>i.c.balL))+' outstanding',receivables:big(sum(I.filter(i=>i.c.st==='overdue'),i=>i.c.balL))+' overdue',payables:billsToApprove().length+' to approve',purchase:prAll().filter(x=>x.s==='pending').length+' waiting',portal:gs().portalSheet?'Connected':'Not set up',claims:claimsAll().filter(c=>c.s==='pending').length+' to review',payroll:S.runs[S.month]?(S.runs[S.month].status==='draft'?'Draft':'Finalised'):'Not started',compliance:complDue().filter(x=>x.state!=='done').length+' coming up',reports:'P&L, cash, tax',
@@ -871,7 +908,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.matches?.('details[
 
 /* ---------- render scheduling ---------- */
 let pend=false;
-function render(){if(document.activeElement?.closest?.('#main')&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){pend=true;return}pend=false;drawNav();const r=route();if(r!==render.last){render.last=r;const mn=$('#main');mn.classList.remove('enter');void mn.offsetWidth;mn.classList.add('enter');clearTimeout(render.t);render.t=setTimeout(()=>mn.classList.remove('enter'),900)}const v=VIEWS[r]||VIEWS.dashboard;const sub=famOf(r)?subnav(r):'';$('#main').innerHTML=sub+(S.realAdmin&&!S.admin?`<div class="notice" style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>You&#39;re previewing what employees see. Finance, salaries and other people&#39;s private details are hidden.</span><button class="btn s" data-act="mode" data-v="a">Back to admin view</button></div>`:'')+v();
+function render(){if(document.activeElement?.closest?.('#main')&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){pend=true;return}pend=false;document.querySelectorAll('body>.sngm').forEach(x=>x.remove());drawNav();const r=route();if(r!==render.last){render.last=r;const mn=$('#main');mn.classList.remove('enter');void mn.offsetWidth;mn.classList.add('enter');clearTimeout(render.t);render.t=setTimeout(()=>mn.classList.remove('enter'),900)}const v=VIEWS[r]||VIEWS.dashboard;const sub=famOf(r)?subnav(r):'';$('#main').innerHTML=sub+(S.realAdmin&&!S.admin?`<div class="notice" style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>You&#39;re previewing what employees see. Finance, salaries and other people&#39;s private details are hidden.</span><button class="btn s" data-act="mode" data-v="a">Back to admin view</button></div>`:'')+v();
  if(S.ok&&S.me&&S.settings&&S.staff[S.me]&&!S.staff[S.me].tour&&!tourShown&&!M){tourShown=true;setTimeout(()=>tour(0),500)}}
 let tourShown=false;
 function flush(){if(pend)render()}
@@ -3214,7 +3251,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='g-auto'){gSet({auto:num(t.value)}).then(()=>toast(num(t.value)?'Automatic backups on':'Automatic backups off')).catch(err=>toast(err.message));return}
  if(['g-swb','g-slips','g-letters'].includes(t.id)){gSet({[{'g-swb':'syncWithBackup','g-slips':'payslips','g-letters':'letters'}[t.id]]:t.checked}).then(()=>toast('Saved')).catch(err=>toast(err.message));return}
  if(t.dataset?.act==='onb')ACT.onb(t);else if(t.id==='pr-m'&&t.value){S.month=t.value;render()}else if(t.id==='rep-p'){S.rep=t.value;render()}});
-let qt;document.addEventListener('input',e=>{if(e.target.id==='gp-p'){const v=$('#gp-v');if(v)v.textContent=e.target.value+'%';return}if(e.target.id?.startsWith('lt-f-')&&e.target.type!=='checkbox'){S.lt.p[e.target.id.slice(5)]=e.target.value;ltRefresh();return}if(e.target.id==='q'){S.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{const pos=e.target.selectionStart;pend=false;drawNav();$('#main').innerHTML=VIEWS[route()]();const n=$('#q');if(n){n.focus();n.setSelectionRange(pos,pos)}},250)}});
+let qt;document.addEventListener('input',e=>{if(e.target.id==='gp-p'){const v=$('#gp-v');if(v)v.textContent=e.target.value+'%';return}if(e.target.id?.startsWith('lt-f-')&&e.target.type!=='checkbox'){S.lt.p[e.target.id.slice(5)]=e.target.value;ltRefresh();return}if(e.target.id==='q'){S.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{const pos=e.target.selectionStart;pend=false;document.querySelectorAll('body>.sngm').forEach(x=>x.remove());drawNav();$('#main').innerHTML=VIEWS[route()]();const n=$('#q');if(n){n.focus();n.setSelectionRange(pos,pos)}},250)}});
 
 /* ---------- boot ---------- */
 Object.assign(ACT,CN_ACT,INV_ACT,WK_ACT);Object.assign(ACT,CN_ACT2);
