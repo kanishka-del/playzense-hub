@@ -845,7 +845,140 @@ body.dragging .col2{transition:background .12s}.col2.over{background:light-dark(
 .mkdev.mob{max-width:390px;border:8px solid #0e1626;border-radius:34px}
 .mkdev iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:900px){.mkeg{grid-template-columns:1fr}.mkside{position:static;max-height:none}.mkstats{grid-template-columns:1fr}.sgr{grid-template-columns:1fr 1fr}.mkdev{height:640px}}
-.cnwait{background:light-dark(rgba(245,158,11,.1),rgba(245,158,11,.14))!important}</style>
+.cnwait{background:light-dark(rgba(245,158,11,.1),rgba(245,158,11,.14))!important}
+/* ======================= CLEAN THEME · v3 (flat, bordered, dark sidebar) ======================= */
+:root{--bg:light-dark(#f7f7f8,#0b0b0d);--panel:light-dark(#ffffff,#141417);--soft:light-dark(#fafafa,#18181b);--soft2:light-dark(#f3f3f5,#1e1e22);
+ --ink:light-dark(#111113,#ededf0);--mute:light-dark(#6e6e77,#9b9ba5);--line:light-dark(#ebebef,#26262b);
+ --ink2:light-dark(#111113,#f2f2f4);--onink:light-dark(#ffffff,#111113);
+ --gl:var(--panel);--gl2:var(--panel);--glb:light-dark(#e7e7eb,#28282d);--gls:0 1px 2px light-dark(rgba(17,17,19,.035),rgba(0,0,0,.35));
+ --gli:light-dark(#f4f4f6,#1c1c20);--sep:light-dark(#eeeef1,#232328);--rr:16px;--r:14px;
+ --skyink:light-dark(#2457c5,#8ab4ff);--sbbg:#0f0f11;--sbtx:#d4d4d8;--sbmu:#8b8b94;--sbhv:#1b1b1f;--sbon:#26262b;--sbln:#222226}
+html,body{background:var(--bg)!important}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header.bar::before{display:none!important}
+.htile::before,.glow::after{display:none!important}.glow{background:var(--panel)!important}
+/* ---------- layout ---------- */
+.app{display:grid!important;grid-template-columns:268px minmax(0,1fr)!important;min-height:100vh}
+#side{grid-column:1}.colm{grid-column:2!important;padding:0 32px 48px!important;overflow-x:clip;margin:0!important;max-width:none!important}
+.colm>main{max-width:none!important;margin:0!important;padding:0 0 64px!important}
+.rail,.dock{display:none!important}
+header.bar{padding:0!important;position:static!important}header.bar:empty{display:none}
+/* ---------- sidebar ---------- */
+.side2{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:10px;padding:14px 12px 12px;background:var(--sbbg);color:var(--sbtx);z-index:45;font-size:14px;border-right:1px solid #000}
+.side2 svg{flex:none}
+.sbtop{display:flex;align-items:center;gap:8px;padding:2px 4px 4px}
+.sblogo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:1}.sblogo .mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--lime);color:#111;font:700 12px/1 inherit}.sblogo b{font-size:17px;font-weight:600;letter-spacing:-.03em}
+.sbbell{position:relative;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--sbmu);text-decoration:none;border:0;background:none;cursor:pointer;font:inherit}.sbbell:hover,.sbbell.on{background:var(--sbhv);color:#fff}.sbbell svg{width:18px;height:18px}
+.sbbell i{position:absolute;top:1px;right:0;min-width:16px;height:16px;border-radius:9px;background:#e5484d;color:#fff;font:700 10px/16px inherit;font-style:normal;text-align:center;padding:0 4px}
+.sbsr{display:flex;align-items:center;gap:9px;width:100%;height:36px;padding:0 8px 0 11px;border-radius:10px;border:1px solid var(--sbln);background:#17171a;color:var(--sbmu);font:inherit;font-size:13.5px;cursor:pointer}.sbsr:hover{border-color:#34343a;color:var(--sbtx)}
+.sbsr svg{width:15px;height:15px}.sbsr span{flex:1;text-align:left}.sbsr kbd{font:600 11px/1 inherit;color:var(--sbmu);background:none;padding:0}
+.sbws{display:flex;padding:3px;border-radius:10px;background:#17171a;border:1px solid var(--sbln)}.sbws button{flex:1;border:0;background:none;color:var(--sbmu);font:inherit;font-size:13px;font-weight:600;padding:6px 0;border-radius:7px;cursor:pointer}.sbws button.on{background:var(--sbon);color:#fff}
+.sbscroll{flex:1;min-height:0;overflow-y:auto;margin:0 -12px;padding:0 12px;scrollbar-width:thin;scrollbar-color:#2a2a30 transparent}
+.sbnav{display:flex;flex-direction:column;gap:1px}
+.sbf{display:flex;align-items:center;border-radius:9px}.sbf:hover{background:var(--sbhv)}
+.sbi{flex:1;display:flex;align-items:center;gap:10px;padding:8px 9px;color:var(--sbtx);text-decoration:none;border-radius:9px;font-weight:500;min-width:0}
+.sbi .pzi{width:18px;height:18px;color:var(--sbmu)}.sbi .pzi .d{opacity:.22}.sbi span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbf.on .sbi{color:#fff}.sbf.on .sbi .pzi{color:#fff}.sbf.on:not(:has(+.sbsub)) {background:var(--sbon)}
+.sbx{width:28px;height:28px;margin-right:3px;border:0;background:none;color:var(--sbmu);border-radius:7px;display:grid;place-items:center;cursor:pointer;flex:none}.sbx:hover{color:#fff;background:#2a2a30}.sbx svg{width:15px;height:15px;transition:transform .15s var(--ease)}.sbx.open svg{transform:rotate(90deg)}
+.sbsub{display:flex;flex-direction:column;gap:1px;margin:2px 0 8px 18px;padding-left:10px;border-left:1px solid var(--sbln)}
+.sbg{display:flex;flex-direction:column;gap:1px;margin-top:6px}.sbgl{font-size:11.5px;font-weight:600;color:#6b6b74;padding:4px 10px 2px}
+.sbs{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;color:#b4b4bc;text-decoration:none;font-size:13.5px}.sbs span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbs:hover{background:var(--sbhv);color:#fff}.sbs.on{background:var(--sbon);color:#fff;font-weight:600}
+.sbs small{font-size:11.5px;color:#6b6b74}
+.side2 i.n{font-style:normal;background:#2c2c33;color:#fff;border-radius:99px;font-size:10.5px;font-weight:700;min-width:19px;height:19px;display:inline-grid;place-items:center;padding:0 6px}
+.sbf .cnbtn i.n,.sbf:first-child i.n{background:#e5484d}
+.sbsec{margin-top:14px;padding-top:10px;border-top:1px solid var(--sbln)}
+.sbh{display:flex;align-items:center;gap:6px;width:100%;padding:4px 9px 6px;border:0;background:none;color:#7a7a83;font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-align:left}
+.sbh span{flex:1}.sbh em{font-style:normal;font-weight:500}.sbh>svg{width:13px;height:13px;transform:rotate(90deg)}.sbh[aria-expanded=false]>svg{transform:none}
+.sbib{width:26px;height:26px;border-radius:7px;border:0;background:none;color:var(--sbmu);display:grid;place-items:center;cursor:pointer}.sbib:hover{background:#2a2a30;color:#fff}.sbib svg{width:14px;height:14px}
+.sbme{margin:0 -4px}.sbmeb{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:11px;border:1px solid var(--sbln);background:#151518;color:#fff;font:inherit;cursor:pointer;text-align:left}.sbmeb:hover{background:var(--sbhv)}
+.sbmeb .av{width:32px;height:32px;font-size:12px;margin:0}.sbmet{flex:1;min-width:0}.sbmet b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbmet span{display:block;font-size:12px;color:var(--sbmu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbmeb>svg{width:15px;height:15px;color:var(--sbmu)}
+.mem.up{top:auto!important;bottom:calc(100% + 8px);left:0;right:auto;color:var(--ink)}
+/* chat list inside the dark sidebar */
+.sbchat .dkside{background:none!important;color:var(--sbtx)}
+.side2 .cnme{padding:4px 2px 8px;border:0;background:none}.side2 .cnst{color:var(--sbtx)}.side2 .cnst span span{color:var(--sbmu)}
+.side2 .cnme .ib{background:none;border:0;color:var(--sbmu)}
+.side2 .cnsr{padding:0 0 8px}.side2 #cn-q{background:#17171a!important;border:1px solid var(--sbln)!important;color:var(--sbtx);height:34px;font-size:13px;border-radius:9px}
+.side2 .cnacts{padding:0 0 8px;gap:6px}#side .cnacts .btn{flex:1;background:#1c1c20!important;color:var(--sbtx)!important;border:1px solid var(--sbln)!important;box-shadow:none!important;font-size:12.5px;height:32px;min-height:0;border-radius:9px}
+.side2 .cnlist{padding:0}.side2 .cnlist h3,.side2 .cnh3 h3{color:#6b6b74!important;font-size:11.5px!important;font-weight:600;padding:10px 9px 4px!important;margin:0}
+.side2 .cnr{color:#b4b4bc;border-radius:8px;padding:6px 9px;min-height:0;gap:9px}.side2 .cnr:hover{background:var(--sbhv);color:#fff}
+.side2 .cnr.on{background:var(--sbon);color:#fff}.side2 .cnr.cnun{color:#fff;font-weight:600}.side2 .cnr .cnn span{color:#7a7a83}
+.side2 .cnr i{background:#e5484d!important;color:#fff!important}.side2 .cnh{color:#6b6b74}.side2 .cnav .av{width:22px;height:22px;font-size:9.5px}
+.side2 .pdot2{box-shadow:0 0 0 2px var(--sbbg)}
+.sbscrim{display:none}
+/* ---------- page header ---------- */
+.top{margin:0 -32px 26px!important;padding:16px 32px 18px!important;background:var(--panel);border-bottom:1px solid var(--glb);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.toph{min-width:0}.crumb{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute);margin-bottom:5px}.crumb a{color:inherit;text-decoration:none}.crumb a:hover{color:var(--ink);text-decoration:underline}.crumb i{font-style:normal;opacity:.5}
+.top h1{font-size:22px!important;font-weight:600!important;letter-spacing:-.025em;display:flex;align-items:center;gap:8px}
+.top p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.pinb{border:0;background:none;color:#c4c4cc;font-size:17px;cursor:pointer;padding:0 2px;line-height:1}.pinb:hover{color:var(--mute)}.pinb.on{color:#e0a100}
+.ghead{margin-top:28px}
+/* ---------- surfaces ---------- */
+.glass,.card,.pan,.band,.fam,.empty,.kpi,.notice,.box,.htile,.hstat,.mkck,.mksend,.mkside,.mkpv,.mktc,.mkstat{background:var(--panel)!important;border:1px solid var(--glb)!important;box-shadow:var(--gls)!important;border-radius:16px!important}
+.pan>header,.pan>footer{background:var(--soft)!important}
+.kpi:first-child{background:var(--panel)!important;color:inherit!important}.kpi:first-child span,.kpi:first-child i{color:var(--mute)!important}
+.kpi b,.bv,.hssum b,.mkstat b{font-weight:400!important;letter-spacing:-.035em}
+.bv{font-size:clamp(28px,2.6vw,40px)!important;line-height:1.1}
+.bcell{padding:22px 24px!important}.bh{color:var(--mute)!important;font-size:13.5px}.bh .pzi{width:16px;height:16px;padding:7px;box-sizing:content-box;border:1px solid var(--glb);border-radius:9px;margin-left:auto;order:2}
+.bh{display:flex;align-items:center;justify-content:space-between}
+.bs{background:var(--soft)!important;border-top:1px solid var(--sep)}
+.notice{background:light-dark(#fffbea,#22200f)!important;border-color:light-dark(#f3e7a8,#3d3818)!important}
+/* ---------- buttons, tabs, chips ---------- */
+.btn{border-radius:10px!important;box-shadow:none!important}
+.btn:not(.p):not(.ink):not(.lime):not(.d){background:var(--panel)!important;border:1px solid var(--glb)!important;color:var(--ink)!important}
+.btn:not(.p):not(.ink):not(.lime):not(.d):hover{background:var(--soft)!important}
+.btn.p,.btn.ink{background:#18181b!important;color:#fff!important;border:1px solid #18181b!important}.btn.p:hover,.btn.ink:hover{background:#2a2a2f!important}
+.btn.lime{background:var(--lime)!important;color:#111!important;border:0!important}
+.ib{border-radius:9px!important;box-shadow:none!important}
+.wtabs,.tabs,.sw{background:var(--soft2)!important;border:1px solid var(--glb)!important;border-radius:11px!important;padding:3px!important;box-shadow:none!important;gap:2px}
+.wtabs button,.tabs button,.sw button{border-radius:8px!important;font-weight:500}
+.wtabs button.on,.tabs button.on,.sw button.on{background:var(--panel)!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(17,17,19,.08),0 0 0 1px var(--glb)!important}
+.chip{border-radius:7px!important;font-weight:600}
+.search,input,select,textarea{border-radius:10px}
+.search{background:var(--panel)!important;border:1px solid var(--glb)!important;box-shadow:none!important}
+/* ---------- tables ---------- */
+.ptab th{font-size:12.5px;font-weight:500;color:var(--mute);background:var(--soft)}
+.ptab td,.ptab th{border-color:var(--sep)!important}
+/* ---------- charts: hatched bars ---------- */
+.bt i,.bb i{background:repeating-linear-gradient(135deg,light-dark(#cfcfd5,#3a3a42) 0 1.5px,light-dark(#ececf0,#202026) 1.5px 6px)!important;border:1px solid light-dark(#d4d4da,#3a3a42);border-bottom:0;border-radius:5px 5px 0 0!important}
+.bc1:last-child .bt i{background:#18181b!important;border-color:#18181b}
+.bb i{background:light-dark(#e4e4e8,#2a2a30)!important}
+/* ---------- boards ---------- */
+.wcol,.col2{background:var(--soft2)!important;border:1px solid var(--glb)!important;border-radius:16px!important;box-shadow:none!important}
+.wcard,.cand{background:var(--panel)!important;border:1px solid var(--glb)!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(17,17,19,.04)!important}
+.wcard:hover,.cand:hover{border-color:light-dark(#d4d4da,#3a3a42)!important}
+/* ---------- start page ---------- */
+.hti{background:color-mix(in srgb,var(--tc) 12%,var(--panel))!important;color:var(--tc)!important;box-shadow:none!important;border:1px solid color-mix(in srgb,var(--tc) 22%,transparent)}
+.hti .pzi .d{fill:currentColor!important;opacity:.2!important}
+.htile:hover{transform:none!important;border-color:light-dark(#d0d0d6,#3a3a42)!important}
+.hsh{background:var(--soft2)!important;color:var(--ink)!important;border:1px solid var(--glb)!important;box-shadow:none!important}.hsh .pzi .d{fill:currentColor!important;opacity:.18!important}
+.hsic{background:var(--soft2)!important;box-shadow:none!important;border:1px solid var(--glb)}
+.hsn{background:var(--soft2)!important;color:var(--ink)!important;border:1px solid var(--glb)}
+.hssum>div{background:var(--soft)!important}
+.mkci,.mkbig{background:var(--soft2)!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--glb)}.mkci .pzi .d,.mkbig .pzi .d{fill:currentColor!important;opacity:.18!important}
+/* ---------- chat page next to the sidebar ---------- */
+.cn{border-radius:16px!important;background:var(--panel)!important}
+body.docked .cn{height:calc(100vh - 140px)!important}
+/* ---------- menus, modals ---------- */
+.mem,.sngm,.emp,.cnac,.gifp{background:var(--panel)!important;border:1px solid var(--glb)!important;box-shadow:0 16px 40px -12px rgba(17,17,19,.25)!important;border-radius:14px!important}
+#mdl .box,.box{border-radius:18px!important}
+/* ---------- narrow screens: sidebar becomes a drawer ---------- */
+@media(max-width:999px){
+ .app{display:block!important}
+ .side2{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);height:auto;transform:translateX(-102%);transition:transform .22s var(--ease);box-shadow:20px 0 50px rgba(0,0,0,.35)}
+ body.sbopen .side2{transform:none}
+ body.sbopen .sbscrim{display:block;position:fixed;inset:0;background:rgba(10,10,12,.45);z-index:44}
+ .colm{padding:0 16px 40px!important}
+ header.bar{position:sticky!important;top:0;z-index:30;background:var(--panel)!important;margin:0 -16px;padding:8px 12px!important;border-bottom:1px solid var(--glb)}
+ header.bar .tb{display:flex;align-items:center;gap:8px}header.bar .logo{flex:1}header.bar .logo .mark{width:30px;height:30px;border-radius:9px;font-size:12px;background:#111;color:var(--lime)}header.bar .logo b{font-size:16px}
+ header.bar .ib{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--glb);background:var(--panel);position:relative}header.bar .ib svg{width:18px;height:18px}
+ header.bar .bell i{position:absolute;top:-4px;right:-4px;font-style:normal;background:#e5484d;color:#fff;min-width:16px;height:16px;border-radius:9px;font:700 10px/16px inherit;text-align:center}
+ .top{margin:0 -16px 18px!important;padding:14px 16px!important;position:static}
+ .subnav>*{flex:none!important}.subnav{margin:0 0 16px!important;background:var(--soft2)!important;border:1px solid var(--glb)!important;border-radius:12px!important}
+}
+@media (prefers-reduced-motion:reduce){.side2{transition:none}}
+</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1072,7 +1205,7 @@ const NAV=()=>Object.entries(FAM()).filter(([,f])=>!f.hidden).map(([k,f])=>[f.ov
 const ROUTES=()=>{const F=FAM();return[['dashboard','Home'],['inbox','Inbox'],['approvals','Approvals'],['mywork','My work'],['mytasks','My tasks'],['profile','My profile'],['careers','Open roles'],['chat','Connect'],...Object.values(F).flatMap(f=>f.apps)]};
 const route=()=>{const h=location.hash.slice(1).split('?')[0]||'dashboard';return ROUTES().some(x=>x[0]===h)?h:'dashboard'};
 const navOn=(id,r)=>{if(id===r)return true;if(id==='mywork'&&r==='mytasks'&&S.admin)return false;const f=famOf(r);return!!f&&FAM()[f].ov===id};
-function subnav(r){const f=famOf(r);if(!f||r==='dashboard')return'';const F=FAM()[f];if(F.apps.length<2)return'';
+function subnav(r){const f=famOf(r);if(!f||r==='dashboard'||innerWidth>=1000)return'';const F=FAM()[f];if(F.apps.length<2)return'';
  const tab=([id,l,n])=>`<a href="#${id}" class="${id===r?'on':''}" ${id===r?'aria-current="page"':''}>${esc(l)}${n?`<span class="n">${n}</span>`:''}</a>`;
  const grp=x=>{const cur=x.i.find(y=>y[0]===r),n=sum(x.i,y=>num(y[2]));return`<details class="sng${cur?' on':''}"><summary${cur?' aria-current="page"':''}>${esc(x.g)}${cur?`<span class="sngc">${esc(cur[1])}</span>`:''}${n&&!cur?`<span class="n">${n}</span>`:''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="sngm" role="menu">${x.i.map(([id,l,n])=>`<a role="menuitem" href="#${id}" class="${id===r?'on':''}">${ico(id)}<span>${esc(l)}</span>${n?`<span class="n">${n}</span>`:''}</a>`).join('')}</div></details>`};
  return`<nav class="subnav" aria-label="${esc(F.n)} sections">${F.tree.map(x=>x.g?grp(x):tab(x)).join('')}</nav>`}
@@ -1088,23 +1221,44 @@ function drawNav(){$('#nav').innerHTML='';drawBar()}
 const IC_CHAT=svgI('chat');
 const IC_SRCH=svgI('search');
 const IC_BELL=svgI('bell');
-const DOCK=()=>!!(CHAT_OK()&&S.me&&S.db&&innerWidth>=1100&&!S.dockOff);
+const DOCK=()=>!!(CHAT_OK()&&S.me&&S.db&&innerWidth>=1000);
 const MOB=()=>innerWidth<=760;
-function ensureShell(){if($('#rail'))return;const app=$('.app');const rl=document.createElement('aside');rl.id='rail';rl.className='rail';const dk=document.createElement('aside');dk.id='dock';dk.className='dock';dk.setAttribute('aria-label','Chat');app.insertBefore(dk,app.querySelector('.colm'));app.insertBefore(rl,dk)}
-let shellB='';try{S.dockOff=localStorage.getItem('pz-dock')==='0'}catch{}addEventListener('resize',()=>{const b=(innerWidth>=1100?'w':innerWidth>760?'m':'s');if(b!==shellB){shellB=b;render()}});
+function ensureShell(){if($('#side'))return;const app=$('.app');const sd=document.createElement('aside');sd.id='side';sd.className='side2';sd.setAttribute('aria-label','Main');app.insertBefore(sd,app.querySelector('.colm'));
+ const sc=document.createElement('div');sc.className='sbscrim';sc.dataset.act='sbClose';app.insertBefore(sc,sd)}
+let shellB='';try{S.dockOff=localStorage.getItem('pz-dock')==='0'}catch{}addEventListener('resize',()=>{const b=(innerWidth>=1000?'w':'s');if(b!==shellB){shellB=b;render()}});
 function meMenuHtml(meN,un){const A=FAMS().admin;return S.meMenu?`<div class="mem" role="menu"><div class="memh">${S.staff[S.me]?av(S.me):`<span class="av a2">${esc((meN||'?')[0])}</span>`}<div><b>${esc(meN||'You')}</b><span>${esc(window.PZ?.email||S.staff[S.me]?.email||'')}</span><span>${S.realAdmin?(S.admin?'Admin view':'Employee preview'):'Employee'}</span></div></div>
  ${S.realAdmin?`<div class="sw memsw" role="group" aria-label="Switch view"><button data-act="mode" data-v="a" class="${S.admin?'on':''}" aria-pressed="${S.admin}">Admin</button><button data-act="mode" data-v="s" class="${!S.admin?'on':''}" aria-pressed="${!S.admin}">Employee</button></div>`:''}
  <a role="menuitem" href="#profile">${ico('profile')}My profile</a><a role="menuitem" href="#inbox">${ico('activities')}Inbox${un?`<span class="n">${un}</span>`:''}</a>${typeof cnPrefsOpen!=='undefined'||CHAT_OK()?`<button role="menuitem" data-act="cnPrefsOpen">${IC_BELL}Notifications & sounds</button>`:''}${S.admin?A.apps.map(([id,l])=>`<a role="menuitem" href="#${id}">${ico(id)}${esc(l)}</a>`).join(''):''}<button role="menuitem" data-act="tour">${ico('onboarding')}Take the tour</button>${window.PZ?.signOut?`<button role="menuitem" data-act="signOut">${ico('backup')}Sign out</button>`:''}</div>`:''}
-function drawBar(){ensureShell();if(CHAT_OK()&&S.me&&S.db)cnStart();const cu=cnUnreadAll(),r=route(),meN=S.staff[S.me]?nm(S.me):(S.meName||''),un=inboxUnread(),co=esc(S.settings?.company?.name||'PlayZense Global'),mob=MOB(),dock=DOCK();
- document.body.classList.toggle('docked',dock);
- const me=`<div class="avm"><button class="avb" data-act="meMenu" aria-haspopup="true" aria-expanded="${!!S.meMenu}" aria-label="Your account menu">${S.staff[S.me]?av(S.me):`<span class="av a2">${esc((meN||'?')[0])}</span>`}</button>${meMenuHtml(meN,un)}</div>`;
- const bell=`<a class="ri rbell${r==='inbox'?' on':''}" href="#inbox" aria-label="Inbox${un?', '+un+' unread':''}" title="Inbox"><span class="rii">${IC_BELL}</span>${un?`<i class="n">${un>9?'9+':un}</i>`:''}</a>`;
- const items=NAV().map(([id,l,n,ic,k,ms])=>{const on=navOn(id,r);return`<a href="#${id}" class="ri${on?' on':''}${k==='chat'?' cnbtn':''}" ${on?'aria-current="page"':''} title="${esc(l)}" aria-label="${esc(l)}${n?', '+n+(k==='chat'?' unread':' waiting'):''}"><span class="rii">${ic==='chat'?IC_CHAT:ico(ic)}</span><span class="ril">${esc(ms)}</span>${n?`<i class="n">${n>99?'99+':n}</i>`:''}</a>`}).join('');
- $('#rail').innerHTML=`<a class="rlogo" href="#dashboard" aria-label="${co} home"><span class="mark">PZ</span></a><nav class="rnav" aria-label="Main">${items}</nav>${mob?'':`<div class="rbot"><button class="ri" data-act="palette" title="Search or create (Ctrl+K)" aria-label="Search or create"><span class="rii">${IC_SRCH}</span></button>${bell}${me}</div>`}`;
- const dk=$('#dock');
- if(dock){const a=document.activeElement;if(!(a&&dk.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))){const sc=dk.querySelector('.cnlist')?.scrollTop||0;dk.innerHTML=`<div class="dkh"><h2>Chat</h2><div class="row"><button class="ib s" data-act="dockOff" aria-label="Hide chat sidebar" title="Hide chat sidebar">‹</button></div></div><div class="cnside dkside" id="cn-side">${cnSide()}</div>`;const l=dk.querySelector('.cnlist');if(l)l.scrollTop=sc}}
- else dk.innerHTML='';
- $('#bar').innerHTML=`<div class="tb">${mob?`<a class="logo" href="#dashboard" aria-label="${co} home"><span class="mark">PZ</span><b>PlayZense</b></a>`:''}<button class="srch" data-act="palette" aria-label="Search or create (Ctrl+K)">${IC_SRCH}<span>Search people, clients, invoices, tasks…</span><kbd>${/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><div class="tbr">${!dock&&CHAT_OK()&&innerWidth>=1100?`<button class="btn s" data-act="dockOn">${IC_CHAT} Show chat</button>`:''}${mob?`<a class="ib bell${r==='inbox'?' on':''}" href="#inbox" aria-label="Inbox${un?', '+un+' unread':''}">${IC_BELL}${un?`<i>${un>9?'9+':un}</i>`:''}</a>${me}`:''}</div></div>`}
+const SBCHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SBUD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9 4-4 4 4M8 15l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pins=()=>{try{return JSON.parse(localStorage.getItem('pz-pins')||'[]').filter(r=>ROUTES.includes(r))}catch{return[]}};
+function routeLabel(r){for(const[k,F]of Object.entries(FAM())){const x=F.apps.find(y=>y[0]===r);if(x)return[x[0]===F.ov&&x[1]==='Overview'?F.n:x[1],F.sn]}return[r,'']}
+function crumbs(r){const k=famOf(r);if(!k||r==='dashboard')return'';const F=FAM()[k];let g='';for(const x of F.tree)if(x.g&&x.i.some(y=>y[0]===r))g=x.g;
+ return[`<a href="#${F.ov}">${esc(F.n)}</a>`,g?`<span>${esc(g)}</span>`:''].filter(Boolean).join('<i aria-hidden="true">/</i>')}
+function drawBar(){ensureShell();if(CHAT_OK()&&S.me&&S.db)cnStart();const r=route(),meN=S.staff[S.me]?nm(S.me):(S.meName||''),un=inboxUnread(),co=esc(S.settings?.company?.name||'PlayZense Global'),dock=DOCK(),wide=innerWidth>=1000;
+ document.body.classList.toggle('docked',dock);const ak=famOf(r);S.sbOpen=S.sbOpen||{};
+ const item=([id,l,n])=>`<a class="sbs${id===r?' on':''}" href="#${id}" ${id===r?'aria-current="page"':''}><span>${esc(l)}</span>${n?`<i class="n">${n>99?'99+':n}</i>`:''}</a>`;
+ const fams=Object.entries(FAM()).filter(([,f])=>!f.hidden).map(([k,F])=>{const on=k===ak,open=F.apps.length>1&&(S.sbOpen[k]??on),n=k==='chat'?cnUnreadAll():k==='home'?famBadge(k):0;
+  return`<div class="sbf${on?' on':''}"><a class="sbi${on?' cur':''}${k==='chat'?' cnbtn':''}" href="#${F.ov}" ${on&&r===F.ov?'aria-current="page"':''}>${k==='chat'?IC_CHAT:ico(F.ic)}<span>${esc(F.n)}</span>${n?`<i class="n">${n>99?'99+':n}</i>`:''}</a>${F.apps.length>1?`<button class="sbx${open?' open':''}" data-act="sbTog" data-id="${k}" aria-expanded="${open}" aria-label="${open?'Hide':'Show'} ${esc(F.n)} pages">${SBCHEV}</button>`:''}</div>
+  ${open?`<div class="sbsub">${F.tree.map(x=>x.g?`<div class="sbg"><span class="sbgl">${esc(x.g)}</span>${x.i.map(item).join('')}</div>`:item(x)).join('')}</div>`:''}`}).join('');
+ const P=pins(),pinOpen=S.sbPin!==false;
+ const me=`<div class="avm sbme"><button class="sbmeb" data-act="meMenu" aria-haspopup="true" aria-expanded="${!!S.meMenu}" aria-label="Your account menu">${S.staff[S.me]?av(S.me):`<span class="av a2">${esc((meN||'?')[0])}</span>`}<span class="sbmet"><b>${esc(meN||'You')}</b><span>${co}</span></span>${SBUD}</button>${meMenuHtml(meN,un).replace('class="mem"','class="mem up"')}</div>`;
+ const sd=$('#side'),ae=document.activeElement,keep=ae&&sd.contains(ae)&&/INPUT|TEXTAREA/.test(ae.tagName);
+ if(!keep){const sc=sd.querySelector('.sbscroll')?.scrollTop||0;
+ sd.innerHTML=`<div class="sbtop"><a class="sblogo" href="#dashboard" aria-label="${co} home"><span class="mark">PZ</span><b>PlayZense</b></a><a class="sbbell${r==='inbox'?' on':''}" href="#inbox" aria-label="Inbox${un?', '+un+' unread':''}" title="Inbox">${IC_BELL}${un?`<i>${un>9?'9+':un}</i>`:''}</a>${wide?'':'<button class="sbbell" data-act="sbClose" aria-label="Close menu">✕</button>'}</div>
+ <button class="sbsr" data-act="palette" aria-label="Search or create">${IC_SRCH}<span>Search</span><kbd>${/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button>
+ ${S.realAdmin?`<div class="sbws" role="group" aria-label="View"><button data-act="mode" data-v="a" class="${S.admin?'on':''}" aria-pressed="${S.admin}">Admin</button><button data-act="mode" data-v="s" class="${!S.admin?'on':''}" aria-pressed="${!S.admin}">Employee</button></div>`:''}
+ <div class="sbscroll"><nav class="sbnav" aria-label="Areas">${fams}</nav>
+ ${P.length?`<section class="sbsec"><button class="sbh" data-act="sbPinTog" aria-expanded="${pinOpen}"><span>Pinned</span><em>${P.length}</em>${SBCHEV}</button>${pinOpen?P.map(x=>{const[l,f]=routeLabel(x);return`<a class="sbs pin${x===r?' on':''}" href="#${x}"><span>${esc(l)}</span><small>${esc(f)}</small></a>`}).join(''):''}</section>`:''}
+ ${dock?`<section class="sbsec sbchat"><div class="sbh"><span>Chat</span><button class="sbib" data-act="cnNewDm" aria-label="New message" title="New message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div><div class="cnside dkside" id="cn-side">${cnSide()}</div></section>`:''}</div>${me}`;
+ const l=sd.querySelector('.sbscroll');if(l)l.scrollTop=sc}
+ $('#bar').innerHTML=wide?'':`<div class="tb"><button class="ib sbham" data-act="sbOpen" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="#dashboard" aria-label="${co} home"><span class="mark">PZ</span><b>PlayZense</b></a><div class="tbr"><button class="ib" data-act="palette" aria-label="Search or create">${IC_SRCH}</button><a class="ib bell${r==='inbox'?' on':''}" href="#inbox" aria-label="Inbox${un?', '+un+' unread':''}">${IC_BELL}${un?`<i>${un>9?'9+':un}</i>`:''}</a></div></div>`}
+const SB_ACT={sbTog:el=>{const k=el.dataset.id,F=FAM()[k],on=famOf(route())===k;S.sbOpen[k]=!(S.sbOpen[k]??on);drawBar()},
+ sbPinTog:()=>{S.sbPin=S.sbPin===false;drawBar()},
+ sbOpen:()=>{document.body.classList.add('sbopen');setTimeout(()=>$('#side .sbs.on,#side a')?.focus(),50)},sbClose:()=>document.body.classList.remove('sbopen'),
+ pinPage:el=>{const r=el.dataset.id;let P=pins();P=P.includes(r)?P.filter(x=>x!==r):[...P,r].slice(-8);try{localStorage.setItem('pz-pins',JSON.stringify(P))}catch{}toast(P.includes(r)?'Pinned to the sidebar':'Unpinned');render()}};
+addEventListener('hashchange',()=>document.body.classList.remove('sbopen'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sbopen'))document.body.classList.remove('sbopen')});
 
 function launcher(){const F=FAMS(),I=invs().filter(i=>!['draft','void'].includes(i.c.st)),t=today(),P=people();
  const stat={contacts:contacts().length+' contacts',clients:clientRecs().length+' companies',deals:deals().filter(d=>!['won','lost'].includes(d.stage)).length+' open deals',activities:acts().filter(a=>a.type==='task'&&!a.done).length+' open tasks',quotes:quotes().filter(q=>q.qs==='sent').length+' awaiting reply',retainers:big(mrr())+' a month',
@@ -1149,7 +1303,7 @@ let rq=0;const sched=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;if(!M)
 
 /* ---------- views ---------- */
 const VIEWS={};
-const top=(t,p,acts='')=>`<div class="top"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div><div class="row">${acts}</div></div>`;
+const top=(t,p,acts='')=>{const r=route(),cr=crumbs(r),pn=pins().includes(r);return`<div class="top"><div class="toph">${cr?`<nav class="crumb" aria-label="Breadcrumb">${cr}</nav>`:''}<h1>${t}${r!=='dashboard'?`<button class="pinb${pn?' on':''}" data-act="pinPage" data-id="${r}" aria-pressed="${pn}" title="${pn?'Unpin from':'Pin to'} the sidebar" aria-label="${pn?'Unpin from':'Pin to'} the sidebar">${pn?'★':'☆'}</button>`:''}</h1>${p?`<p>${p}</p>`:''}</div><div class="row">${acts}</div></div>`};
 const tabs=(key,list)=>{const cur=S.tab[key]||list[0][0];return[`<div class="tabs">${list.map(([k,l])=>`<button data-act="tab" data-k="${key}" data-v="${k}" class="${k===cur?'on':''}">${l}</button>`).join('')}</div>`,cur]};
 
 function guard(){
@@ -3829,7 +3983,7 @@ const MK_ACT={
   for(const i of ids)await merge('fin/main/contacts/'+i,{mk:'unsub',mkAt:stamp(),mkVia:'admin'});S.mkSel.clear();toast('Unsubscribed')}
 };
 
-Object.assign(ACT,CN_ACT,INV_ACT,WK_ACT);Object.assign(ACT,MK_ACT);Object.assign(ACT,CN_ACT2);
+Object.assign(ACT,CN_ACT,INV_ACT,WK_ACT);Object.assign(ACT,MK_ACT);Object.assign(ACT,SB_ACT);Object.assign(ACT,CN_ACT2);
 function sub(ref,isCol,onData){return ref.onSnapshot(s=>{if(isCol){onData(Object.fromEntries(s.docs.map(d=>[d.id,d.data()])),s)}else onData(s.exists?s.data():null,s);if(!s.metadata.fromCache){S.ok=true;clearTimeout(boot.t)}sched()},err=>{S.ok=true;clearTimeout(boot.t);if(err?.code!=='invalid_argument')toast('Live updates stopped. Reload the page to reconnect.');sched()})}
 async function boot(){
  for(let i=0;i<100&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,100));
