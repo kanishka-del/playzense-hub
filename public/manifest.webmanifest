@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#eef1f6",
-  "theme_color": "#0e1626",
+  "background_color": "#F6F5F2",
+  "theme_color": "#14196B",
   "description": "Finance, HR, CRM and operations for PlayZense Global.",
   "icons": [
     {

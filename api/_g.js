@@ -76,15 +76,23 @@ const patchDoc = (p, data) => fs(`${p}?${Object.keys(data).map(k => 'updateMask.
 const delDoc = p => fs(p, { method: 'DELETE' });
 
 /* ---- who is calling: verifies the Firebase sign-in and checks they're an admin ---- */
-async function adminFrom(req) {
+// Same access test as firestore.rules: an admin, an invited email, or the company domain.
+function access(roles, email, uid) {
+  const me = roles?.ids?.[email] || uid, admin = (roles?.admins || []).includes(me);
+  const member = admin || (roles?.emails || []).includes(email) || (roles?.domains || []).includes(email.split('@')[1]) || (!!roles && email === String(roles.owner || '').toLowerCase());
+  return { me, admin, member };
+}
+/* ---- who is calling: verifies the Firebase sign-in ---- */
+async function userFrom(req) {
   const id = (req.headers.authorization || '').replace(/^Bearer /, '');
   if (!id) return null;
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${API_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Referer: 'https://playzense-hub.vercel.app/' }, body: JSON.stringify({ idToken: id }) });
   const j = await r.json().catch(() => ({})); const u = j.users?.[0]; if (!r.ok || !u || !u.emailVerified) return null;
   const roles = await getDoc('org/roles'); const email = String(u.email || '').toLowerCase();
-  const me = roles?.ids?.[email] || u.localId;
-  return (roles?.admins || []).includes(me) ? { me, email } : null;
+  const a = access(roles, email, u.localId);
+  return a.member ? { uid: u.localId, email, name: u.displayName || '', ...a } : null;
 }
+async function adminFrom(req) { const u = await userFrom(req); return u?.admin ? { me: u.me, email: u.email } : null }
 /* ---- Gmail through the saved permission ---- */
 async function gmailToken() {
   const g = await getDoc('srv/gmail'); if (!g?.rt) throw Object.assign(new Error('Background sending isn’t connected to Gmail yet.'), { code: 'not_connected' });
@@ -130,4 +138,4 @@ async function userForEmail(email) {
   if (!u.emailVerified) await idt('accounts:update', { localId: u.localId, emailVerified: true });
   return u.localId;
 }
-module.exports = { customToken, idt, userForEmail, useReq, oidcInfo, saToken, configured, getDoc, listDocs, patchDoc, delDoc, adminFrom, gmailToken, gm, send, CLIENT_ID, toV };
+module.exports = { access, userFrom, err, customToken, idt, userForEmail, useReq, oidcInfo, saToken, configured, getDoc, listDocs, patchDoc, delDoc, adminFrom, gmailToken, gm, send, CLIENT_ID, toV };
