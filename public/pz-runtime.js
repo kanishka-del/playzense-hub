@@ -130,7 +130,7 @@ const db = {
 };
 // Chainable query, same shape as the claude.ai runtime: where / orderBy / limit, then get or onSnapshot.
 const genId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const qsnap = s => ({ docs: s.docs.map(d => ({ id: d.id, exists: true, data: () => d.data() })), size: s.size, empty: s.empty, metadata: { fromCache: s.metadata.fromCache, hasPendingWrites: s.metadata.hasPendingWrites } });
+const qsnap = s => ({ docs: s.docs.map(d => ({ id: d.id, exists: true, data: () => d.data(), metadata: { hasPendingWrites: d.metadata.hasPendingWrites } })), size: s.size, empty: s.empty, metadata: { fromCache: s.metadata.fromCache, hasPendingWrites: s.metadata.hasPendingWrites } });
 function query(ref, path, cons) {
   const q = () => cons.length ? F.query(ref, ...cons) : ref;
   return {
@@ -140,7 +140,8 @@ function query(ref, path, cons) {
     limit: n => query(ref, path, [...cons, F.limit(n)]),
     doc: id => db.doc(path + '/' + (id || genId())),
     async add(d) { const r = db.doc(path + '/' + genId()); await r.set(d); return r },
-    onSnapshot(next, err) { return F.onSnapshot(q(), s => next(qsnap(s)), e => err && err(errMap(e))) },
+    // opts.meta: also call back when only the server's confirmation changes (for “Sending…” → “Delivered”).
+    onSnapshot(next, err, opts) { return F.onSnapshot(q(), { includeMetadataChanges: !!opts?.meta }, s => next(qsnap(s)), e => err && err(errMap(e))) },
     async get() { try { return qsnap(await F.getDocs(q())) } catch (e) { throw errMap(e) } }
   };
 }

@@ -2076,7 +2076,7 @@ function cnSubs(){const db=S.db;const want=new Set();
  for(const c of Object.values(CN.ch))if(!c.arch&&(c.joined||cnK('c',c.id)===CN.sel)&&(!c.priv||c.joined))want.add(cnK('c',c.id));
  for(const t of Object.keys(CN.dm))if(!CN.dm[t].fresh)want.add(cnK('d',t));
  for(const k of want){if(CN.sub[k])continue;const[kind,id]=[k[0],k.slice(2)];const path=(kind==='c'?'chan/':'dm/')+id+'/m';
-  CN.sub[k]=db.collection(path).orderBy('at','desc').limit(400).onSnapshot(s=>{CN.m[k]=Object.fromEntries(s.docs.map(d=>[d.id,{id:d.id,k,pend:!!s.metadata.hasPendingWrites,...d.data()}]));cnTick()},()=>{delete CN.sub[k]})}
+  CN.sub[k]=db.collection(path).orderBy('at','desc').limit(400).onSnapshot(s=>{CN.m[k]=Object.fromEntries(s.docs.map(d=>[d.id,{id:d.id,k,pend:!!(d.metadata?d.metadata.hasPendingWrites:s.metadata.hasPendingWrites),...d.data()}]));cnTickSoon(k)},()=>{delete CN.sub[k]},{meta:true})}
  for(const k of Object.keys(CN.sub))if(!want.has(k)){try{CN.sub[k]()}catch{}delete CN.sub[k];delete CN.m[k]}}
 async function cnSeed(){if(CN.seeded)return;CN.seeded=true;const all=cnPeople();
  const base={general:{n:'General',d:'Company-wide conversation for everyone at PlayZense.',cat:'company',ro:false,ack:false},announcements:{n:'Announcements',d:'News from management. Only admins post here; please acknowledge each update.',cat:'company',ro:true,ack:true}};
@@ -2094,6 +2094,7 @@ function playTone(name,vol){const c=sndCtx();if(!c)return;const v=vol==null?1:vo
 const cnSnd=()=>({mode:'dm',tone:'knock',vol:.8,...(cnPrefs().snd||{})});
 function cnDing(level){const o=cnSnd();if(o.mode==='off'||(level==='all'&&o.mode!=='all'))return;const n=Date.now();if(n-SND.last<1200)return;SND.last=n;playTone(o.tone,o.vol)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-m-snd]')){const t=$('#np-st')?.value||'knock',v=+($('#np-sv')?.value||80)/100;playTone(t,v)}});
+function cnTickSoon(k){(CN.dk||(CN.dk=new Set())).add(k);if(CN.tq)return;CN.tq=1;queueMicrotask(()=>{CN.tq=0;CN.only=CN.dk;CN.dk=new Set();try{cnTick()}finally{CN.only=null}})}
 function cnTick(){const quiet=cnQuiet();
  for(const[k,o]of Object.entries(CN.m))for(const m of Object.values(o)){if(CN.seen.has(m.id))continue;CN.seen.add(m.id);
   if(m.by===S.me||Date.parse(m.at)<CN.t0||cnMuted(k)&&!cnMentions(m.t))continue;
@@ -2242,8 +2243,8 @@ function cnJoinNote(c){const L=c.others.filter(cnNotJoined);if(!L.length)return'
  return`<div class="cnjoin cnwait"><span><b>${names}</b> ${L.length>1?'haven’t':'hasn’t'} signed in to the hub yet. ${L.length>1?'They’ll':'They’ll'} see your messages the first time they do.</span>${inv.length?`<button class="btn s" data-act="cnInvite" data-id="${esc(inv.join(','))}">Send ${inv.length>1?'invites':'an invite'}</button>`:''}</div>`}
 function cnPatch(){if(!$('#cn-side'))return;if(route()!=='chat'){const a=document.activeElement;if(a?.id!=='cn-q')$('#cn-side').innerHTML=cnSide();return}if(!$('#cn-msgs')&&(cnConv(CN.sel)||CN.ch.general||cnConvs().length)){const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.closest('#main'))){render();return}}const keep=id=>{const e=document.activeElement;return e&&e.id===id?{id,pos:e.selectionStart}:null};
  const f=keep('cn-q')||keep('cn-sq');$('#cn-side').innerHTML=cnSide();const c=cnConv(CN.sel);
- if(c){const h=$('#cn-head');if(h)h.innerHTML=cnHead(c);const box=$('#cn-msgs');if(box&&!CN.edit){const near=box.scrollHeight-box.scrollTop-box.clientHeight<140;box.innerHTML=cnMsgs(CN.sel);if(near||CN.stick){box.scrollTop=box.scrollHeight;CN.stick=false}}
-  const p=$('#cn-panel');if(p&&!CN.edit){if(CN.thr){const tb=$('#cn-thr');if(tb){const near=tb.scrollHeight-tb.scrollTop-tb.clientHeight<140;const P=cnFind(CN.thr),R=cnReplies(c.k,CN.thr);tb.innerHTML=(P?cnMsg(P,c.k,c,{thread:true}):'')+`<div class="cnday"><span>${R.length} repl${R.length===1?'y':'ies'}</span></div>`+R.map(m=>cnMsg(m,c.k,c,{thread:true})).join('');if(near)tb.scrollTop=tb.scrollHeight}}
+ if(c){const h=$('#cn-head');if(h)h.innerHTML=cnHead(c);const box=$('#cn-msgs');if(box&&!CN.edit&&(!CN.only||CN.only.has(CN.sel))){const near=box.scrollHeight-box.scrollTop-box.clientHeight<140;box.innerHTML=cnMsgs(CN.sel);if(near||CN.stick){box.scrollTop=box.scrollHeight;CN.stick=false}}
+  const p=$('#cn-panel');if(p&&!CN.edit&&(!CN.only||CN.only.has(CN.sel))){if(CN.thr){const tb=$('#cn-thr');if(tb){const near=tb.scrollHeight-tb.scrollTop-tb.clientHeight<140;const P=cnFind(CN.thr),R=cnReplies(c.k,CN.thr);tb.innerHTML=(P?cnMsg(P,c.k,c,{thread:true}):'')+`<div class="cnday"><span>${R.length} repl${R.length===1?'y':'ies'}</span></div>`+R.map(m=>cnMsg(m,c.k,c,{thread:true})).join('');if(near)tb.scrollTop=tb.scrollHeight}}
    else if(CN.panel==='search'){const r=$('#cn-sres');if(r){const tmp=document.createElement('div');tmp.innerHTML=cnPanel(c);const nr=tmp.querySelector('#cn-sres');if(nr)r.innerHTML=nr.innerHTML}}
    else if(!p.contains(document.activeElement))p.innerHTML=cnPanel(c)}}
  if(f){const n=$('#'+f.id);if(n){n.focus();try{n.setSelectionRange(f.pos,f.pos)}catch{}}}}
