@@ -9,35 +9,43 @@ const [{ initializeApp }, A, F, ST] = await Promise.all([
 
 const cfg = window.PZ_CONFIG || {};
 const OWNER = String(cfg.ownerEmail || '').toLowerCase();
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ui = (() => {
   const el = document.createElement('div'); el.id = 'pzauth';
   el.innerHTML = `<style>
-#pzauth{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:light-dark(#f2f4f7,#050e19);font:15.5px/1.55 Geist,system-ui,sans-serif;color:light-dark(#0a1d33,#e9f0f8)}
+#pzauth{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;overflow:auto;padding:28px 24px 32px;background:light-dark(#fff,#071321);font:16px/1.55 Geist,system-ui,sans-serif;color:light-dark(#0a1d33,#e9f0f8)}
 #pzauth[hidden]{display:none}
-#pzauth .c{width:min(420px,100%);background:light-dark(#fff,#0b1828);border-radius:22px;padding:34px 32px}
-#pzauth .m{width:44px;height:44px;border-radius:12px;background:#ff5c8a;color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:22px}
-#pzauth h1{font-size:26px;letter-spacing:-.03em;margin:0 0 6px;line-height:1.15}
-#pzauth p{margin:0 0 20px;color:light-dark(#5e6c7f,#8fa2b7)}
-#pzauth button,#pzauth input{font:inherit;width:100%;min-height:46px;border-radius:999px;padding:0 18px;box-sizing:border-box}
-#pzauth button{border:0;background:#0a2540;color:#fff;font-weight:500;cursor:pointer}
+#pzauth *{box-sizing:border-box}#pzauth .pzhd,#pzauth .pzcol,#pzauth .pznote{border:0;background:none;box-shadow:none}
+#pzauth .pzhd{width:min(360px,100%);display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+#pzauth .pzmk{width:32px;height:32px;border-radius:9px;background:#ff5c8a;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12.5px}
+#pzauth .pzcol{width:min(360px,100%);margin:auto 0;padding:40px 0}
+#pzauth h1{font-size:34px;letter-spacing:-.035em;margin:0 0 8px;line-height:1.1}
+#pzauth p{margin:0 0 28px;color:light-dark(#4c5b6e,#9db0c4)}
+#pzauth button,#pzauth input{font:inherit;width:100%;min-height:50px;border-radius:999px;padding:0 20px;box-sizing:border-box}
+#pzauth button{border:0;background:#0a2540;color:#fff;font-weight:500;cursor:pointer;transition:background .15s,transform .1s}
+#pzauth button:hover{background:#13355a}#pzauth button:active{transform:scale(.985)}
+@media (prefers-color-scheme:dark){#pzauth button{background:#e9f0f8;color:#0a1d33}#pzauth button:hover{background:#fff}}
 #pzauth button.alt{background:light-dark(#eef1f5,#112135);color:inherit}
-#pzauth input{border:1px solid light-dark(#d5dbe3,#24384f);background:transparent;color:inherit;margin:0 0 10px}
-#pzauth label{display:block;font-size:13.5px;margin:0 0 6px;color:light-dark(#5e6c7f,#8fa2b7)}
-#pzauth .or{display:flex;align-items:center;gap:10px;margin:18px 0;color:light-dark(#5e6c7f,#8fa2b7);font-size:13px}
-#pzauth .or::before,#pzauth .or::after{content:'';flex:1;height:1px;background:light-dark(#e6eaf0,#16283c)}
-#pzauth .msg{margin:14px 0 0;font-size:14px;min-height:1.2em}#pzauth .msg.err{color:light-dark(#c4245c,#ff8fb0)}
-#pzauth .gi{display:flex;align-items:center;justify-content:center;gap:10px}
-#pzauth :focus-visible{outline:2px solid #ff5c8a;outline-offset:2px}
-</style><div class="c" role="dialog" aria-labelledby="pzt"><div class="m">PZ</div><div id="pzb"></div></div>`;
+#pzauth button.pzlnk{background:none;color:inherit;min-height:44px;width:auto;padding:0 4px;margin:12px auto 0;display:block;text-decoration:underline;text-underline-offset:3px;text-decoration-color:light-dark(#b8c2cf,#3a5068);font-weight:400;font-size:15px}
+#pzauth button.pzlnk:hover{text-decoration-color:currentColor}
+#pzauth input{border:1.5px solid light-dark(#cfd7e1,#2a4058);background:transparent;color:inherit;margin:0 0 10px}
+#pzauth input:focus{border-color:#ff5c8a;outline:none}
+#pzauth label{display:block;font-size:14px;margin:0 0 6px;color:light-dark(#4c5b6e,#9db0c4)}
+#pzauth form{margin-top:20px}
+#pzauth .msg{margin:14px 0 0;font-size:14.5px;min-height:1.2em;text-align:center}#pzauth .msg.err{color:light-dark(#c4245c,#ff8fb0)}
+#pzauth .gi{display:flex;align-items:center;justify-content:center;gap:12px}
+#pzauth .gi svg{background:#fff;border-radius:50%;padding:3px;box-sizing:content-box}
+#pzauth .pznote{width:min(360px,100%);font-size:14px;color:light-dark(#5e6c7f,#8fa2b7);text-align:center;margin:0}
+#pzauth :focus-visible{outline:2px solid #ff5c8a;outline-offset:3px}
+</style><div class="pzhd"><span class="pzmk">PZ</span><span>${esc(cfg.companyName || 'PlayZense Global')}</span></div><div class="pzcol" role="dialog" aria-labelledby="pzt"><div id="pzb"></div></div><p class="pznote" id="pzn"></p>`;
   document.body.appendChild(el);
   const b = el.querySelector('#pzb');
   return {
-    show(html) { el.hidden = false; b.innerHTML = html; b.querySelector('input,button')?.focus(); return b },
+    show(html, note = '') { el.hidden = false; b.innerHTML = html; el.querySelector('#pzn').textContent = note; b.querySelector('input')?.focus(); return b },
     hide() { el.hidden = true },
     msg(t, err) { const m = b.querySelector('.msg'); if (m) { m.textContent = t; m.className = 'msg' + (err ? ' err' : '') } }
   };
 })();
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NAME = esc(cfg.companyName || 'PlayZense Global');
 
 if (!cfg.apiKey) {
@@ -52,20 +60,24 @@ if (cfg.emulator) { A.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disab
 /* ---------- sign-in ---------- */
 const LINK_KEY = 'pz-signin-email';
 function signInScreen(note) {
-  const b = ui.show(`<h1 id="pzt">Sign in to ${NAME}</h1><p>${note ? esc(note) : 'Use your work Google account, or get a sign-in link by email.'}</p>
-  <button id="pzg" class="gi"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1124 12c3 0 5.8 1.2 7.9 3l5.7-5.7A20 20 0 1044 24c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0124 12c3 0 5.8 1.2 7.9 3l5.7-5.7A20 20 0 006.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0112.7 28l-6.5 5A20 20 0 0024 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 01-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>Continue with Google</button>
-  ${cfg.emailLink === false ? '' : `<div class="or">or</div><form id="pzf"><label for="pze">Work email</label><input id="pze" type="email" autocomplete="email" required placeholder="you@${esc(cfg.domain || 'company.com')}"><button class="alt" type="submit">Email me a sign-in link</button></form>`}<p class="msg" role="status"></p>`);
+  const em = cfg.emailLink !== false;
+  const b = ui.show(`<h1 id="pzt">Sign in</h1><p>${note ? esc(note) : 'Use your PlayZense Google account.'}</p>
+  <button id="pzg" class="gi"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1124 12c3 0 5.8 1.2 7.9 3l5.7-5.7A20 20 0 1044 24c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0124 12c3 0 5.8 1.2 7.9 3l5.7-5.7A20 20 0 006.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0112.7 28l-6.5 5A20 20 0 0024 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 01-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg><span>Continue with Google</span></button>
+  ${em ? `<button class="pzlnk" id="pzm" type="button">Use an email link instead</button>
+  <form id="pzf" hidden><label for="pze">Work email</label><input id="pze" type="email" autocomplete="email" required placeholder="you@${esc(cfg.domain || 'company.com')}"><button class="alt" type="submit">Email me a sign-in link</button></form>` : ''}<p class="msg" role="status"></p>`,
+  'No sign-up needed. Not on a PlayZense account? Ask an admin to invite you.');
   b.querySelector('#pzg').onclick = async () => {
     try { ui.msg('Opening Google…'); await A.signInWithPopup(auth, new A.GoogleAuthProvider()) }
     catch (e) { ui.msg(e?.code === 'auth/popup-closed-by-user' ? '' : e?.code === 'auth/popup-blocked' ? 'Your browser blocked the Google window. Allow pop-ups for this site and try again.' : 'Google sign-in didn’t work. Try again.', true) }
   };
-  const f = b.querySelector('#pzf');
+  const f = b.querySelector('#pzf'), m = b.querySelector('#pzm');
+  if (m) m.onclick = () => { m.hidden = true; f.hidden = false; f.querySelector('#pze').focus() };
   if (f) f.onsubmit = async ev => {
     ev.preventDefault(); const email = b.querySelector('#pze').value.trim().toLowerCase();
     try {
       await A.sendSignInLinkToEmail(auth, email, { url: location.origin + location.pathname, handleCodeInApp: true });
       try { localStorage.setItem(LINK_KEY, email) } catch { }
-      ui.show(`<h1 id="pzt">Check your email</h1><p>We sent a sign-in link to <b>${esc(email)}</b>. Open it on this device to finish signing in. The link works once.</p><button class="alt" id="pzback">Use another way</button>`).querySelector('#pzback').onclick = () => signInScreen();
+      ui.show(`<h1 id="pzt">Check your email</h1><p>We sent a sign-in link to <b>${esc(email)}</b>. Open it on this device. It works once.</p><button class="pzlnk" id="pzback" type="button">Back to sign in</button>`).querySelector('#pzback').onclick = () => signInScreen();
     } catch (e) { ui.msg(e?.code === 'auth/invalid-email' ? 'Check the email address.' : 'We couldn’t send the link. Try again in a minute.', true) }
   };
 }
@@ -74,7 +86,7 @@ async function finishEmailLink() {
   let email = ''; try { email = localStorage.getItem(LINK_KEY) || '' } catch { }
   if (!email) {
     email = await new Promise(res => {
-      const b = ui.show(`<h1 id="pzt">Confirm your email</h1><p>For security, type the email address the sign-in link was sent to.</p><form id="pzc"><label for="pzce">Email</label><input id="pzce" type="email" required autocomplete="email"><button type="submit">Sign in</button></form><p class="msg" role="status"></p>`);
+      const b = ui.show(`<h1 id="pzt">Confirm your email</h1><p>Type the address the sign-in link was sent to.</p><form id="pzc"><label for="pzce">Email</label><input id="pzce" type="email" required autocomplete="email"><button type="submit">Sign in</button></form><p class="msg" role="status"></p>`);
       b.querySelector('#pzc').onsubmit = ev => { ev.preventDefault(); res(b.querySelector('#pzce').value.trim().toLowerCase()) };
     });
   }
@@ -91,7 +103,7 @@ async function resolveAccess(u) {
   let snap;
   try { snap = await F.getDoc(rolesRef) }
   catch (e) {
-    const b = ui.show(`<h1 id="pzt">You don’t have access yet</h1><p>You’re signed in as <b>${esc(email)}</b>, but this address hasn’t been invited to ${NAME}. Ask an admin to add it under <b>Admin › Invite &amp; access</b>, then sign in again.</p><button class="alt" id="pzo">Sign out</button>`);
+    const b = ui.show(`<h1 id="pzt">No access yet</h1><p><b>${esc(email)}</b> hasn’t been invited. Ask an admin to invite you, then sign in again.</p><button class="alt" id="pzo">Use another account</button>`);
     b.querySelector('#pzo').onclick = () => A.signOut(auth); return null;
   }
   if (!snap.exists()) {
@@ -320,7 +332,7 @@ let started = false;
 A.onAuthStateChanged(auth, async u => {
   if (!u) { if (started) location.reload(); return signInScreen() }
   if (started) return;
-  ui.show(`<h1 id="pzt">Signing you in…</h1><p>Checking your access to ${NAME}.</p>`);
+  ui.show(`<h1 id="pzt">Signing you in…</h1><p>One moment.</p>`);
   const acc = await resolveAccess(u);
   if (!acc) return;
   started = true;
