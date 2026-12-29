@@ -106,4 +106,28 @@ async function send(t, { from, fromName, to, subject, text, html, threadId, inRe
     `--${bnd}`, 'Content-Type: text/html; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', b64(html), `--${bnd}--`, ''].join('\r\n');
   return gm(t, 'messages/send', { method: 'POST', body: JSON.stringify({ raw: Buffer.from(raw).toString('base64url'), ...(threadId ? { threadId } : {}) }) });
 }
-module.exports = { useReq, oidcInfo, saToken, configured, getDoc, listDocs, patchDoc, delDoc, adminFrom, gmailToken, gm, send, CLIENT_ID, toV };
+
+/* ---- Firebase sign-in tokens (for the emailed code and passkeys) ---- */
+// Signs a Firebase custom token as the service account, through Google's IAM signJwt (no key file).
+async function customToken(uid, claims) {
+  const t = await saToken(), now = Math.floor(Date.now() / 1000);
+  const payload = { iss: WIF.sa, sub: WIF.sa, aud: 'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit', iat: now, exp: now + 3600, uid, ...(claims ? { claims } : {}) };
+  const r = await fetch(`https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${encodeURIComponent(WIF.sa)}:signJwt`, { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ payload: JSON.stringify(payload) }) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw err('Google wouldn’t sign the sign-in token: ' + (j.error?.message || r.status), 'sign');
+  return j.signedJwt;
+}
+// Admin access to Firebase Authentication users.
+async function idt(path, body) {
+  const t = await saToken();
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${PROJECT}/${path}`, { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw err('Firebase Authentication: ' + (j.error?.message || r.status), 'idt'); return j;
+}
+// The Firebase user for an email: the existing one (so Google and code sign-ins share an account), or a new one.
+async function userForEmail(email) {
+  const f = await idt('accounts:lookup', { email: [email] });
+  let u = f.users?.[0];
+  if (!u) { const c = await idt('accounts', { email, emailVerified: true }); return c.localId }
+  if (!u.emailVerified) await idt('accounts:update', { localId: u.localId, emailVerified: true });
+  return u.localId;
+}
+module.exports = { customToken, idt, userForEmail, useReq, oidcInfo, saToken, configured, getDoc, listDocs, patchDoc, delDoc, adminFrom, gmailToken, gm, send, CLIENT_ID, toV };
