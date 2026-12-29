@@ -76,23 +76,15 @@ const patchDoc = (p, data) => fs(`${p}?${Object.keys(data).map(k => 'updateMask.
 const delDoc = p => fs(p, { method: 'DELETE' });
 
 /* ---- who is calling: verifies the Firebase sign-in and checks they're an admin ---- */
-// Same access test as firestore.rules: an admin, an invited email, or the company domain.
-function access(roles, email, uid) {
-  const me = roles?.ids?.[email] || uid, admin = (roles?.admins || []).includes(me);
-  const member = admin || (roles?.emails || []).includes(email) || (roles?.domains || []).includes(email.split('@')[1]) || (!!roles && email === String(roles.owner || '').toLowerCase());
-  return { me, admin, member };
-}
-/* ---- who is calling: verifies the Firebase sign-in ---- */
-async function userFrom(req) {
+async function adminFrom(req) {
   const id = (req.headers.authorization || '').replace(/^Bearer /, '');
   if (!id) return null;
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${API_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Referer: 'https://playzense-hub.vercel.app/' }, body: JSON.stringify({ idToken: id }) });
   const j = await r.json().catch(() => ({})); const u = j.users?.[0]; if (!r.ok || !u || !u.emailVerified) return null;
   const roles = await getDoc('org/roles'); const email = String(u.email || '').toLowerCase();
-  const a = access(roles, email, u.localId);
-  return a.member ? { uid: u.localId, email, name: u.displayName || '', ...a } : null;
+  const me = roles?.ids?.[email] || u.localId;
+  return (roles?.admins || []).includes(me) ? { me, email } : null;
 }
-async function adminFrom(req) { const u = await userFrom(req); return u?.admin ? { me: u.me, email: u.email } : null }
 /* ---- Gmail through the saved permission ---- */
 async function gmailToken() {
   const g = await getDoc('srv/gmail'); if (!g?.rt) throw Object.assign(new Error('Background sending isn’t connected to Gmail yet.'), { code: 'not_connected' });
@@ -114,28 +106,4 @@ async function send(t, { from, fromName, to, subject, text, html, threadId, inRe
     `--${bnd}`, 'Content-Type: text/html; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', b64(html), `--${bnd}--`, ''].join('\r\n');
   return gm(t, 'messages/send', { method: 'POST', body: JSON.stringify({ raw: Buffer.from(raw).toString('base64url'), ...(threadId ? { threadId } : {}) }) });
 }
-
-/* ---- Firebase sign-in tokens (for the emailed code and passkeys) ---- */
-// Signs a Firebase custom token as the service account, through Google's IAM signJwt (no key file).
-async function customToken(uid, claims) {
-  const t = await saToken(), now = Math.floor(Date.now() / 1000);
-  const payload = { iss: WIF.sa, sub: WIF.sa, aud: 'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit', iat: now, exp: now + 3600, uid, ...(claims ? { claims } : {}) };
-  const r = await fetch(`https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${encodeURIComponent(WIF.sa)}:signJwt`, { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ payload: JSON.stringify(payload) }) });
-  const j = await r.json().catch(() => ({})); if (!r.ok) throw err('Google wouldn’t sign the sign-in token: ' + (j.error?.message || r.status), 'sign');
-  return j.signedJwt;
-}
-// Admin access to Firebase Authentication users.
-async function idt(path, body) {
-  const t = await saToken();
-  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${PROJECT}/${path}`, { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  const j = await r.json().catch(() => ({})); if (!r.ok) throw err('Firebase Authentication: ' + (j.error?.message || r.status), 'idt'); return j;
-}
-// The Firebase user for an email: the existing one (so Google and code sign-ins share an account), or a new one.
-async function userForEmail(email) {
-  const f = await idt('accounts:lookup', { email: [email] });
-  let u = f.users?.[0];
-  if (!u) { const c = await idt('accounts', { email, emailVerified: true }); return c.localId }
-  if (!u.emailVerified) await idt('accounts:update', { localId: u.localId, emailVerified: true });
-  return u.localId;
-}
-module.exports = { access, userFrom, err, customToken, idt, userForEmail, useReq, oidcInfo, saToken, configured, getDoc, listDocs, patchDoc, delDoc, adminFrom, gmailToken, gm, send, CLIENT_ID, toV };
+module.exports = { useReq, oidcInfo, saToken, configured, getDoc, listDocs, patchDoc, delDoc, adminFrom, gmailToken, gm, send, CLIENT_ID, toV };
