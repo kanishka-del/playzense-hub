@@ -7,10 +7,8 @@ module.exports = async (req, res) => {
   const cfg = G.configured();
   // ?check=1: is the keyless Google sign-in working? Shows only what the Vercel token says about itself.
   if (req.method === 'GET' && /[?&]check=1/.test(req.url || '')) {
-    let google = 'ok', signing = 'ok', users = 'ok'; try { await G.saToken() } catch (e) { google = e.message }
-    try { await G.customToken('selftest') } catch (e) { signing = e.message }
-    try { await G.idt('accounts:lookup', { email: ['nobody@example.invalid'] }) } catch (e) { users = e.message }
-    return res.status(200).json({ configured: cfg, vercel: G.oidcInfo(), google, signing, users });
+    let google = 'ok'; try { await G.saToken() } catch (e) { google = e.message }
+    return res.status(200).json({ configured: cfg, vercel: G.oidcInfo(), google });
   }
   if (!cfg.sa) return res.status(200).json({ configured: cfg, connected: null, admin: null });
   let who = null;
