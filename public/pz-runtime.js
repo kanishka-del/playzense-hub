@@ -211,7 +211,7 @@ async function mailToken(force) {
 }
 const b64u = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') };
 const hdr = v => /^[\x20-\x7e]*$/.test(v) ? v : '=?UTF-8?B?' + btoa(String.fromCharCode(...new TextEncoder().encode(v))) + '?=';
-async function sendMail({ to, subject, text, html, replyTo, fromName, headers }) {
+async function sendMail({ to, subject, text, html, replyTo, fromName, headers, threadId }) {
   const addr = String(to || '').trim();
   if (!/^[^@\s<>,]+@[^@\s<>,]+\.[a-z]{2,}$/i.test(addr)) throw new Error('That email address doesn’t look right: ' + addr);
   const bnd = 'pz' + Math.random().toString(36).slice(2);
@@ -222,7 +222,7 @@ async function sendMail({ to, subject, text, html, replyTo, fromName, headers })
     `--${bnd}`, 'Content-Type: text/html; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', btoa(String.fromCharCode(...new TextEncoder().encode(html || text))).replace(/.{76}/g, '$&\r\n'), `--${bnd}--`, ''].filter((l, i, a) => l !== '' || a.slice(0, i).some(x => x.startsWith('Content-Type: multipart'))).join('\r\n');
   for (let i = 0; i < 2; i++) {
     const t = await mailToken(i > 0);
-    const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw: b64u(raw) }) });
+    const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ raw: b64u(raw), ...(threadId ? { threadId } : {}) }) });
     if (r.status === 401 && i === 0) { mtok = null; continue }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
@@ -230,8 +230,32 @@ async function sendMail({ to, subject, text, html, replyTo, fromName, headers })
       const e = new Error(/has not been used|is disabled|SERVICE_DISABLED/i.test(m) ? 'Gmail sending isn’t switched on for this hub yet. Ask the owner to enable the Gmail API in Google Cloud.' : (m || `Gmail returned an error (${r.status}).`));
       e.code = /has not been used|is disabled|SERVICE_DISABLED/i.test(m) ? 'not_configured' : 'google_error'; throw e;
     }
-    return { id: j.id };
+    return { id: j.id, threadId: j.threadId };
   }
+}
+
+
+/* Background sending: the server keeps a lasting Gmail permission so sequences can send while the hub is closed. */
+async function api(path, opt = {}) {
+  const t = await auth.currentUser?.getIdToken();
+  const r = await fetch(path, { ...opt, headers: { 'Content-Type': 'application/json', ...(t ? { Authorization: 'Bearer ' + t } : {}), ...(opt.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok && !j.configured) { const e = new Error(j.error || 'The hub server returned an error (' + r.status + ').'); e.code = 'server'; throw e }
+  return j;
+}
+async function connectGmailBg(name) {
+  if (!cfg.googleClientId) throw new Error('Google isn’t set up for this hub yet.');
+  await loadGis();
+  const code = await new Promise((res, rej) => {
+    const c = google.accounts.oauth2.initCodeClient({
+      client_id: cfg.googleClientId, ux_mode: 'popup', login_hint: auth.currentUser?.email || '',
+      scope: 'https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/gmail.readonly',
+      callback: r => r.error ? rej(new Error('Gmail access wasn’t given.')) : res(r.code),
+      error_callback: () => rej(new Error('The Google window was closed or blocked. Allow pop-ups for this site and try again.'))
+    });
+    c.requestCode();
+  });
+  return api('/api/gauth', { method: 'POST', body: JSON.stringify({ code, name }) });
 }
 
 const enc = encodeURIComponent, SH = 'https://sheets.googleapis.com/v4/spreadsheets/';
@@ -272,6 +296,10 @@ window.PZ = {
   roles: null, email: '', config: { ownerEmail: OWNER, domain: cfg.domain || '' },
   googleReady: () => !!cfg.googleClientId,
   sendMail: o => sendMail(o),
+  bgStatus: () => api('/api/gauth'),
+  bgConnect: n => connectGmailBg(n),
+  bgDisconnect: () => api('/api/gauth', { method: 'DELETE' }),
+  seqRun: () => api('/api/seq', { method: 'POST', body: '{}' }),
   canMail: () => !!cfg.googleClientId,
   async importRaw(json) {
     const entries = Object.entries(json || {}).filter(([p]) => p.split('/').length % 2 === 0 && p !== 'org/roles');
