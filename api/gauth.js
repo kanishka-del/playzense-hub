@@ -3,7 +3,13 @@
 const G = require('./_g');
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  G.useReq(req);
   const cfg = G.configured();
+  // ?check=1: is the keyless Google sign-in working? Shows only what the Vercel token says about itself.
+  if (req.method === 'GET' && /[?&]check=1/.test(req.url || '')) {
+    let google = 'ok'; try { await G.saToken() } catch (e) { google = e.message }
+    return res.status(200).json({ configured: cfg, vercel: G.oidcInfo(), google });
+  }
   if (!cfg.sa) return res.status(200).json({ configured: cfg, connected: null, admin: null });
   let who = null;
   try { who = await G.adminFrom(req) } catch (e) { return res.status(500).json({ error: e.message, configured: cfg }) }

@@ -79,6 +79,7 @@ async function run({ max = 40 } = {}) {
 }
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  G.useReq(req);
   const cfg = G.configured();
   if (!cfg.sa || !cfg.secret) return res.status(200).json({ ok: false, configured: cfg, error: 'Background sending isn’t set up in Vercel yet.' });
   const cron = cfg.cron && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET;
