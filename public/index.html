@@ -1011,111 +1011,6 @@ body.docked .cn{height:calc(100vh - 140px)!important}
 .ptl{display:flex;flex-direction:column;gap:12px;max-width:860px}
 .ptc{display:flex;gap:14px;padding:16px 18px!important}.ptb{flex:1;display:flex;flex-direction:column;gap:3px}.ptb p{margin:6px 0 0;color:var(--ink)}.ptx{margin-top:10px;gap:8px}
 @media(max-width:1000px){.pfg{grid-template-columns:1fr}.pfil{position:static}}
-/* ---------- Operations 2: spaces tree in the sidebar ---------- */
-.opsx{margin:6px 0 4px;padding:6px 0 2px;border-top:1px solid var(--sbln,rgba(255,255,255,.1))}
-.opsh{display:flex;align-items:center;gap:4px;padding:0 4px 2px 0}
-.opsx .opsr{display:flex;align-items:center;gap:2px;min-height:32px;border-radius:8px;position:relative}
-.opsx .opsr:hover{background:var(--sbhv,rgba(255,255,255,.06))}
-.opsx .opsl{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:8px;color:var(--sbtx,#e7e9ee);text-decoration:none;font-size:14px;line-height:1.2}
-.opsx .opsl.all{padding-left:10px;font-weight:500}
-.opsx .opsl.on{background:var(--sbon,rgba(255,255,255,.12));color:#fff;font-weight:600}
-.opsx .opsn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.opsx .opsl em{font-style:normal;font-size:12px;color:var(--sbmu,#9aa1ad);font-variant-numeric:tabular-nums}
-.opsx .opst{flex:none;width:22px;height:28px;display:grid;place-items:center;border:0;background:none;color:var(--sbmu,#9aa1ad);border-radius:6px;cursor:pointer;padding:0}
-.opsx .opst svg{width:13px;height:13px;transition:transform .15s}
-.opsx .opst.open svg{transform:rotate(90deg)}
-.opsx .opst:hover{color:#fff;background:var(--sbhv,rgba(255,255,255,.08))}
-.opsx .opsm{flex:none;width:26px;height:26px;border:0;background:none;color:var(--sbmu,#9aa1ad);border-radius:6px;cursor:pointer;font-size:15px;line-height:1;opacity:0;transition:opacity .12s}
-.opsx .opsm.v{opacity:1;font-size:18px}
-.opsx .opsr:hover .opsm,.opsx .opsm:focus-visible{opacity:1}
-.opsx .opsm:hover{color:#fff;background:var(--sbhv,rgba(255,255,255,.1))}
-@media (hover:none){.opsx .opsm{opacity:1}}
-.opsx .opsk{padding-left:14px;margin-left:10px;border-left:1px solid var(--sbln,rgba(255,255,255,.1))}
-.opsx .opsi{flex:none;width:20px;height:20px;border-radius:6px;background:var(--c);color:#fff;font:700 11px/20px inherit;text-align:center;font-style:normal}
-.opsx svg{width:15px;height:15px;flex:none;color:var(--sbmu,#9aa1ad)}
-.opsx .li .opsl{padding-left:10px}
-.opsx .opsdot{width:6px;height:6px;border-radius:50%;background:var(--sbmu,#9aa1ad);flex:none;opacity:.7}
-.opsx .opsl.on .opsdot{background:#fff;opacity:1}
-.opsx .opse{margin:2px 0 6px 10px;font-size:12.5px;color:var(--sbmu,#9aa1ad)}
-.oploc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-
-/* colour picker in dialogs */
-.opscol{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-.opscol legend{font-size:13px;margin-bottom:6px;color:var(--mute)}
-.opscol label{position:relative;cursor:pointer}
-.opscol input{position:absolute;opacity:0;width:1px;height:1px}
-.opscol span{display:block;width:28px;height:28px;border-radius:8px;background:var(--c);outline:2px solid transparent;outline-offset:2px}
-.opscol input:checked+span{outline-color:var(--ink)}
-.opscol input:focus-visible+span{outline-color:var(--pinkink,#c43)}
-.opswf{display:grid;gap:8px;margin:0 0 12px}
-.opswr{display:grid;grid-template-columns:1fr 44px 130px 34px;gap:8px;align-items:center}
-.opswr input[type=color]{padding:4px;width:44px;cursor:pointer}
-.opswr input,.opswr select{min-height:38px;border:1px solid var(--glb);border-radius:10px;padding:0 10px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px}
-@media (max-width:520px){.opswr{grid-template-columns:1fr 44px 34px}.opswr select{grid-column:1/3}}
-
-/* ---------- Timeline ---------- */
-.otl-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 12px}
-.otl{overflow-x:auto;border:1px solid var(--glb);border-radius:14px;background:var(--panel)}
-.otl-h,.otl-r{display:grid;grid-template-columns:200px repeat(var(--n),minmax(34px,1fr));min-width:calc(200px + var(--n) * 34px)}
-.otl-h{position:sticky;top:0;background:var(--soft,var(--panel));border-bottom:1px solid var(--sep,var(--glb));z-index:1}
-.otl-lane{padding:8px 12px;font-size:13px;color:var(--mute);position:sticky;left:0;background:inherit}
-.otl-d{text-align:center;padding:6px 0;font-size:12px;color:var(--mute);border-left:1px solid var(--sep,var(--glb));display:flex;flex-direction:column;line-height:1.15}
-.otl-d b{font-weight:600;color:var(--ink)}.otl-d i{font-style:normal;font-size:11px}
-.otl-d.we{background:color-mix(in srgb,var(--mute) 6%,transparent)}
-.otl-d.now b{color:#fff;background:var(--pinkink,#c43);border-radius:999px;width:24px;height:24px;line-height:24px;margin:0 auto}
-.otl-g{border-bottom:1px solid var(--sep,var(--glb))}.otl-g:last-child{border-bottom:0}
-.otl-who{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:600;font-size:14px;position:sticky;left:0;width:max-content}
-.otl-who em{font-style:normal;font-weight:400;color:var(--mute);font-size:12.5px}
-.otl-r{min-height:34px;align-items:center}
-.otl-b{grid-row:1;height:26px;margin:4px 2px;border:0;border-radius:7px;background:color-mix(in srgb,var(--c) 22%,var(--panel));color:var(--ink);border-left:3px solid var(--c);font:500 13px/26px inherit;text-align:left;padding:0 8px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
-.otl-b span{overflow:hidden;text-overflow:ellipsis}
-.otl-b:hover{background:color-mix(in srgb,var(--c) 34%,var(--panel))}
-.otl-b.done{opacity:.55;text-decoration:line-through}
-.otl-lb{grid-row:1;align-self:center;padding:0 8px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.otl-lb.done{color:var(--mute);text-decoration:line-through}
-
-/* ---------- Mind map ---------- */
-.omm{overflow:auto;padding:18px 8px 24px;border:1px solid var(--glb);border-radius:14px;background:var(--panel)}
-.omm ul{list-style:none;margin:0;padding:0}
-.omm li{display:flex;align-items:center;position:relative}
-.omm li>ul{display:flex;flex-direction:column;margin-left:34px;position:relative;padding:2px 0}
-.omm li>ul::before{content:"";position:absolute;left:-17px;top:0;width:17px;height:50%;border-bottom:1.5px solid var(--glb)}
-.omm li>ul>li{padding:3px 0 3px 16px}
-.omm li>ul>li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--glb)}
-.omm li>ul>li:first-child::before{top:50%}.omm li>ul>li:last-child::before{bottom:50%}
-.omm li>ul>li:only-child::before{display:none}
-.omm li>ul>li::after{content:"";position:absolute;left:0;top:50%;width:16px;border-top:1.5px solid var(--glb)}
-.mmw{display:flex;align-items:center;gap:4px;flex:none}
-.mmn{display:inline-flex;align-items:center;gap:8px;max-width:280px;min-height:34px;padding:6px 12px;border-radius:10px;border:1px solid var(--glb);background:var(--panel);color:var(--ink);font:500 14px/1.25 inherit;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mmn:hover{border-color:var(--mute)}
-.mmn.root{background:var(--ink);color:var(--onink,#fff);border-color:var(--ink);font-weight:700;cursor:default}
-.mmn.pj{font-weight:600;background:var(--soft,var(--panel))}
-.mmn.pj em{font-style:normal;font-weight:400;color:var(--mute);font-size:12.5px}
-.mmn.t i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.mmn.t.done{color:var(--mute);text-decoration:line-through}
-.mmn.more{cursor:default;color:var(--mute);border-style:dashed}
-.mmx{width:26px;height:26px;border-radius:50%;border:1px solid var(--glb);background:var(--panel);color:var(--mute);font-size:12px;cursor:pointer;flex:none;padding:0}
-.mmx:hover{color:var(--ink);border-color:var(--mute)}
-
-/* ---------- Activity ---------- */
-.opsact{display:grid;gap:22px;max-width:860px}
-.opsact h3{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 8px}
-.opsact ol,.wpact ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.opsact li,.wpact li{display:flex;gap:12px;padding:10px 12px;border-radius:12px;align-items:flex-start}
-.opsact li:hover{background:var(--soft,transparent)}
-.opsact li p,.wpact li p{margin:0 0 2px;line-height:1.45}
-.opsq{color:var(--mute)}
-.opsact .wlink,.wpact .wlink{font-weight:600}
-
-/* ---------- full-page task ---------- */
-.wpanel.full{position:fixed!important;inset:16px 20px!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;z-index:70;display:grid!important;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr)}
-.wpanel.full>header{grid-column:1/-1}
-.wpanel.full>.wpb{overflow:auto;padding-left:max(24px,calc((100% - 760px)/2));padding-right:24px}
-.wpanel.full>*:not(header):not(.wpb):not(.wpact){grid-column:1}
-.wpact{grid-column:2;grid-row:2/span 9;overflow:auto;border-left:1px solid var(--glb);padding:16px 16px 24px;background:var(--soft,transparent)}
-.wpact h3{margin:0 0 10px;font-size:15px}
-@media (max-width:900px){.wpanel.full{inset:0!important;border-radius:0;grid-template-columns:1fr}.wpact{grid-column:1;grid-row:auto;border-left:0;border-top:1px solid var(--glb)}}
-@media (max-width:700px){.otl-h,.otl-r{grid-template-columns:116px repeat(var(--n),minmax(34px,1fr));min-width:calc(116px + var(--n) * 34px)}.otl-who span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2690,9 +2585,8 @@ const INV_ACT=({
    onb/<uid>.aq[id]             automation steps a staff member triggered, applied by the next admin to open the hub
    org/wm                       workflow statuses, custom fields, templates, automations, saved views (admins) */
 const WF_DEF=[{k:'todo',n:'To do',c:'#8b93a1',t:'open'},{k:'doing',n:'In progress',c:'#5b5bd6',t:'active'},{k:'pending',n:'Pending',c:'#f0700f',t:'active'},{k:'client',n:'Client review',c:'#e2a400',t:'active'},{k:'internal',n:'Internal review',c:'#b04fcf',t:'active'},{k:'done',n:'Complete',c:'#2f9e62',t:'done'}];
-const WFG=()=>Array.isArray(S.wm?.wf)&&S.wm.wf.length?S.wm.wf:WF_DEF;
-const WF=()=>opsWF();
-const wst=k=>WF().find(s=>s.k===k)||opsAllWF().find(s=>s.k===k)||(k==='done'?WF().find(s=>s.t==='done'):null)||WF()[0];
+const WF=()=>Array.isArray(S.wm?.wf)&&S.wm.wf.length?S.wm.wf:WF_DEF;
+const wst=k=>WF().find(s=>s.k===k)||(k==='done'?WF().find(s=>s.t==='done'):null)||WF()[0];
 const wDone=k=>wst(k).t==='done';
 const WPRI={urgent:{n:'Urgent',c:'#e5484d',o:0},high:{n:'High',c:'#f5a524',o:1},normal:{n:'Normal',c:'#3e63dd',o:2},low:{n:'Low',c:'#8b8d98',o:3}};
 const WCF_T=[['text','Text'],['number','Number'],['money','Money (LKR)'],['date','Date'],['drop','Dropdown'],['check','Checkbox'],['url','Link'],['people','Person']];
@@ -2902,7 +2796,7 @@ function wkPanel(){const t=WK.open&&wkFind(WK.open);if(!t)return'';const L=allTa
 
 /* ---- the page ---- */
 VIEWS.work=()=>{const g=guard();if(g)return g;wkRunQueue();{const q=new URLSearchParams(location.hash.split('?')[1]||'');if(q.get('t')){WK.open=q.get('t');history.replaceState(null,'','#work')}}const v=WK.view,sel=WK.sel.size;setTimeout(wkGrowTitle,0);
- const body=v==='board'?wkBoard():v==='table'?wkTable():v==='calendar'?wkCal():v==='gantt'?wkGantt():v==='workload'?wkWorkload():v==='time'?wkTime():v==='dash'?wkDash():OPSV[v]?OPSV[v]():wkList();
+ const body=v==='board'?wkBoard():v==='table'?wkTable():v==='calendar'?wkCal():v==='gantt'?wkGantt():v==='workload'?wkWorkload():v==='time'?wkTime():v==='dash'?wkDash():wkList();
  const req=S.realAdmin?wkRequests():[];
  return top('Tasks',`${allTasks().filter(t=>!wDone(t.s)).length} open across ${projs().filter(p=>p.status!=='done').length} projects`,S.realAdmin&&req.length?`<button class="btn" data-act="wkReqs">${req.length} request${req.length>1?'s':''}</button>`:'<button class="btn" data-act="wkRequestForm">Request work</button>')+
  `<div class="wk">${wkBar()}<div id="wk-body">${body}</div></div>${sel?`<div class="wbulk glass" role="toolbar" aria-label="Bulk actions"><b>${sel} selected</b><button class="btn s" data-act="wkBulk" data-id="status">Status</button><button class="btn s" data-act="wkBulk" data-id="as">Assign</button><button class="btn s" data-act="wkBulk" data-id="pri">Priority</button><button class="btn s" data-act="wkBulk" data-id="due">Due date</button><button class="btn s" data-act="wkBulk" data-id="tag">Tag</button><button class="btn s" data-act="wkBulk" data-id="move">Move</button><button class="btn s" data-act="wkBulk" data-id="del">Delete</button><button class="ib s" data-act="wkBulkClear" aria-label="Clear selection">✕</button></div>`:''}<div id="wk-panel">${wkPanel()}</div>`};
@@ -2910,7 +2804,7 @@ let wkPT=0;function wkPatchSoon(){clearTimeout(wkPT);wkPT=setTimeout(()=>{if(rou
 function wkPatch(){const b=$('#wk-body');if(!b)return;const a=document.activeElement,inBody=a&&b.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName),inPanel=a&&$('#wk-panel')?.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName);
  const busy=[...b.querySelectorAll('form.wadd')].some(f=>f.querySelector('input[name=t]')?.value||(f.dataset.q&&f.dataset.q!=='{}')||f.querySelector('.wqd')?.value)||document.querySelector('.wmenu');
  if(busy&&!inBody){clearTimeout(WK.busyT);WK.busyT=setTimeout(wkPatchSoon,1500)}
- if(!inBody&&!busy){const sx=b.querySelector('.wgsc')?.scrollLeft,sy=b.querySelector('.wtablewrap')?.scrollTop;const v=WK.view;b.innerHTML=v==='board'?wkBoard():v==='table'?wkTable():v==='calendar'?wkCal():v==='gantt'?wkGantt():v==='workload'?wkWorkload():v==='time'?wkTime():v==='dash'?wkDash():OPSV[v]?OPSV[v]():wkList();if(sx)b.querySelector('.wgsc').scrollLeft=sx;if(sy)b.querySelector('.wtablewrap').scrollTop=sy}
+ if(!inBody&&!busy){const sx=b.querySelector('.wgsc')?.scrollLeft,sy=b.querySelector('.wtablewrap')?.scrollTop;const v=WK.view;b.innerHTML=v==='board'?wkBoard():v==='table'?wkTable():v==='calendar'?wkCal():v==='gantt'?wkGantt():v==='workload'?wkWorkload():v==='time'?wkTime():v==='dash'?wkDash():wkList();if(sx)b.querySelector('.wgsc').scrollLeft=sx;if(sy)b.querySelector('.wtablewrap').scrollTop=sy}
  if(!inPanel){const p=$('#wk-panel');if(p){const sc=p.querySelector('.wpb')?.scrollTop;p.innerHTML=wkPanel();if(sc)p.querySelector('.wpb').scrollTop=sc;wkGrowTitle()}}}
 const wkGrowTitle=()=>{const t=$('#wp-title');if(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}};
 function wkRender(){document.activeElement?.blur?.();wkSave();render();wkGrowTitle()}
@@ -4273,201 +4167,7 @@ const P_ACT={
 };
 addEventListener('hashchange',()=>{const r=route();if(r!=='plists')PQ.list=null;if(r!=='pseq')PQ.seq=null;if(!['pfind','plists'].includes(r))PQ.sel.clear();if(['pseq','ptask'].includes(r))pBgCheck()});
 
-/* ================= OPERATIONS 2: ClickUp-style hierarchy, views and task page =================
-   Workspace › Spaces › Folders › Lists › Tasks › Subtasks. A List is a project (proj/<pid>).
-   org/wm.sp.spaces[sid] {n,c,o,del}      spaces (admins); "default" always exists
-   org/wm.sp.folders[fid] {sp,n,o,del}    folders inside a space
-   org/wm.spwf[sid] [{k,n,c,t}]           a space's own statuses (empty = the workspace's)
-   proj/<pid>.sp, .fo                     where a List sits; with no folder, a List that has a client sits in that client's folder
-   tasks[...].lg[l0..l11]                 the last 12 changes to a task, for its activity history */
-const OPS={open:{},full:false,tl:null,mmc:{}};
-try{OPS.open=JSON.parse(localStorage.getItem('pz-opsopen')||'{}')}catch{}
-const opsSaveOpen=()=>{try{localStorage.setItem('pz-opsopen',JSON.stringify(OPS.open))}catch{}};
-const OPS_COL=['#7b68ee','#3e63dd','#0ea5e9','#12a594','#2f9e62','#e2a400','#f0700f','#e5484d','#d6409f','#6b7280'];
-const OPS_DEF={n:'Client work',c:'#7b68ee'};
-
-/* ---- the hierarchy ---- */
-function opsSpaces(){const sp=S.wm?.sp?.spaces||{};const L=Object.entries(sp).filter(([id,v])=>v&&!v.del&&id!=='default').map(([id,v])=>({id,n:v.n||'Space',c:v.c||OPS_COL[0],o:v.o??9}));
- return[{id:'default',n:sp.default?.n||OPS_DEF.n,c:sp.default?.c||OPS_DEF.c,o:-1},...L.sort((a,b)=>a.o-b.o||a.n.localeCompare(b.n))]}
-const opsSpaceOf=p=>{const s=p?.sp,sp=S.wm?.sp?.spaces||{};return s&&sp[s]&&!sp[s].del?s:'default'};
-function opsFolders(sid){return Object.entries(S.wm?.sp?.folders||{}).filter(([,f])=>f&&!f.del&&f.sp===sid).map(([id,f])=>({id,n:f.n||'Folder',o:f.o??9,real:true})).sort((a,b)=>a.o-b.o||a.n.localeCompare(b.n))}
-function opsFolderOf(p){const sid=opsSpaceOf(p),f=S.wm?.sp?.folders?.[p.fo];if(p.fo&&f&&!f.del&&f.sp===sid)return'f:'+p.fo;return p.client?'vf:'+sid+'|'+p.client:''}
-const opsLists=()=>projs().filter(p=>p.status!=='done'||WK.scope==='p:'+p.id).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-function opsTree(){const L=opsLists(),out=[];
- for(const s of opsSpaces()){const mine=L.filter(p=>opsSpaceOf(p)===s.id),real=opsFolders(s.id),virt=[...new Set(mine.filter(p=>opsFolderOf(p).startsWith('vf:')).map(p=>p.client))].sort().map(c=>({id:'vf:'+s.id+'|'+c,n:c,virt:true}));
-  const F=[...real.map(f=>({...f,id:'f:'+f.id})),...virt].map(f=>({...f,lists:mine.filter(p=>opsFolderOf(p)===f.id)}));
-  out.push({...s,folders:F,loose:mine.filter(p=>!opsFolderOf(p))})}
- return out}
-// the space the current view sits in (null for "Everything")
-function opsScopeSpace(){const s=WK.scope||'all';
- if(s.startsWith('s:'))return s.slice(2);
- if(s.startsWith('f:'))return S.wm?.sp?.folders?.[s.slice(2)]?.sp||null;
- if(s.startsWith('vf:'))return s.slice(3).split('|')[0];
- if(s.startsWith('p:')){const p=S.proj?.[s.slice(2)];return p?opsSpaceOf(p):null}
- return null}
-function opsScopeName(){const s=WK.scope||'all';
- if(s==='all')return['Tasks','Everything'];
- if(s.startsWith('s:'))return[opsSpaces().find(x=>x.id===s.slice(2))?.n||'Space',''];
- if(s.startsWith('f:')){const f=S.wm?.sp?.folders?.[s.slice(2)];return[f?.n||'Folder',opsSpaces().find(x=>x.id===f?.sp)?.n||'']}
- if(s.startsWith('vf:')){const[sid,c]=s.slice(3).split('|');return[c,opsSpaces().find(x=>x.id===sid)?.n||'']}
- if(s.startsWith('p:')){const p=S.proj?.[s.slice(2)];if(!p)return['List',''];const f=opsFolderOf({id:s.slice(2),...p}),sn=opsSpaces().find(x=>x.id===opsSpaceOf(p))?.n||'';
-  const fn=f.startsWith('f:')?S.wm?.sp?.folders?.[f.slice(2)]?.n:f.startsWith('vf:')?f.split('|')[1]:'';return[p.name||'List',[sn,fn].filter(Boolean).join(' › ')]}
- if(s.startsWith('c:'))return[s.slice(2),'Client'];return['Tasks','']}
-// tasks for space and folder scopes
-function opsInScope(t){const s=WK.scope||'all',p=S.proj?.[t.pid];if(s==='all')return true;
- if(s.startsWith('p:'))return t.pid===s.slice(2);if(s.startsWith('c:'))return(t.client||'No client')===s.slice(2);if(!p)return false;
- if(s.startsWith('s:'))return opsSpaceOf(p)===s.slice(2);
- if(s.startsWith('f:')||s.startsWith('vf:'))return opsFolderOf({id:t.pid,...p})===s;return true}
-
-/* ---- statuses: each space can have its own ---- */
-let OPSWF=null;
-function opsAllWF(){const seen=new Set(),out=[];for(const x of[...WFG(),...Object.values(S.wm?.spwf||{}).flat()])if(x&&x.k&&!seen.has(x.k)){seen.add(x.k);out.push(x)}return out}
-function opsWF(){const sid=opsScopeSpace();
- if(OPSWF&&OPSWF.wm===S.wm&&OPSWF.p===S.proj&&OPSWF.o===S.onb&&OPSWF.s===WK.scope)return OPSWF.L;
- let L;const own=sid&&S.wm?.spwf?.[sid];
- if(Array.isArray(own)&&own.length){L=[...own];const ks=new Set(L.map(x=>x.k)),all=opsAllWF();
-  for(const t of allTasks())if(opsInScope(t)&&!ks.has(t.s)){const x=all.find(y=>y.k===t.s);if(x){L.push(x);ks.add(x.k)}}}
- else{L=[...WFG()];if(!sid){const ks=new Set(L.map(x=>x.k));for(const x of opsAllWF())if(!ks.has(x.k)){L.splice(L.findIndex(y=>y.t==='done'),0,x);ks.add(x.k)}}}
- OPSWF={wm:S.wm,p:S.proj,o:S.onb,s:WK.scope,L};setTimeout(()=>{OPSWF=null},0);return L}
-
-/* ---- sidebar tree ---- */
-const OPSCH='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const OPSFO='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5c0-.8.7-1.5 1.5-1.5h3l1.5 1.5h4.5c.8 0 1.5.7 1.5 1.5v5.5c0 .8-.7 1.5-1.5 1.5h-9c-.8 0-1.5-.7-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
-function opsSideHtml(){const T=opsTree(),A=allTasks(),cur=route()==='work'?WK.scope:'',adm=S.realAdmin;
- const cnt=pid=>A.filter(t=>t.pid===pid&&!wDone(t.s)).length;
- const li=p=>`<div class="opsr li"><a class="opsl${cur==='p:'+p.id?' on':''}" href="#work" data-act="opsGo" data-id="p:${esc(p.id)}"${cur==='p:'+p.id?' aria-current="page"':''}><span class="opsdot" aria-hidden="true"></span><span class="opsn">${esc(p.name||'Untitled list')}</span>${cnt(p.id)?`<em>${cnt(p.id)}</em>`:''}</a>${adm?`<button class="opsm" data-act="opsMenu" data-id="p:${esc(p.id)}" aria-label="List actions for ${esc(p.name||'list')}">⋯</button>`:''}</div>`;
- const node=(id,label,icon,kids,cls)=>{const open=OPS.open[id]??true;
-  return`<div class="opsg ${cls}"><div class="opsr"><button class="opst${open?' open':''}" data-act="opsTog" data-id="${esc(id)}" aria-expanded="${open}" aria-label="${open?'Collapse':'Expand'} ${esc(label)}">${OPSCH}</button><a class="opsl${cur===id?' on':''}" href="#work" data-act="opsGo" data-id="${esc(id)}">${icon}<span class="opsn">${esc(label)}</span></a>${adm?`<button class="opsm" data-act="opsMenu" data-id="${esc(id)}" aria-label="Actions for ${esc(label)}">⋯</button>`:''}</div>${open?`<div class="opsk">${kids}</div>`:''}</div>`};
- const sp=T.map(s=>{const kids=s.folders.map(f=>node(f.id,f.n,OPSFO,f.lists.map(li).join('')||'<p class="opse">No lists yet</p>','fo')).join('')+s.loose.map(li).join('');
-  return node('s:'+s.id,s.n,`<i class="opsi" style="--c:${esc(s.c)}" aria-hidden="true">${esc((s.n||'S')[0].toUpperCase())}</i>`,kids||'<p class="opse">No lists yet</p>','sp')}).join('');
- return`<section class="opsx" aria-label="Spaces"><div class="opsh"><a class="opsl all${cur==='all'?' on':''}" href="#work" data-act="opsGo" data-id="all"><span class="opsn">Everything</span></a>${adm?`<button class="opsm v" data-act="opsNewSpace" aria-label="New space" title="New space">+</button>`:''}</div>${sp}</section>`}
-// put the tree under Operations in the sidebar
-{const _db=drawBar;drawBar=function(){_db.apply(this,arguments);try{const sd=document.getElementById('side');if(!sd)return;const a=sd.querySelector('.sbf a.sbi[href="#run"]')||sd.querySelector('.sbf a.sbi[href="#work"]');const f=a?.closest('.sbf'),sub=f?.nextElementSibling;
- if(f&&sub&&sub.classList.contains('sbsub')&&!sub.querySelector('.opsx'))sub.insertAdjacentHTML('beforeend',opsSideHtml())}catch(e){console.warn(e)}}}
-
-/* ---- page header shows where you are ---- */
-{const _vw=VIEWS.work;VIEWS.work=()=>{let h=_vw();if(typeof h!=='string'||!h.includes('<div class="wk">'))return h;const[n,path]=opsScopeName(),L=wkScoped(),open=L.filter(t=>!wDone(t.s)).length;
- h=h.replace(/<h1>Tasks/,'<h1>'+esc(n)).replace(/(<div class="toph">[\s\S]*?<\/h1>)<p>[\s\S]*?<\/p>/,`$1<p>${path?esc(path)+' · ':''}${open} open task${open===1?'':'s'}</p>`);
- const sid=opsScopeSpace(),own=sid&&S.wm?.spwf?.[sid]?.length;
- return h.replace('<div class="wk">',`<div class="wk">${S.realAdmin&&WK.scope!=='all'?`<div class="oploc">${sid?`<button class="wchip" data-act="opsStatuses" data-id="${esc(sid)}">${own?'This space’s statuses':'Statuses'}</button>`:''}${WK.scope.startsWith('p:')?`<button class="wchip" data-act="opsMenu" data-id="${esc(WK.scope)}">List settings</button>`:''}</div>`:''}`)}}
-
-/* ---- creating and changing spaces, folders and lists ---- */
-const opsColPick=(id,v)=>`<fieldset class="fld w opscol"><legend>Colour</legend>${OPS_COL.map(c=>`<label><input type="radio" name="${id}" value="${c}" ${c===v?'checked':''}><span style="--c:${c}" aria-label="${c}"></span></label>`).join('')}</fieldset>`;
-const opsCol=id=>document.querySelector(`input[name="${id}"]:checked`)?.value||OPS_COL[0];
-function opsSpaceDlg(sid){const s=sid?opsSpaces().find(x=>x.id===sid):{n:'',c:OPS_COL[1]};
- modal(sid?'Edit space':'New space',`<p class="mute" style="margin:-6px 0 12px">A space holds folders and lists for one area of work, such as client work, internal projects or marketing.</p><div class="fg">${FW('ops-sn','Name',s.n,'text','maxlength="60"')}${opsColPick('ops-sc',s.c)}</div>`,
- [...(sid&&sid!=='default'?[{l:'Delete space',c:'d',f:async()=>{const n=projs().filter(p=>opsSpaceOf(p)===sid).length;await merge('org/wm',{sp:{spaces:{[sid]:{del:true}}}});for(const p of projs().filter(p=>opsSpaceOf(p)===sid))await merge('proj/'+p.id,{sp:'default',fo:''});toast(n?`Space deleted; its ${n} list${n>1?'s':''} moved to ${opsSpaces()[0].n}`:'Space deleted');if(WK.scope==='s:'+sid){WK.scope='all';wkRender()}}}]:[]),
-  {l:sid?'Save':'Create space',c:'p',f:async()=>{const n=V('ops-sn');if(!n)throw new Error('Name the space.');const id=sid||rid();await merge('org/wm',{sp:{spaces:{[id]:{n,c:opsCol('ops-sc'),...(sid?{}:{o:opsSpaces().length,at:stamp()})}}}});OPS.open['s:'+id]=true;opsSaveOpen();toast(sid?'Space saved':'Space created');if(!sid){WK.scope='s:'+id;location.hash='#work';wkRender()}}}])}
-function opsFolderDlg(sid,fid){const f=fid?S.wm?.sp?.folders?.[fid]:{n:''};
- modal(fid?'Rename folder':'New folder',`<div class="fg">${FW('ops-fn','Folder name',f?.n||'','text','maxlength="60"')}</div>`,
- [...(fid?[{l:'Delete folder',c:'d',f:async()=>{await merge('org/wm',{sp:{folders:{[fid]:{del:true}}}});for(const p of projs().filter(p=>p.fo===fid))await merge('proj/'+p.id,{fo:''});toast('Folder deleted; its lists stay in the space');if(WK.scope==='f:'+fid){WK.scope='s:'+sid;wkRender()}}}]:[]),
-  {l:fid?'Save':'Create folder',c:'p',f:async()=>{const n=V('ops-fn');if(!n)throw new Error('Name the folder.');const id=fid||rid();await merge('org/wm',{sp:{folders:{[id]:{n,sp:sid,...(fid?{}:{o:opsFolders(sid).length,at:stamp()})}}}});OPS.open['s:'+sid]=true;OPS.open['f:'+id]=true;opsSaveOpen();toast(fid?'Folder saved':'Folder created')}}])}
-function opsListDlg(sid,fo){const C=typeof clientNames==='function'?clientNames():[];
- modal('New list',`<p class="mute" style="margin:-6px 0 12px">A list is a project: its tasks, people and dates. You can add the budget and team later in its settings.</p><datalist id="ops-cl">${C.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div class="fg">${FW('ops-ln','List name','','text','maxlength="80"')}${F('ops-lc','Client (leave empty if internal)','','text','list="ops-cl"')}${F('ops-ld','Due date','','date')}</div>`,
- [{l:'Create list',c:'p',f:async()=>{const name=V('ops-ln');if(!name)throw new Error('Name the list.');const pid=rid();
-  await put('proj/'+pid,{tasks:{},ms:{},name,client:V('ops-lc'),status:'active',start:today(),due:V('ops-ld'),owner:S.me,desc:'',team:[S.me],at:stamp(),sp:sid,fo:fo||''});
-  OPS.open['s:'+sid]=true;if(fo)OPS.open['f:'+fo]=true;opsSaveOpen();WK.scope='p:'+pid;WK.view='list';toast('List created');location.hash='#work';setTimeout(wkRender,300)}}])}
-function opsMoveDlg(pid){const p=S.proj[pid];if(!p)return;const sid=opsSpaceOf(p);
- const opts=opsSpaces().flatMap(s=>[[s.id+'|',s.n+' (no folder)'],...opsFolders(s.id).map(f=>[s.id+'|'+f.id,s.n+' › '+f.n])]);
- modal('Move list',`<div class="fg">${SEL('ops-mv','Move “'+esc(p.name||'list')+'” to',opts,sid+'|'+(p.fo&&S.wm?.sp?.folders?.[p.fo]?.sp===sid?p.fo:''))}</div><p class="small mute">With no folder, a list that has a client shows in that client’s folder.</p>`,
- [{l:'Move',c:'p',f:async()=>{const[s,f]=V('ops-mv').split('|');await merge('proj/'+pid,{sp:s,fo:f||''});OPS.open['s:'+s]=true;opsSaveOpen();toast('List moved')}}])}
-function opsMenu(id){
- if(id.startsWith('s:')){const sid=id.slice(2),s=opsSpaces().find(x=>x.id===sid);
-  return modal(s?.n||'Space','<p class="mute">Add a list or a folder to this space, set its statuses, or rename it.</p>',
-   [{l:'New list',f:()=>setTimeout(()=>opsListDlg(sid,''),0)},{l:'New folder',f:()=>setTimeout(()=>opsFolderDlg(sid),0)},{l:'Statuses',f:()=>setTimeout(()=>opsStatusDlg(sid),0)},{l:'Rename or recolour',c:'p',f:()=>setTimeout(()=>opsSpaceDlg(sid),0)}])}
- if(id.startsWith('f:')){const fid=id.slice(2),f=S.wm?.sp?.folders?.[fid];
-  return modal(f?.n||'Folder','<p class="mute">Add a list to this folder, or rename it.</p>',[{l:'Rename or delete',f:()=>setTimeout(()=>opsFolderDlg(f.sp,fid),0)},{l:'New list',c:'p',f:()=>setTimeout(()=>opsListDlg(f.sp,fid),0)}])}
- if(id.startsWith('vf:')){const[sid,c]=id.slice(3).split('|');
-  return modal(c,'<p class="mute">This folder groups the lists for one client. Add another list for this client here.</p>',[{l:'New list for '+c,c:'p',f:()=>setTimeout(()=>{opsListDlg(sid,'');setTimeout(()=>{const e=document.getElementById('ops-lc');if(e)e.value=c},50)},0)}])}
- if(id.startsWith('p:')){const pid=id.slice(2),p=S.proj[pid];
-  return modal(p?.name||'List','<p class="mute">Change the list’s details, budget and team, or move it to another space or folder.</p>',[{l:'Move to…',f:()=>setTimeout(()=>opsMoveDlg(pid),0)},{l:'Edit details',c:'p',f:()=>setTimeout(()=>projForm(pid),0)}])}}
-function opsStatusDlg(sid){const s=opsSpaces().find(x=>x.id===sid),own=S.wm?.spwf?.[sid],L=(Array.isArray(own)&&own.length?own:WFG()).map(x=>({...x}));OPS.wfd=L;
- const draw=()=>`<p class="mute" style="margin:-6px 0 12px">Statuses for every list in <b>${esc(s?.n||'this space')}</b>. Tasks move through them from left to right on the board.</p><div class="opswf">${OPS.wfd.map((x,i)=>`<div class="opswr"><input class="opswn" data-i="${i}" value="${esc(x.n)}" aria-label="Status ${i+1} name" maxlength="30"><input type="color" class="opswc" data-i="${i}" value="${esc(/^#[0-9a-f]{6}$/i.test(x.c)?x.c:'#8b93a1')}" aria-label="Status ${i+1} colour"><select class="opswt" data-i="${i}" aria-label="Status ${i+1} kind">${[['open','Not started'],['active','Active'],['done','Closed']].map(([k,l])=>`<option value="${k}" ${k===x.t?'selected':''}>${l}</option>`).join('')}</select><button type="button" class="ib s" data-wfx="${i}" aria-label="Remove status ${esc(x.n)}">✕</button></div>`).join('')}</div><button type="button" class="btn s" id="ops-wfadd">Add status</button>`;
- const read=()=>{document.querySelectorAll('.opswn').forEach(e=>{OPS.wfd[+e.dataset.i].n=e.value.trim()});document.querySelectorAll('.opswc').forEach(e=>{OPS.wfd[+e.dataset.i].c=e.value});document.querySelectorAll('.opswt').forEach(e=>{OPS.wfd[+e.dataset.i].t=e.value})};
- const wire=()=>{const b=document.getElementById('mb')||document.querySelector('#box .mb')||document.getElementById('box');
-  document.getElementById('ops-wfadd')?.addEventListener('click',()=>{read();OPS.wfd.splice(Math.max(0,OPS.wfd.findIndex(x=>x.t==='done')),0,{k:'s'+rid().slice(0,8),n:'New status',c:OPS_COL[2],t:'active'});redraw()});
-  document.querySelectorAll('[data-wfx]').forEach(e=>e.addEventListener('click',()=>{read();OPS.wfd.splice(+e.dataset.wfx,1);redraw()}))};
- const redraw=()=>{const box=document.querySelector('#box .opswf')?.parentElement;if(box){box.innerHTML=draw();wire()}};
- modal('Statuses',`<div>${draw()}</div>`,[...(Array.isArray(own)&&own.length?[{l:'Use the workspace’s statuses',f:async()=>{await merge('org/wm',{spwf:{[sid]:[]}});toast('This space now uses the workspace’s statuses')}}]:[]),
-  {l:'Save statuses',c:'p',f:async()=>{read();const L=OPS.wfd.filter(x=>x.n);if(!L.some(x=>x.t==='done'))throw new Error('Keep at least one closed status, so tasks can be completed.');if(!L.some(x=>x.t!=='done'))throw new Error('Keep at least one status for work that isn’t finished.');
-   if(new Set(L.map(x=>x.n.toLowerCase())).size<L.length)throw new Error('Two statuses have the same name.');
-   const ordered=[...L.filter(x=>x.t==='open'),...L.filter(x=>x.t==='active'),...L.filter(x=>x.t==='done')];await merge('org/wm',{spwf:{[sid]:ordered}});toast('Statuses saved for '+(s?.n||'the space'))}}]);
- setTimeout(wire,0)}
-
-/* ---- activity history: the last changes to each task ---- */
-{const _w=wkWrite;wkWrite=async function(t,patch,o){try{if(patch&&!patch.del&&!patch.lg){const keys=['status','as','due','start','pri','title','tags'],ch={};
-  for(const k of keys)if(k in patch){const was=k==='status'?t.s:t[k];if(JSON.stringify(was??'')!==JSON.stringify(patch[k]??''))ch[k]=[was??'',patch[k]??'']}
-  if(Object.keys(ch).length){const lg=t.lg||{},ks=['l0','l1','l2','l3','l4','l5','l6','l7','l8','l9','l10','l11'],free=ks.find(k=>!lg[k]),slot=free||ks.reduce((a,b)=>String(lg[a]?.at||'')<=String(lg[b]?.at||'')?a:b);patch={...patch,lg:{[slot]:{at:stamp(),by:S.me,ch}}}}}}catch(e){}
- return _w.call(this,t,patch,o)}}
-const opsVal=(k,v)=>k==='status'?wst(v).n:k==='as'?((Array.isArray(v)?v:[v]).filter(Boolean).map(nm).join(', ')||'nobody'):k==='pri'?(WPRI[v]?.n||'no priority'):k==='due'||k==='start'?(v?wkDue(v):'no date'):k==='tags'?((v||[]).join(', ')||'no tags'):String(v||'');
-const OPS_W={status:'status',as:'assignees',due:'due date',start:'start date',pri:'priority',title:'name',tags:'tags'};
-function opsEvents(L){const E=[];for(const t of L){
-  if(t.created||t.at)E.push({at:t.created||t.at,by:t.by||t.owner||'',t,k:'new'});
-  for(const e of Object.values(t.lg||{}))if(e?.at)E.push({at:e.at,by:e.by,t,k:'ch',ch:e.ch||{}});
-  for(const c of t.cmx||[])E.push({at:c.at,by:c.u,t,k:'cm',x:c.t||c.text||''});
-  for(const m of t.tmx||[])E.push({at:m.at||m.d,by:m.u,t,k:'tm',m:m.m,n:m.n})}
- return E.filter(e=>e.at).sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
-function opsEvText(e,withTask=true){const who=e.by?`<b>${esc(nm(e.by))}</b>`:'Someone',tk=withTask?` <button class="wlink" data-act="wkOpen" data-id="${esc(e.t.key)}">${esc(e.t.title||'Untitled')}</button>`:'';
- if(e.k==='new')return`${who} created${tk||' this task'}`;
- if(e.k==='cm')return`${who} commented${withTask?' on'+tk:''}: <span class="opsq">${esc(String(e.x).slice(0,160))}</span>`;
- if(e.k==='tm')return`${who} logged ${wkHm(e.m)}${withTask?' on'+tk:''}${e.n?` <span class="mute">· ${esc(e.n)}</span>`:''}`;
- const parts=Object.entries(e.ch).map(([k,[a,b]])=>k==='status'?`moved${withTask?tk:' it'} from <b>${esc(opsVal(k,a))}</b> to <b>${esc(opsVal(k,b))}</b>`:k==='title'?`renamed${withTask?tk:' it'} to “${esc(b)}”`:`changed the ${OPS_W[k]||k}${withTask?' of'+tk:''} to <b>${esc(opsVal(k,b))}</b>`);
- return who+' '+parts.join(', and ')}
-const opsWhen=at=>{const d=String(at).slice(0,10),t=String(at).length>10?new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'';return t};
-function opsActivity(){const E=opsEvents(wkFiltered({keepDone:true})).slice(0,200);if(!E.length)return wkEmpty?wkEmpty():'<div class="empty">Nothing has happened here yet.</div>';
- const by={};for(const e of E){const d=String(e.at).slice(0,10);(by[d]=by[d]||[]).push(e)}
- return`<div class="opsact">${Object.entries(by).map(([d,L])=>`<section><h3>${d===today()?'Today':d===addDays(today(),-1)?'Yesterday':pd(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</h3><ol>${L.map(e=>`<li>${e.by&&S.staff[e.by]?av(e.by):'<span class="av a0" aria-hidden="true">·</span>'}<div><p>${opsEvText(e)}</p><span class="small mute">${opsWhen(e.at)}${e.t.proj?' · '+esc(e.t.proj):''}</span></div></li>`).join('')}</ol></section>`).join('')}</div>`}
-
-/* ---- Timeline: one lane per person, a bar per task from its start to its due date ---- */
-function opsMonday(d){const x=pd(d),w=(x.getDay()+6)%7;return addDays(d,-w)}
-function opsTimeline(){const N=innerWidth<700?14:28,d0=OPS.tl||opsMonday(addDays(today(),-7)),d1=addDays(d0,N-1),days=[...Array(N)].map((_,i)=>addDays(d0,i));
- const L=wkFiltered(),dated=L.filter(t=>t.due||t.start),undated=L.length-dated.length;
- const inR=t=>{const a=t.start||t.due,b=t.due||t.start;return b>=d0&&a<=d1};
- const lanes=[...new Set(dated.filter(inR).flatMap(t=>t.as.length?t.as:['']))].sort((a,b)=>(a?nm(a):'~').localeCompare(b?nm(b):'~'));
- const col=d=>Math.max(0,Math.min(N-1,dd(d0,d)));
- const head=`<div class="otl-h"><span class="otl-lane">Person</span>${days.map(d=>{const x=pd(d),wk=x.getDay()===0||x.getDay()===6;return`<span class="otl-d${d===today()?' now':''}${wk?' we':''}"><b>${x.getDate()}</b>${x.getDate()===1||d===d0?`<i>${x.toLocaleDateString('en-GB',{month:'short'})}</i>`:''}</span>`}).join('')}</div>`;
- const rows=lanes.map(u=>{const T=dated.filter(t=>inR(t)&&(u?t.as.includes(u):!t.as.length)).sort((a,b)=>(a.start||a.due).localeCompare(b.start||b.due));
-  return`<div class="otl-g"><div class="otl-who">${u?av(u)+`<span>${esc(nm(u))}</span>`:'<span>Unassigned</span>'}<em>${T.length}</em></div>${T.map(t=>{const a=t.start||t.due,b=t.due||t.start,s=col(a),e=col(b),cut=[a<d0,b>d1];
-   const short=e-s<3&&e+3<=N+1;
-   return`<div class="otl-r"><span class="otl-lane"></span><button class="otl-b${wDone(t.s)?' done':''}" style="grid-column:${s+2}/${e+3};--c:${wst(t.s).c}" data-act="wkOpen" data-id="${esc(t.key)}" aria-label="${esc(t.title||'Untitled')}, ${esc(wst(t.s).n)}${t.due?', due '+wkDue(t.due):''}" title="${esc(t.title)} · ${esc(wst(t.s).n)}${t.due?' · due '+wkDue(t.due):''}">${short?'':`${cut[0]?'‹ ':''}<span>${esc(t.title||'Untitled')}</span>${cut[1]?' ›':''}`}</button>${short?`<span class="otl-lb${wDone(t.s)?' done':''}" style="grid-column:${e+3}/-1" aria-hidden="true">${esc(t.title||'Untitled')}</span>`:''}</div>`}).join('')}</div>`}).join('');
- return`<div class="otl-bar"><div class="row"><button class="btn s" data-act="opsTl" data-id="-1" aria-label="Earlier">‹</button><button class="btn s" data-act="opsTl" data-id="0">Today</button><button class="btn s" data-act="opsTl" data-id="1" aria-label="Later">›</button></div><b>${pd(d0).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} – ${pd(d1).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</b>${undated?`<span class="small mute">${undated} task${undated>1?'s have':' has'} no dates and ${undated>1?'aren’t':'isn’t'} shown</span>`:''}</div>
- <div class="otl" style="--n:${N}" role="grid" aria-label="Timeline by person">${head}${rows||`<p class="opse" style="padding:18px">No tasks with dates in these ${N/7} weeks.</p>`}</div>`}
-
-/* ---- Mind map: the location, its lists, their tasks and subtasks ---- */
-function opsMind(){const L=wkFiltered({keepDone:WK.closed}),[n]=opsScopeName(),P=[...new Set(L.map(t=>t.pid))];
- const top=t=>!t.sub||!L.some(x=>x.tid===t.sub&&x.pid===t.pid);
- const node=t=>{const subs=L.filter(x=>x.sub===t.tid&&x.pid===t.pid),k='t:'+t.key,c=OPS.mmc[k];
-  return`<li><span class="mmw"><button class="mmn t${wDone(t.s)?' done':''}" data-act="wkOpen" data-id="${esc(t.key)}" style="--c:${wst(t.s).c}"><i aria-hidden="true"></i>${esc(t.title||'Untitled')}</button>${subs.length?`<button class="mmx" data-act="opsMm" data-id="${esc(k)}" aria-expanded="${!c}" aria-label="${c?'Show':'Hide'} ${subs.length} subtask${subs.length>1?'s':''}">${c?'+'+subs.length:'−'}</button>`:''}</span>${subs.length&&!c?`<ul>${subs.map(node).join('')}</ul>`:''}</li>`};
- const proj=pid=>{const T=L.filter(t=>t.pid===pid&&top(t)),k='p:'+pid,c=OPS.mmc[k],more=T.length>40;
-  return`<li><span class="mmw"><button class="mmn pj" data-act="opsGo" data-id="p:${esc(pid)}">${esc(S.proj[pid]?.name||'No list')}<em>${T.length}</em></button><button class="mmx" data-act="opsMm" data-id="${esc(k)}" aria-expanded="${!c}" aria-label="${c?'Show':'Hide'} tasks">${c?'+':'−'}</button></span>${c?'':`<ul>${T.slice(0,40).map(node).join('')}${more?`<li><span class="mmw"><span class="mmn more">${T.length-40} more in List view</span></span></li>`:''}</ul>`}</li>`};
- if(!L.length)return'<div class="empty">No tasks here yet. Add one, and it shows up on the map.</div>';
- const inner=WK.scope.startsWith('p:')?L.filter(top).map(node).join(''):P.map(proj).join('');
- return`<div class="omm" role="tree" aria-label="Mind map"><ul class="mmt"><li><span class="mmw"><span class="mmn root">${esc(n)}</span></span><ul>${inner}</ul></li></ul></div>`}
-
-wkScoped=function(){return allTasks().filter(opsInScope)};
-const OPSV={timeline:opsTimeline,mind:opsMind,activity:opsActivity};
-WVIEWS.splice(WVIEWS.findIndex(v=>v[0]==='gantt')+1,0,['timeline','Timeline']);
-WVIEWS.splice(WVIEWS.findIndex(v=>v[0]==='workload')+1,0,['mind','Mind map'],['activity','Activity']);
-
-/* ---- full-page task, with its history beside it ---- */
-{const _wp=wkPanel;wkPanel=function(){let h=_wp.apply(this,arguments);if(!h)return h;const t=WK.open&&wkFind(WK.open);
- h=h.replace('<aside class="wpanel glass"',`<aside class="wpanel glass${OPS.full?' full':''}"`).replace('<button class="ib s" data-act="wkCopyLink"',`<button class="ib s" data-act="opsFull" aria-pressed="${OPS.full}" aria-label="${OPS.full?'Show as a side panel':'Open as a full page'}" title="${OPS.full?'Side panel':'Full page'}">${OPS.full?'⤡':'⤢'}</button><button class="ib s" data-act="wkCopyLink"`);
- if(OPS.full&&t){const E=opsEvents([t]);const col=`<section class="wpact" aria-label="Activity"><h3>Activity</h3>${E.length?`<ol>${E.map(e=>`<li>${e.by&&S.staff[e.by]?av(e.by):'<span class="av a0" aria-hidden="true">·</span>'}<div><p>${opsEvText(e,false)}</p><span class="small mute">${String(e.at).slice(0,10)===today()?'Today':wkDue(String(e.at).slice(0,10))}${String(e.at).length>10?' '+opsWhen(e.at):''}</span></div></li>`).join('')}</ol>`:'<p class="mute">No activity yet.</p>'}</section>`;
-  const i=h.lastIndexOf('</aside>');h=h.slice(0,i)+col+h.slice(i)}
- return h}}
-
-const OPS_ACT={
- opsTog:el=>{const k=el.dataset.id,on=el.getAttribute('aria-expanded')==='true';OPS.open[k]=!on;opsSaveOpen();drawBar()},
- opsGo:(el,ev)=>{ev?.preventDefault?.();WK.scope=el.dataset.id;WK.sel.clear();WK.open=null;wkSave();if(innerWidth<1000&&typeof ACT.sbClose==='function')ACT.sbClose();if(route()!=='work')location.hash='#work';else wkRender();setTimeout(drawBar,0)},
- opsMenu:el=>opsMenu(el.dataset.id),
- opsNewSpace:()=>opsSpaceDlg(),
- opsStatuses:el=>opsStatusDlg(el.dataset.id),
- opsTl:el=>{const k=+el.dataset.id,N=innerWidth<700?14:28;OPS.tl=k===0?null:addDays(OPS.tl||opsMonday(addDays(today(),-7)),k*(N/2));wkRender()},
- opsMm:el=>{const k=el.dataset.id;OPS.mmc[k]=!OPS.mmc[k];wkRender()},
- opsFull:()=>{OPS.full=!OPS.full;document.activeElement?.blur?.();const el=document.getElementById('wk-panel');if(el)el.innerHTML=wkPanel();else wkRender();setTimeout(()=>document.querySelector('[data-act=opsFull]')?.focus(),0)}
-};
-
-Object.assign(ACT,MK_ACT);Object.assign(ACT,SB_ACT);Object.assign(ACT,P_ACT);Object.assign(ACT,OPS_ACT);Object.assign(ACT,CN_ACT2);
+Object.assign(ACT,MK_ACT);Object.assign(ACT,SB_ACT);Object.assign(ACT,P_ACT);Object.assign(ACT,CN_ACT2);
 function sub(ref,isCol,onData){return ref.onSnapshot(s=>{if(isCol){onData(Object.fromEntries(s.docs.map(d=>[d.id,d.data()])),s)}else onData(s.exists?s.data():null,s);if(!s.metadata.fromCache){S.ok=true;clearTimeout(boot.t)}sched()},err=>{S.ok=true;clearTimeout(boot.t);if(err?.code!=='invalid_argument')toast('Live updates stopped. Reload the page to reconnect.');sched()})}
 async function boot(){
  for(let i=0;i<100&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,100));
